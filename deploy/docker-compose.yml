@@ -1,7 +1,7 @@
 # samori.tech, on the same server as n8n (folder /opt/samori-site on the server).
 #   web:  nginx hands out the built site.
 #   sync: every minute copies the newest build from GitHub (branch "live") with a read-only key.
-# The Traefik that already serves n8n gives it HTTPS; nothing of n8n's setup is changed.
+# The Traefik of Coolify (coolify-proxy), which already serves n8n, gives it HTTPS; nothing of n8n's or Coolify's setup is changed.
 # Values in ${...} come from .env next to this file (see .env.example).
 name: samori-site
 
@@ -17,8 +17,15 @@ services:
     labels:
       - traefik.enable=true
       - traefik.docker.network=${PROXY_NETWORK}
+      - traefik.http.routers.samori-http.rule=Host(`samori.tech`) || Host(`www.samori.tech`)
+      - traefik.http.routers.samori-http.entrypoints=${HTTP_ENTRYPOINT}
+      - traefik.http.routers.samori-http.middlewares=samori-to-https
+      - traefik.http.routers.samori-http.service=samori-site
+      - traefik.http.middlewares.samori-to-https.redirectscheme.scheme=https
+      - traefik.http.middlewares.samori-to-https.redirectscheme.permanent=true
       - traefik.http.routers.samori-site.rule=Host(`samori.tech`) || Host(`www.samori.tech`)
       - traefik.http.routers.samori-site.entrypoints=${HTTPS_ENTRYPOINT}
+      - traefik.http.routers.samori-site.service=samori-site
       - traefik.http.routers.samori-site.tls=true
       - traefik.http.routers.samori-site.tls.certresolver=${CERT_RESOLVER}
       - traefik.http.routers.samori-site.middlewares=samori-www
