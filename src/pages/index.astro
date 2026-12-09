@@ -1,0 +1,64 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { publishedPosts } from '../lib/posts';
+import { SITE } from '../site.config';
+
+const posts = (await publishedPosts()).slice(0, SITE.homePosts);
+const projects = (await getCollection('projects', ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+const STATUS = { live: 'فعال', building: 'در حال ساخت', planned: 'در برنامه' } as const;
+---
+
+<Base>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <h1>{SITE.hero.title}</h1>
+      <p>{SITE.hero.text}</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="/blog/">خواندن نوشته‌ها</a>
+        <a class="btn btn-ghost" href={SITE.telegram.url} rel="noopener">کانال «{SITE.telegram.name}»</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>تازه‌ترین نوشته‌ها</h2>
+      <a href="/blog/">همهٔ نوشته‌ها ←</a>
+    </div>
+    <PostList posts={posts} />
+  </section>
+
+  {
+    projects.length > 0 && (
+      <section class="wrap section">
+        <div class="section-head">
+          <h2>پروژه‌ها</h2>
+          <a href="/projects/">همهٔ پروژه‌ها ←</a>
+        </div>
+        <div class="grid grid-3">
+          {projects.map((p) => (
+            <a class="project-card" href={`/projects/#${p.id}`}>
+              <span class={`status status-${p.data.status}`}>{STATUS[p.data.status]}</span>
+              <h3>{p.data.title}</h3>
+              <p>{p.data.summary}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="wrap section">
+    <div class="channel-box">
+      <div>
+        <h2>هر روز در تلگرام</h2>
+        <p>خبرهای کوتاه و تازهٔ هوش مصنوعی و تکنولوژی، هر روز در کانال «{SITE.telegram.name}».</p>
+      </div>
+      <a class="btn" href={SITE.telegram.url} rel="noopener">عضویت در کانال</a>
+    </div>
+  </section>
+</Base>

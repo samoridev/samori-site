@@ -1,0 +1,33 @@
+---
+import { faDate, faNum, readingMinutes, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { title, description, date, cover, coverAlt, tags } = post.data;
+---
+
+<article class="card">
+  <a class="card-link" href={`/blog/${post.id}/`}>
+    {
+      cover ? (
+        <img class="card-cover" src={cover} alt={coverAlt ?? ''} loading="lazy" decoding="async" />
+      ) : (
+        <div class="card-cover card-cover--empty" aria-hidden="true">
+          <span><bdi>{tags[0] ? `#${tags[0]}` : 'SAMORI'}</bdi></span>
+        </div>
+      )
+    }
+    <div class="card-body">
+      <h3 class="card-title">{title}</h3>
+      <p class="card-desc">{description}</p>
+      <p class="meta">
+        <time datetime={date.toISOString()}>{faDate(date)}</time>
+        <span aria-hidden="true">·</span>
+        <span>{faNum(readingMinutes(post.body))} دقیقه</span>
+      </p>
+    </div>
+  </a>
+</article>

@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { publishedPosts } from '../../lib/posts';
+import { SITE } from '../../site.config';
+
+const all = await publishedPosts();
+const size = SITE.postsPerPage;
+const total = Math.max(1, Math.ceil(all.length / size));
+---
+
+<Base title="نوشته‌ها" description="همهٔ نوشته‌های SAMORI دربارهٔ هوش مصنوعی و تکنولوژی، از تازه به قدیم.">
+  <section class="wrap page-head">
+    <h1>نوشته‌ها</h1>
+    <p class="lead">خبرها و تحلیل‌های هوش مصنوعی و تکنولوژی، از تازه به قدیم.</p>
+  </section>
+  <section class="wrap section">
+    <PostList posts={all.slice(0, size)} current={1} total={total} next={total > 1 ? '/blog/page/2/' : undefined} />
+  </section>
+</Base>

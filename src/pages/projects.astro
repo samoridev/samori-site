@@ -1,0 +1,34 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const STATUS = { live: 'فعال', building: 'در حال ساخت', planned: 'در برنامه' } as const;
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(projects.map(async (p) => ({ p, Content: (await render(p)).Content })));
+---
+
+<Base title="پروژه‌ها" description="ابزارها و پروژه‌هایی که SAMORI ساخته یا در حال ساختن است.">
+  <section class="wrap page-head">
+    <h1>پروژه‌ها</h1>
+    <p class="lead">ابزارهایی که ساخته‌ایم یا در حال ساختن‌شان هستیم.</p>
+  </section>
+  <section class="wrap section projects">
+    {
+      rendered.map(({ p, Content }) => (
+        <article class="project" id={p.id}>
+          <span class={`status status-${p.data.status}`}>{STATUS[p.data.status]}</span>
+          <h2>{p.data.title}</h2>
+          <p class="lead">{p.data.summary}</p>
+          <div class="prose">
+            <Content />
+          </div>
+          {p.data.link && (
+            <a class="btn" href={p.data.link} rel="noopener">
+              {p.data.linkLabel ?? 'دیدن'}
+            </a>
+          )}
+        </article>
+      ))
+    }
+  </section>
+</Base>

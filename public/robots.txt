@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://samori.tech/sitemap-index.xml

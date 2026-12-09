@@ -1,0 +1,50 @@
+# samori.tech, on the same server as n8n (folder /opt/samori-site on the server).
+#   web:  nginx hands out the built site.
+#   sync: every minute copies the newest build from GitHub (branch "live") with a read-only key.
+# The Traefik that already serves n8n gives it HTTPS; nothing of n8n's setup is changed.
+# Values in ${...} come from .env next to this file (see .env.example).
+name: samori-site
+
+services:
+  web:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    volumes:
+      - site:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [proxy]
+    mem_limit: 64m
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=${PROXY_NETWORK}
+      - traefik.http.routers.samori-site.rule=Host(`samori.tech`) || Host(`www.samori.tech`)
+      - traefik.http.routers.samori-site.entrypoints=${HTTPS_ENTRYPOINT}
+      - traefik.http.routers.samori-site.tls=true
+      - traefik.http.routers.samori-site.tls.certresolver=${CERT_RESOLVER}
+      - traefik.http.routers.samori-site.middlewares=samori-www
+      - traefik.http.middlewares.samori-www.redirectregex.regex=^https?://www\.samori\.tech/(.*)
+      - traefik.http.middlewares.samori-www.redirectregex.replacement=https://samori.tech/$${1}
+      - traefik.http.middlewares.samori-www.redirectregex.permanent=true
+      - traefik.http.services.samori-site.loadbalancer.server.port=80
+
+  sync:
+    image: alpine/git:latest
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "/sync.sh"]
+    environment:
+      REPO: git@github.com:samoridev/samori-site.git
+      BRANCH: live
+      EVERY: "60"
+    volumes:
+      - site:/site
+      - ./sync.sh:/sync.sh:ro
+      - ./deploy_key:/deploy_key:ro
+    mem_limit: 64m
+
+volumes:
+  site:
+
+networks:
+  proxy:
+    external: true
+    name: ${PROXY_NETWORK}

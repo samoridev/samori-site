@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!deploy/.env.example
+deploy/.env
+deploy/deploy_key
+deploy/deploy_key.pub

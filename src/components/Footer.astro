@@ -1,0 +1,23 @@
+---
+import { NAV, SITE } from '../site.config';
+
+const year = new Intl.DateTimeFormat('fa-IR', { year: 'numeric', timeZone: 'Asia/Tehran' }).format(new Date());
+---
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <img src="/brand/logo-white.png" alt={SITE.name} width="110" height="60" loading="lazy" />
+      <p>{SITE.description}</p>
+    </div>
+    <nav class="foot-links" aria-label="پیوندها">
+      {NAV.map((item) => <a href={item.href}>{item.label}</a>)}
+      <a href="/rss.xml">خوراک RSS</a>
+    </nav>
+    <div class="foot-channel">
+      <p>کانال تلگرام «{SITE.telegram.name}»</p>
+      <a class="btn btn-light" href={SITE.telegram.url} rel="noopener" dir="ltr">{SITE.telegram.handle}</a>
+    </div>
+  </div>
+  <div class="wrap copy">© {year} {SITE.name}</div>
+</footer>
