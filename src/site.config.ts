@@ -10,6 +10,9 @@ export const SITE = {
   contactEndpoint: 'https://n8n.samori.tech/webhook/samori-contact',
   // the Persian tech channel run by the content engine
   telegram: { url: 'https://t.me/tech_pulse_fa', handle: '@tech_pulse_fa' },
+  // ways to reach me, shown on the contact page and in the footer
+  email: 'samoridev@gmail.com',
+  support: { url: 'https://t.me/SAMORIDEV_SUPPORTBOT', handle: '@SAMORIDEV_SUPPORTBOT' },
   postsPerPage: 12,
   homePosts: 3,
   founded: 2026,

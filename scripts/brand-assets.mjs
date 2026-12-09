@@ -67,7 +67,8 @@ console.log('navy', hex(colours.navy), 'red', hex(colours.red));
 const logo = await toTransparent(STACKED, colours);
 const logoPng = await logo.png().toBuffer();
 await sharp(logoPng).resize({ height: 240 }).png().toFile(new URL('brand/logo.png', out).pathname.slice(1));
-const white = await toTransparent(STACKED, colours, (isRed, base) => (isRed ? base : [255, 255, 255]));
+// on dark backgrounds the brand red reads too dark at small sizes, so the white versions use a lighter red
+const white = await toTransparent(STACKED, colours, (isRed) => (isRed ? [255, 59, 63] : [255, 255, 255]));
 const whitePng = await white.png().toBuffer();
 await sharp(whitePng).resize({ height: 240 }).png().toFile(new URL('brand/logo-white.png', out).pathname.slice(1));
 
@@ -87,7 +88,16 @@ await sharp(markPng).resize({ height: 160 }).png().toFile(new URL('brand/mark.pn
 // The SAMORI word alone (below the gap), for a side-by-side header logo.
 const wordPng = await cropVisible(logoPng, { left: 0, top: cut, width: meta.width, height: meta.height - cut });
 await sharp(wordPng).resize({ height: 80 }).png().toFile(new URL('brand/wordmark.png', out).pathname.slice(1));
-for (const f of ['logo', 'logo-white', 'mark', 'wordmark']) {
+// White versions of both, for the dark header and hero (same crop boxes as the navy ones).
+const markWhite = await cropVisible(whitePng, { left: 0, top: 0, width: meta.width, height: cut });
+await sharp(markWhite).resize({ height: 160 }).png().toFile(new URL('brand/mark-white.png', out).pathname.slice(1));
+const wordWhite = await cropVisible(whitePng, { left: 0, top: cut, width: meta.width, height: meta.height - cut });
+await sharp(wordWhite).resize({ height: 80 }).png().toFile(new URL('brand/wordmark-white.png', out).pathname.slice(1));
+// Admin logo: the white mark on a navy-to-blue rounded tile, so it reads on light and dark screens.
+const tile = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a64a0"/><stop offset="1" stop-color="#0c1f33"/></linearGradient></defs><rect width="256" height="256" rx="58" fill="url(#g)"/></svg>');
+const badgeMark = await sharp(markWhite).resize({ width: 150 }).png().toBuffer();
+await sharp(tile).composite([{ input: badgeMark, gravity: 'center' }]).png().toFile(new URL('brand/badge.png', out).pathname.slice(1));
+for (const f of ['logo', 'logo-white', 'mark', 'wordmark', 'mark-white', 'wordmark-white', 'badge']) {
   const m = await sharp(new URL(`brand/${f}.png`, out).pathname.slice(1)).metadata();
   console.log(`${f}.png ${m.width}x${m.height}`);
 }

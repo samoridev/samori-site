@@ -1,0 +1,75 @@
+/* SAMORI theme for the admin panel (Sveltia CMS): the site's night-navy with blue light and the
+   red-coral of the site's main buttons. It only changes Sveltia's own colour variables and a few soft
+   touches, never its layout, so a Sveltia update cannot break the panel (at worst a colour reverts).
+   html:root beats Sveltia's :root rules, which it adds to the page after this file. */
+
+html:root {
+  --sui-base-hue: 212;
+  --sui-font-family-default: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Vazirmatn, Tahoma, sans-serif;
+  --sui-control-medium-border-radius: 10px;
+  --sui-button-medium-border-radius: 999px;
+  --sui-textbox-border-radius: 10px;
+}
+
+/* dark (the panel follows the computer's theme) */
+html:root[data-theme='dark'] {
+  --sui-background-color-1-hsl: 212 60% 6%;
+  --sui-background-color-2-hsl: 212 52% 9%;
+  --sui-background-color-3-hsl: 212 44% 12%;
+  --sui-background-color-4-hsl: 212 38% 17%;
+  --sui-background-color-5-hsl: 212 30% 30%;
+  --sui-foreground-color-1-hsl: 214 40% 95%;
+  --sui-foreground-color-2-hsl: 214 26% 80%;
+  --sui-foreground-color-3-hsl: 214 18% 67%;
+  --sui-foreground-color-4-hsl: 214 14% 56%;
+  --sui-border-color-1-hsl: 212 30% 42%;
+  --sui-border-color-2-hsl: 212 30% 26%;
+  --sui-border-color-3-hsl: 212 32% 18%;
+  --sui-primary-accent-color: hsl(218 86% 63%);
+  --sui-primary-accent-color-light: hsl(210 100% 76%);
+  --sui-primary-accent-color-dark: hsl(218 72% 50%);
+  scrollbar-color: hsl(212 30% 28%) transparent;
+}
+
+/* light: warm paper and the brand navy */
+html:root[data-theme='light'] {
+  --sui-background-color-1-hsl: 40 33% 99%;
+  --sui-background-color-2-hsl: 40 26% 97%;
+  --sui-background-color-3-hsl: 40 18% 94%;
+  --sui-background-color-4-hsl: 40 14% 90%;
+  --sui-primary-accent-color: hsl(212 64% 34%);
+  --sui-primary-accent-color-light: hsl(212 70% 44%);
+  --sui-primary-accent-color-dark: hsl(208 61% 26%);
+}
+
+/* soft blue and red light behind everything, like the site's dark bands */
+html[data-theme='dark'] body {
+  background:
+    radial-gradient(50% 45% at 88% 0%, rgb(61 124 240 / 0.16), transparent 70%),
+    radial-gradient(35% 40% at 100% 100%, rgb(224 30 37 / 0.08), transparent 70%),
+    hsl(212 60% 6%);
+}
+
+/* main buttons (New, Save, Publish): the site's red-coral */
+html .sui.button.primary:not(:disabled) {
+  border-color: transparent;
+  color: #fff;
+  background: linear-gradient(135deg, #e01e25, #ff5d52);
+  box-shadow: 0 10px 24px -12px rgb(224 30 37 / 0.85);
+  transition: filter 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+html .sui.button.primary:not(:disabled):hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px -12px rgb(255 93 82 / 0.9);
+}
+
+/* the chosen collection in the side list gets the brand's red marker */
+html .primary-sidebar [aria-selected='true'] {
+  box-shadow: inset 3px 0 0 #ff5d52;
+}
+html[dir='rtl'] .primary-sidebar [aria-selected='true'] {
+  box-shadow: inset -3px 0 0 #ff5d52;
+}
+
+::selection { background: rgb(61 124 240 / 0.35); }

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import HeroStory from '../components/HeroStory.astro';
 import ServiceList from '../components/ServiceList.astro';
 import WorkRows from '../components/WorkRows.astro';
 import PostRows from '../components/PostRows.astro';
@@ -29,19 +30,7 @@ const jsonld = {
 };
 ---
 <Base lang={lang} title={copy.data.title} description={copy.data.description} path="/" jsonld={jsonld}>
-  <section class="hero">
-    <div class="wrap">
-      <h1 class="hero-title" set:html={emphasize(copy.data.heading)} />
-      {copy.data.intro && <p class="hero-text">{copy.data.intro}</p>}
-      <div class="actions">
-        <a class="btn" href={href(lang, '/contact/')}>{t.start}</a>
-        <a class="link-arrow" href={href(lang, '/work/')}>{t.seeWork} <span aria-hidden="true">{arrow(lang)}</span></a>
-      </div>
-      {copy.data.now && (
-        <p class="now"><span class="label">{t.labels.now}</span><span>{copy.data.now}</span></p>
-      )}
-    </div>
-  </section>
+  <HeroStory lang={lang} heading={copy.data.heading} intro={copy.data.intro} now={copy.data.now} steps={copy.data.steps} />
 
   <section class="section">
     <div class="wrap section-grid">
@@ -53,7 +42,7 @@ const jsonld = {
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section-mist">
     <div class="wrap section-grid">
       <h2 class="label section-side">{t.labels.work}</h2>
       <div class="section-main">
@@ -76,12 +65,12 @@ const jsonld = {
   )}
 
   {copy.data.cta && (
-    <section class="cta">
+    <section class="cta dark">
       <div class="wrap cta-inner">
         <h2 class="cta-title" set:html={emphasize(copy.data.cta.title)} />
         {copy.data.cta.text && <p>{copy.data.cta.text}</p>}
         <div class="actions">
-          <a class="btn btn-light" href={href(lang, '/contact/')}>{copy.data.cta.button}</a>
+          <a class="btn btn-glow" href={href(lang, '/contact/')}>{copy.data.cta.button}</a>
           <button class="link-arrow link-light" type="button" data-open-chat>{lang === 'fa' ? 'از دستیار بپرسید' : 'Or ask the assistant'}</button>
         </div>
       </div>

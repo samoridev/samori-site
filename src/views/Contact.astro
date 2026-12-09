@@ -5,11 +5,14 @@ import ContactForm from '../components/ContactForm.astro';
 import type { Lang } from '../i18n/ui';
 import { page } from '../lib/content';
 import { emphasize } from '../lib/text';
+import { UI } from '../i18n/ui';
+import { SITE } from '../site.config';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const copy = await page(lang, 'contact');
 const { Content } = await render(copy);
+const r = UI[lang].reach;
 ---
 <Base lang={lang} title={copy.data.title} description={copy.data.description} path="/contact/">
   <section class="page-head">
@@ -24,6 +27,17 @@ const { Content } = await render(copy);
       <aside class="contact-side prose">
         <Content />
         <button class="btn btn-outline" type="button" data-open-chat>{lang === 'fa' ? 'گفت‌وگو با دستیار' : 'Chat with the assistant'}</button>
+        <h2 class="label reach-title">{r.title}</h2>
+        <div class="reach">
+          <a class="reach-card" href={`mailto:${SITE.email}`}>
+            <span class="reach-icon" aria-hidden="true">@</span>
+            <span><strong>{r.email}</strong><span class="reach-value" dir="ltr">{SITE.email}</span><small>{r.emailNote}</small></span>
+          </a>
+          <a class="reach-card reach-tg" href={SITE.support.url} rel="noopener" target="_blank">
+            <span class="reach-icon" aria-hidden="true">✈</span>
+            <span><strong>{r.telegram}</strong><span class="reach-value" dir="ltr">{SITE.support.handle}</span><small>{r.telegramNote}</small></span>
+          </a>
+        </div>
       </aside>
     </div>
   </section>

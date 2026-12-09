@@ -14,8 +14,10 @@ backend:
 
 site_url: https://samori.tech
 display_url: https://samori.tech
+app_title: SAMORI admin
 logo:
-  src: /brand/mark.png
+  src: /brand/badge.png
+  show_in_header: true
 media_folder: public/media
 public_folder: /media
 slug:
@@ -136,6 +138,14 @@ collections:
           - { label: Heading, name: heading, widget: string, i18n: true }
           - { label: Intro, name: intro, widget: text, required: false, i18n: true }
           - { label: Now (what you are working on), name: now, widget: string, required: false, i18n: true }
+          - label: Scroll story (the 3D cube on the first screen; best with 3 steps)
+            name: steps
+            widget: list
+            required: false
+            i18n: true
+            fields:
+              - { label: Title (wrap words in *stars* to colour them), name: title, widget: string }
+              - { label: Text, name: text, widget: text }
           - label: Closing call to action
             name: cta
             widget: object

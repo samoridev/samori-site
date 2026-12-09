@@ -36,11 +36,11 @@ const home = await page(lang, 'home');
     </section>
   )}
   {home.data.cta && (
-    <section class="cta">
+    <section class="cta dark">
       <div class="wrap cta-inner">
         <h2 class="cta-title" set:html={emphasize(home.data.cta.title)} />
         {home.data.cta.text && <p>{home.data.cta.text}</p>}
-        <div class="actions"><a class="btn btn-light" href={href(lang, '/contact/')}>{home.data.cta.button}</a></div>
+        <div class="actions"><a class="btn btn-glow" href={href(lang, '/contact/')}>{home.data.cta.button}</a></div>
       </div>
     </section>
   )}
