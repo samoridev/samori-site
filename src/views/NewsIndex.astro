@@ -1,0 +1,53 @@
+---
+// The news list: cards with the story's picture (or a designed cover when it has none), newest first.
+import Base from '../layouts/Base.astro';
+import NewsCards from '../components/NewsCards.astro';
+import { UI, href, type Lang } from '../i18n/ui';
+import { news, page } from '../lib/content';
+import { arrow, backArrow, emphasize } from '../lib/text';
+import { SITE } from '../site.config';
+
+interface Props { lang: Lang; n?: number }
+const { lang, n = 1 } = Astro.props;
+const t = UI[lang];
+const copy = await page(lang, 'news');
+const all = await news(lang);
+const pages = Math.max(1, Math.ceil(all.length / SITE.postsPerPage));
+const list = all.slice((n - 1) * SITE.postsPerPage, n * SITE.postsPerPage);
+const url = (k: number) => href(lang, k === 1 ? '/news/' : `/news/page/${k}/`);
+const path = n === 1 ? '/news/' : `/news/page/${n}/`;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: copy.data.title,
+  description: copy.data.description,
+  inLanguage: lang,
+  url: new URL(href(lang, path), SITE.url).href,
+};
+---
+<Base lang={lang} title={n === 1 ? copy.data.title : `${copy.data.title} · ${t.page(n)}`} description={copy.data.description}
+      path={path} alternates={n === 1 ? undefined : { [lang]: href(lang, path) }} jsonld={jsonld}>
+  <section class="page-head">
+    <div class="wrap">
+      <h1 class="page-title" set:html={emphasize(copy.data.heading)} />
+      {copy.data.intro && n === 1 && <p class="lead">{copy.data.intro}</p>}
+      {n > 1 && <p class="lead">{t.page(n)}</p>}
+      {n === 1 && (
+        <p class="news-channel">
+          <a href={SITE.telegram.url} target="_blank" rel="noopener">📡 {t.news.channel} <span aria-hidden="true">↗</span></a>
+        </p>
+      )}
+    </div>
+  </section>
+  <section class="section section-tight">
+    <div class="wrap">
+      <NewsCards lang={lang} items={list} first={n === 1} />
+      {pages > 1 && (
+        <nav class="pager" aria-label={lang === 'fa' ? 'صفحه‌ها' : 'Pages'}>
+          {n > 1 ? <a href={url(n - 1)}><span aria-hidden="true">{backArrow(lang)}</span> {t.newer}</a> : <span />}
+          {n < pages ? <a href={url(n + 1)}>{t.older} <span aria-hidden="true">{arrow(lang)}</span></a> : <span />}
+        </nav>
+      )}
+    </div>
+  </section>
+</Base>

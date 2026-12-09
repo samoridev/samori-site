@@ -1,0 +1,97 @@
+---
+// One news story: headline, the key points, the article, the original source and the Telegram channel.
+// SEO: NewsArticle + BreadcrumbList structured data, the picture as the share image, both language versions linked.
+import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { UI, href, other, type Lang } from '../i18n/ui';
+import { formatDate, newsSlug, newsTranslationOf, readingMinutes, type News } from '../lib/content';
+import { backArrow } from '../lib/text';
+import { SITE } from '../site.config';
+
+interface Props { lang: Lang; entry: News }
+const { lang, entry } = Astro.props;
+const t = UI[lang];
+const d = entry.data;
+const { Content } = await render(entry);
+const slug = newsSlug(entry);
+const tr = await newsTranslationOf(entry);
+const own = href(lang, `/news/${slug}/`);
+const alternates = { [lang]: own, ...(tr ? { [other(lang)]: href(other(lang), `/news/${newsSlug(tr)}/`) } : {}) };
+const share = d.image ? (await getImage({ src: d.image, width: 1200, format: 'jpg', quality: 82 })).src : undefined;
+const pageUrl = new URL(own, SITE.url).href;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'NewsArticle',
+      headline: d.title,
+      description: d.description,
+      datePublished: d.date.toISOString(),
+      dateModified: (d.updated ?? d.date).toISOString(),
+      inLanguage: lang,
+      mainEntityOfPage: pageUrl,
+      url: pageUrl,
+      keywords: d.tags.join(', '),
+      ...(share ? { image: [new URL(share, SITE.url).href] } : {}),
+      ...(d.source ? { isBasedOn: d.source.url } : {}),
+      author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+      publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: `${SITE.url}/brand/logo.png` } },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: SITE.name, item: new URL(href(lang, '/'), SITE.url).href },
+        { '@type': 'ListItem', position: 2, name: t.nav.news, item: new URL(href(lang, '/news/'), SITE.url).href },
+        { '@type': 'ListItem', position: 3, name: d.title, item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+<Base lang={lang} title={d.title} description={d.description} path={`/news/${slug}/`} alternates={alternates}
+      type="article" image={share} jsonld={jsonld} published={d.date}>
+  <article class="post news-post">
+    <header class="page-head post-head">
+      <div class="wrap narrow">
+        <a class="back" href={href(lang, '/news/')}><span aria-hidden="true">{backArrow(lang)}</span> {t.back.news}</a>
+        {d.tags.length > 0 && <p class="news-kicker">{d.tags[0]}</p>}
+        <h1 class="page-title">{d.title}</h1>
+        <p class="lead">{d.description}</p>
+        <p class="post-meta">
+          <time datetime={d.date.toISOString()}>{formatDate(d.date, lang)}</time>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <span>{t.readTime(readingMinutes(entry.body ?? '', lang))}</span>
+          {tr && (<><span class="dot-sep" aria-hidden="true">·</span><a href={href(other(lang), `/news/${newsSlug(tr)}/`)} hreflang={other(lang)}>{t.translation}</a></>)}
+        </p>
+      </div>
+    </header>
+    {d.image && (
+      <figure class="wrap narrow cover">
+        <Image src={d.image} alt={d.imageAlt ?? ''} widths={[640, 960, 1280]} sizes="(max-width: 800px) 100vw, 760px"
+               loading="eager" fetchpriority="high" decoding="async" />
+      </figure>
+    )}
+    <div class="wrap narrow">
+      {d.summary.length > 0 && (
+        <aside class="key-points">
+          <h2 class="label">{t.news.keyPoints}</h2>
+          <ul>{d.summary.map((s) => <li>{s}</li>)}</ul>
+        </aside>
+      )}
+      <div class="prose">
+        <Content />
+      </div>
+      <footer class="post-foot">
+        {d.source && (
+          <p class="news-source">
+            <span>{t.news.source}:</span>
+            <a href={d.source.url} target="_blank" rel="noopener nofollow"><bdi>{d.source.name}</bdi> <span aria-hidden="true">↗</span></a>
+          </p>
+        )}
+        <p><a href={d.telegram ?? SITE.telegram.url} target="_blank" rel="noopener">📡 {t.news.channel} <span aria-hidden="true">↗</span></a></p>
+        {d.tags.length > 0 && <ul class="tags">{d.tags.map((x) => <li><bdi>#{x}</bdi></li>)}</ul>}
+      </footer>
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,12 @@
+---
+import NewsIndex from '@/views/NewsIndex.astro';
+import { news } from '@/lib/content';
+import { SITE } from '@/site.config';
+
+export async function getStaticPaths() {
+  const pages = Math.ceil((await news('fa')).length / SITE.postsPerPage);
+  return Array.from({ length: Math.max(0, pages - 1) }, (_, i) => ({ params: { page: String(i + 2) } }));
+}
+const n = Number(Astro.params.page);
+---
+<NewsIndex lang="fa" n={n} />

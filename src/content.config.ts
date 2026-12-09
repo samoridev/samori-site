@@ -27,6 +27,28 @@ const posts = defineCollection({
   }),
 });
 
+// News written by the content engine from the stories of the Telegram channel (approved in Telegram first).
+// File: news/{en,fa}/<date>-<slug>.md; the picture (if any) sits in news/images/ and both languages share it.
+const news = defineCollection({
+  loader: glob({ pattern: '{en,fa}/**/*.md', base: './src/content/news', generateId: byPath }),
+  schema: ({ image }) => z.object({
+    title: z.string(),
+    description: z.string(),
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    permalink: slug.optional(),
+    // the key points, shown in a box above the article
+    summary: z.array(z.string()).default([]),
+    tags: z.array(z.string()).default([]),
+    // only our own pictures (AI-made or the owner's), never a news-agency photo
+    image: image().optional(),
+    imageAlt: z.string().optional(),
+    source: z.object({ name: z.string(), url: z.string().url() }).optional(),
+    telegram: z.string().url().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
 const work = defineCollection({
   loader: glob({ pattern: '{en,fa}/**/*.md', base: './src/content/work', generateId: byPath }),
   schema: z.object({
@@ -70,4 +92,4 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { posts, work, services, pages };
+export const collections = { posts, news, work, services, pages };

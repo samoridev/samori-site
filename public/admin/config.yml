@@ -31,6 +31,38 @@ i18n:
   initial_locales: all # each entry starts with both languages; a language can be switched off per entry
 
 collections:
+  - name: news
+    label: News
+    label_singular: Story
+    description: "AI news written by the content engine and approved in Telegram. You can fix or hide a story here."
+    folder: src/content/news
+    create: true
+    i18n: true
+    format: frontmatter
+    extension: md
+    slug: "{{year}}-{{month}}-{{day}}-{{title}}"
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    media_folder: images
+    public_folder: ../images
+    fields:
+      - { label: Title, name: title, widget: string, i18n: true }
+      - { label: Summary, name: description, widget: text, i18n: true, hint: "One or two sentences. Shown in lists and in search results." }
+      - { label: Date, name: date, widget: datetime, i18n: duplicate }
+      - { label: Key points, name: summary, widget: list, required: false, i18n: true }
+      - { label: Tags, name: tags, widget: list, required: false, i18n: true }
+      - { label: Picture, name: image, widget: image, required: false, i18n: duplicate, hint: "Your own or AI-made pictures only. No photos from news agencies." }
+      - { label: Picture description, name: imageAlt, widget: string, required: false, i18n: true }
+      - label: Original story
+        name: source
+        widget: object
+        required: false
+        i18n: duplicate
+        fields:
+          - { label: Site name, name: name, widget: string }
+          - { label: Link, name: url, widget: string }
+      - { label: Draft (hidden from the site), name: draft, widget: boolean, default: false, required: false, i18n: duplicate }
+      - { label: Text, name: body, widget: markdown, i18n: true }
   - name: posts
     label: Writing
     label_singular: Post

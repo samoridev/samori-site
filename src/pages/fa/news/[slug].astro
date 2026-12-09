@@ -1,0 +1,10 @@
+---
+import NewsView from '@/views/NewsView.astro';
+import { news, newsSlug } from '@/lib/content';
+
+export async function getStaticPaths() {
+  return (await news('fa')).map((entry) => ({ params: { slug: newsSlug(entry) }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<NewsView lang="fa" entry={entry} />

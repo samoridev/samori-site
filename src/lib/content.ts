@@ -2,6 +2,7 @@ import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import type { Lang } from '../i18n/ui';
 
 export type Post = CollectionEntry<'posts'>;
+export type News = CollectionEntry<'news'>;
 export type Work = CollectionEntry<'work'>;
 export type Service = CollectionEntry<'services'>;
 export type Page = CollectionEntry<'pages'>;
@@ -16,11 +17,17 @@ export function postSlug(p: Post): string {
   return p.data.permalink ?? fileOf(p.id).replace(/^\d{4}-\d{2}-\d{2}-/, '');
 }
 export const workSlug = (w: Work) => fileOf(w.id);
+export const newsSlug = (n: News): string => n.data.permalink ?? fileOf(n.id).replace(/^\d{4}-\d{2}-\d{2}-/, '');
 
 const live = <T extends { data: { draft: boolean } }>(e: T) => !e.data.draft;
 
 export async function posts(lang: Lang): Promise<Post[]> {
   const all = await getCollection('posts', (p) => langOf(p.id) === lang && live(p));
+  return all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+}
+
+export async function news(lang: Lang): Promise<News[]> {
+  const all = await getCollection('news', (n) => langOf(n.id) === lang && live(n));
   return all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
@@ -44,6 +51,11 @@ export async function page(lang: Lang, name: string): Promise<Page> {
 export async function translationOf(p: Post): Promise<Post | undefined> {
   const other = langOf(p.id) === 'en' ? 'fa' : 'en';
   const t = await getEntry('posts', `${other}/${fileOf(p.id)}`);
+  return t && !t.data.draft ? t : undefined;
+}
+export async function newsTranslationOf(n: News): Promise<News | undefined> {
+  const other = langOf(n.id) === 'en' ? 'fa' : 'en';
+  const t = await getEntry('news', `${other}/${fileOf(n.id)}`);
   return t && !t.data.draft ? t : undefined;
 }
 export async function workTranslationOf(w: Work): Promise<Work | undefined> {
