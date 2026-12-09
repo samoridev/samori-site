@@ -1,0 +1,47 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { UI, href, type Lang } from '../i18n/ui';
+import { page } from '../lib/content';
+import { emphasize } from '../lib/text';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+const copy = await page(lang, 'about');
+const { Content } = await render(copy);
+const home = await page(lang, 'home');
+---
+<Base lang={lang} title={copy.data.title} description={copy.data.description} path="/about/">
+  <section class="page-head">
+    <div class="wrap">
+      <h1 class="page-title" set:html={emphasize(copy.data.heading)} />
+      {copy.data.intro && <p class="lead">{copy.data.intro}</p>}
+    </div>
+  </section>
+  <section class="section section-tight">
+    <div class="wrap section-grid">
+      <span class="label section-side" aria-hidden="true">SAMORI</span>
+      <div class="section-main prose"><Content /></div>
+    </div>
+  </section>
+  {copy.data.principles.length > 0 && (
+    <section class="section">
+      <div class="wrap section-grid">
+        <h2 class="label section-side">{t.labels.principles}</h2>
+        <ol class="principles section-main">
+          {copy.data.principles.map((p) => <li>{p}</li>)}
+        </ol>
+      </div>
+    </section>
+  )}
+  {home.data.cta && (
+    <section class="cta">
+      <div class="wrap cta-inner">
+        <h2 class="cta-title" set:html={emphasize(home.data.cta.title)} />
+        {home.data.cta.text && <p>{home.data.cta.text}</p>}
+        <div class="actions"><a class="btn btn-light" href={href(lang, '/contact/')}>{home.data.cta.button}</a></div>
+      </div>
+    </section>
+  )}
+</Base>

@@ -1,0 +1,205 @@
+# Admin panel of samori.tech (Sveltia CMS). It edits the files of the repository samoridev/samori-site
+# on GitHub: every save is a commit to main; GitHub then rebuilds the site and the server picks up the
+# new version within a few minutes. Sign in with a GitHub access token that can write to this repository.
+backend:
+  name: github
+  repo: samoridev/samori-site
+  branch: main
+  commit_messages:
+    create: "admin: add {{collection}} {{slug}}"
+    update: "admin: update {{collection}} {{slug}}"
+    delete: "admin: delete {{collection}} {{slug}}"
+    uploadMedia: "admin: upload {{path}}"
+    deleteMedia: "admin: delete {{path}}"
+
+site_url: https://samori.tech
+display_url: https://samori.tech
+logo_url: /brand/mark.png
+media_folder: public/media
+public_folder: /media
+slug:
+  encoding: ascii
+  clean_accents: true
+
+# English is the main language; Persian lives in a parallel folder (en/ and fa/) under each collection.
+i18n:
+  structure: multiple_folders
+  locales: [en, fa]
+  default_locale: en
+  save_all_locales: false
+
+collections:
+  - name: posts
+    label: Writing
+    label_singular: Post
+    description: "Articles. Write English first; add the Persian version on the فا tab when you want one."
+    folder: src/content/posts
+    create: true
+    i18n: true
+    format: frontmatter
+    extension: md
+    slug: "{{year}}-{{month}}-{{day}}-{{title}}"
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string, i18n: true }
+      - { label: Summary, name: description, widget: text, i18n: true, hint: "One or two sentences. Shown in lists and in search results." }
+      - { label: Date, name: date, widget: datetime, i18n: duplicate }
+      - { label: Updated, name: updated, widget: datetime, required: false, i18n: duplicate }
+      - label: Address
+        name: permalink
+        widget: string
+        required: false
+        i18n: duplicate
+        hint: "Optional. Latin letters, digits and dashes, e.g. my-first-post. Empty = taken from the file name."
+        pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', "Use lowercase latin letters, digits and dashes only"]
+      - { label: Tags, name: tags, widget: list, required: false, i18n: true }
+      - { label: Cover image, name: cover, widget: image, required: false, i18n: duplicate, hint: "Your own images only. No photos from news agencies." }
+      - { label: Cover description, name: coverAlt, widget: string, required: false, i18n: true }
+      - { label: Draft (hidden from the site), name: draft, widget: boolean, default: false, required: false, i18n: duplicate }
+      - label: Source
+        name: source
+        widget: select
+        default: manual
+        i18n: duplicate
+        options: [{ label: Written by hand, value: manual }, { label: Content engine, value: engine }]
+      - { label: Telegram post link, name: telegram, widget: string, required: false, i18n: duplicate }
+      - label: Sources
+        name: sources
+        widget: list
+        required: false
+        i18n: true
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Link, name: url, widget: string }
+      - { label: Text, name: body, widget: markdown, i18n: true }
+
+  - name: work
+    label: Work
+    label_singular: Project
+    folder: src/content/work
+    create: true
+    i18n: true
+    format: frontmatter
+    extension: md
+    slug: "{{title}}"
+    summary: "{{title}}"
+    sortable_fields: [order, title]
+    fields:
+      - { label: Title, name: title, widget: string, i18n: true }
+      - { label: Summary, name: summary, widget: text, i18n: true }
+      - label: Status
+        name: status
+        widget: select
+        i18n: duplicate
+        options: [{ label: Live, value: live }, { label: In development, value: building }, { label: Planned, value: planned }]
+      - { label: Year, name: year, widget: string, i18n: duplicate }
+      - { label: Role, name: role, widget: string, required: false, i18n: true }
+      - { label: Built with, name: stack, widget: list, required: false, i18n: duplicate }
+      - { label: Order (small numbers first), name: order, widget: number, value_type: int, default: 10, i18n: duplicate }
+      - { label: Link, name: link, widget: string, required: false, i18n: duplicate }
+      - { label: Link label, name: linkLabel, widget: string, required: false, i18n: true }
+      - { label: Draft (hidden from the site), name: draft, widget: boolean, default: false, required: false, i18n: duplicate }
+      - { label: Case study, name: body, widget: markdown, i18n: true }
+
+  - name: services
+    label: Services
+    label_singular: Service
+    folder: src/content/services
+    create: true
+    i18n: true
+    format: frontmatter
+    extension: md
+    slug: "{{title}}"
+    summary: "{{title}}"
+    sortable_fields: [order, title]
+    fields:
+      - { label: Title, name: title, widget: string, i18n: true }
+      - { label: Summary, name: summary, widget: text, i18n: true }
+      - { label: Includes, name: includes, widget: list, required: false, i18n: true }
+      - { label: Order (small numbers first), name: order, widget: number, value_type: int, default: 10, i18n: duplicate }
+      - { label: Draft (hidden from the site), name: draft, widget: boolean, default: false, required: false, i18n: duplicate }
+
+  - name: pages
+    label: Pages
+    description: "Text of the fixed pages. In headings, put *stars* around words to set them in italic."
+    i18n: true
+    format: frontmatter
+    files:
+      - name: home
+        label: Home
+        file: "src/content/pages/{{locale}}/home.md"
+        fields:
+          - { label: Browser title, name: title, widget: string, i18n: true }
+          - { label: Search description, name: description, widget: text, i18n: true }
+          - { label: Heading, name: heading, widget: string, i18n: true }
+          - { label: Intro, name: intro, widget: text, required: false, i18n: true }
+          - { label: Now (what you are working on), name: now, widget: string, required: false, i18n: true }
+          - label: Closing call to action
+            name: cta
+            widget: object
+            required: false
+            i18n: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text, required: false }
+              - { label: Button, name: button, widget: string }
+      - name: services
+        label: Services page
+        file: "src/content/pages/{{locale}}/services.md"
+        fields:
+          - { label: Browser title, name: title, widget: string, i18n: true }
+          - { label: Search description, name: description, widget: text, i18n: true }
+          - { label: Heading, name: heading, widget: string, i18n: true }
+          - { label: Intro, name: intro, widget: text, required: false, i18n: true }
+          - label: How I work (steps)
+            name: steps
+            widget: list
+            required: false
+            i18n: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+          - label: Questions
+            name: faq
+            widget: list
+            required: false
+            i18n: true
+            fields:
+              - { label: Question, name: q, widget: string }
+              - { label: Answer, name: a, widget: text }
+      - name: work
+        label: Work page
+        file: "src/content/pages/{{locale}}/work.md"
+        fields:
+          - { label: Browser title, name: title, widget: string, i18n: true }
+          - { label: Search description, name: description, widget: text, i18n: true }
+          - { label: Heading, name: heading, widget: string, i18n: true }
+          - { label: Intro, name: intro, widget: text, required: false, i18n: true }
+      - name: writing
+        label: Writing page
+        file: "src/content/pages/{{locale}}/writing.md"
+        fields:
+          - { label: Browser title, name: title, widget: string, i18n: true }
+          - { label: Search description, name: description, widget: text, i18n: true }
+          - { label: Heading, name: heading, widget: string, i18n: true }
+          - { label: Intro, name: intro, widget: text, required: false, i18n: true }
+      - name: about
+        label: About page
+        file: "src/content/pages/{{locale}}/about.md"
+        fields:
+          - { label: Browser title, name: title, widget: string, i18n: true }
+          - { label: Search description, name: description, widget: text, i18n: true }
+          - { label: Heading, name: heading, widget: string, i18n: true }
+          - { label: Intro, name: intro, widget: text, required: false, i18n: true }
+          - { label: Principles, name: principles, widget: list, required: false, i18n: true }
+          - { label: Story, name: body, widget: markdown, i18n: true }
+      - name: contact
+        label: Contact page
+        file: "src/content/pages/{{locale}}/contact.md"
+        fields:
+          - { label: Browser title, name: title, widget: string, i18n: true }
+          - { label: Search description, name: description, widget: text, i18n: true }
+          - { label: Heading, name: heading, widget: string, i18n: true }
+          - { label: Intro, name: intro, widget: text, required: false, i18n: true }
+          - { label: Side text, name: body, widget: markdown, i18n: true }

@@ -1,0 +1,28 @@
+---
+title: "Services"
+description: "Workflow automation, content engines, AI assistants and AI visuals, built on n8n and current AI models, with approvals, logs and spending caps."
+heading: "What I *build*"
+intro: "Four kinds of work, one approach: start small, prove it on real tasks, then automate more."
+steps:
+  - title: "A short call"
+    text: "Thirty minutes about the work you want off your plate. No preparation needed."
+  - title: "A written plan"
+    text: "What gets automated, what stays with a person, what it costs to build and what it costs to run each month."
+  - title: "Built in small steps"
+    text: "You try each part as soon as it is ready. Everything runs on your own accounts, so you own every workflow and every key."
+  - title: "Hand-over"
+    text: "Plain-language documentation and a walkthrough. If you like, I keep it running for a monthly fee."
+faq:
+  - q: "Do I need to be technical?"
+    a: "No. You use the system through tools you already know, such as Telegram, email or a spreadsheet. I take care of the technical side and explain it in plain language."
+  - q: "What does it cost to run?"
+    a: "Each plan includes an estimate of the monthly running cost before anything is built, and every live system has a hard spending cap, so there are no surprise bills."
+  - q: "Who owns the result?"
+    a: "You do. Workflows, prompts, accounts and data live in your own accounts, and the documentation explains how everything fits together."
+  - q: "Will it work with the tools I already use?"
+    a: "Usually, yes. n8n connects to hundreds of services out of the box, and anything with an API can be added."
+  - q: "What if the AI gets something wrong?"
+    a: "Anything that goes out under your name waits for your approval, and every step is logged, so mistakes are caught early and can be traced."
+  - q: "Do you work with clients outside New York?"
+    a: "Yes. The work is done remotely, and calls are scheduled at a time that suits you."
+---

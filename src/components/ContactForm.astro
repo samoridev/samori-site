@@ -1,0 +1,98 @@
+---
+// Contact form: sends to the n8n workflow "SAMORI · Site contact", which forwards it to the owner's Telegram.
+// Spam guards: a hidden field people never fill, and a minimum time on the page before sending.
+import { UI, type Lang } from '../i18n/ui';
+import { SITE } from '../site.config';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const f = UI[lang].form;
+const strings = JSON.stringify({ sending: f.sending, send: f.send, ok: f.ok, fail: f.fail, invalid: f.invalid });
+---
+<form class="contact-form" data-contact data-endpoint={SITE.contactEndpoint} data-lang={lang} data-strings={strings} novalidate>
+  <div class="field-row">
+    <div class="field">
+      <label for="cf-name">{f.name}</label>
+      <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required />
+    </div>
+    <div class="field">
+      <label for="cf-email">{f.email}</label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="200" required dir="ltr" />
+    </div>
+  </div>
+  <div class="field-row">
+    <div class="field">
+      <label for="cf-topic">{f.topic}</label>
+      <select id="cf-topic" name="topic">
+        {Object.entries(f.topics).map(([v, label]) => <option value={v}>{label}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <label for="cf-budget">{f.budget}</label>
+      <select id="cf-budget" name="budget">
+        {Object.entries(f.budgets).map(([v, label]) => <option value={v}>{label}</option>)}
+      </select>
+    </div>
+  </div>
+  <div class="field">
+    <label for="cf-message">{f.message}</label>
+    <textarea id="cf-message" name="message" rows="6" maxlength="4000" required placeholder={f.messageHint}></textarea>
+  </div>
+  <div class="hp" aria-hidden="true">
+    <label for="cf-website">Website</label>
+    <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <div class="form-foot">
+    <button class="btn" type="submit">{f.send}</button>
+    <p class="form-note">{f.privacy}</p>
+  </div>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact]');
+  if (form) {
+    const started = Date.now();
+    const s = JSON.parse(form.dataset.strings!) as Record<string, string>;
+    const status = form.querySelector<HTMLElement>('.form-status')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const val = (n: string) => ((form.elements.namedItem(n) as HTMLInputElement | null)?.value ?? '').trim();
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = {
+        name: val('name'), email: val('email'), topic: val('topic'), budget: val('budget'),
+        message: val('message'), website: val('website'), lang: form.dataset.lang, page: location.pathname,
+        elapsed: Date.now() - started,
+      };
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email);
+      if (!data.name || !emailOk || data.message.length < 10) {
+        status.textContent = s.invalid;
+        status.className = 'form-status is-error';
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = s.sending;
+      status.textContent = '';
+      status.className = 'form-status';
+      try {
+        const res = await fetch(form.dataset.endpoint!, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || !out.ok) throw new Error('not sent');
+        form.reset();
+        status.textContent = s.ok;
+        status.className = 'form-status is-ok';
+      } catch {
+        status.textContent = s.fail;
+        status.className = 'form-status is-error';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = s.send;
+      }
+    });
+  }
+</script>

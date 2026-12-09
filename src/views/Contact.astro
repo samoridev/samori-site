@@ -1,0 +1,30 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ContactForm from '../components/ContactForm.astro';
+import type { Lang } from '../i18n/ui';
+import { page } from '../lib/content';
+import { emphasize } from '../lib/text';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const copy = await page(lang, 'contact');
+const { Content } = await render(copy);
+---
+<Base lang={lang} title={copy.data.title} description={copy.data.description} path="/contact/">
+  <section class="page-head">
+    <div class="wrap">
+      <h1 class="page-title" set:html={emphasize(copy.data.heading)} />
+      {copy.data.intro && <p class="lead">{copy.data.intro}</p>}
+    </div>
+  </section>
+  <section class="section section-tight">
+    <div class="wrap contact-grid">
+      <ContactForm lang={lang} />
+      <aside class="contact-side prose">
+        <Content />
+        <button class="btn btn-outline" type="button" data-open-chat>{lang === 'fa' ? 'گفت‌وگو با دستیار' : 'Chat with the assistant'}</button>
+      </aside>
+    </div>
+  </section>
+</Base>

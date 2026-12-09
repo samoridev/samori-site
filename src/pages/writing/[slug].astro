@@ -1,0 +1,10 @@
+---
+import PostView from '@/views/PostView.astro';
+import { posts, postSlug } from '@/lib/content';
+
+export async function getStaticPaths() {
+  return (await posts('en')).map((entry) => ({ params: { slug: postSlug(entry) }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<PostView lang="en" entry={entry} />

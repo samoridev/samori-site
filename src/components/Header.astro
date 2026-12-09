@@ -1,21 +1,38 @@
 ---
-import { NAV, SITE } from '../site.config';
+import { UI, href, other, type Lang } from '../i18n/ui';
 
-const path = Astro.url.pathname;
-const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+interface Props { lang: Lang; path: string; otherUrl?: string }
+const { lang, path, otherUrl } = Astro.props;
+const t = UI[lang];
+const items = [
+  { key: 'work', path: '/work/' },
+  { key: 'services', path: '/services/' },
+  { key: 'writing', path: '/writing/' },
+  { key: 'about', path: '/about/' },
+] as const;
+const current = (p: string) => path === p || (p !== '/' && path.startsWith(p));
+const switchUrl = otherUrl ?? href(other(lang), '/');
 ---
-
 <header class="site-header">
-  <div class="wrap bar">
-    <a class="brand" href="/" aria-label={`${SITE.name}، صفحهٔ اصلی`}>
-      <img class="brand-mark" src="/brand/mark.png" alt="" width="71" height="36" />
-      <img class="brand-word" src="/brand/wordmark.png" alt={SITE.name} width="110" height="20" />
+  <div class="wrap header-row">
+    <a class="brand" href={href(lang, '/')} aria-label="SAMORI — home">
+      <img src="/brand/mark.png" alt="" width="46" height="23" />
+      <img src="/brand/wordmark.png" alt="SAMORI" width="80" height="14" />
     </a>
-    <nav class="nav" aria-label="منوی اصلی">
-      {NAV.map((item) => (
-        <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+    <nav class="nav" aria-label={lang === 'fa' ? 'منوی اصلی' : 'Main'}>
+      {items.map((i) => (
+        <a href={href(lang, i.path)} aria-current={current(i.path) ? 'page' : undefined}>{t.nav[i.key]}</a>
       ))}
-      <a class="nav-cta" href={SITE.telegram.url} rel="noopener">تلگرام</a>
+      <a class="nav-cta" href={href(lang, '/contact/')} aria-current={current('/contact/') ? 'page' : undefined}>{t.nav.contact}</a>
+      <a class="lang-switch" href={switchUrl} hreflang={other(lang)} lang={other(lang)} title={t.switchLabel}>{t.switchTo}</a>
     </nav>
+    <details class="mobile-menu">
+      <summary>{t.menu}</summary>
+      <div class="mobile-panel">
+        {items.map((i) => <a href={href(lang, i.path)} aria-current={current(i.path) ? 'page' : undefined}>{t.nav[i.key]}</a>)}
+        <a href={href(lang, '/contact/')}>{t.nav.contact}</a>
+        <a class="lang-switch" href={switchUrl} hreflang={other(lang)} lang={other(lang)}>{t.switchTo}</a>
+      </div>
+    </details>
   </div>
 </header>

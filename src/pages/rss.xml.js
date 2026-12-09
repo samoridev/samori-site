@@ -1,20 +1,19 @@
 import rss from '@astrojs/rss';
-import { publishedPosts } from '../lib/posts';
-import { SITE } from '../site.config';
+import { posts, postSlug } from '@/lib/content';
+import { href } from '@/i18n/ui';
 
 export async function GET(context) {
-  const posts = (await publishedPosts()).slice(0, 50);
+  const list = await posts('en');
   return rss({
-    title: SITE.title,
-    description: SITE.description,
+    title: 'SAMORI — Writing',
+    description: 'Notes on building AI systems that do real work.',
     site: context.site,
-    customData: '<language>fa</language>',
-    items: posts.map((post) => ({
-      title: post.data.title,
-      description: post.data.description,
-      pubDate: post.data.date,
-      link: `/blog/${post.id}/`,
-      categories: post.data.tags,
+    items: list.map((p) => ({
+      title: p.data.title,
+      description: p.data.description,
+      pubDate: p.data.date,
+      link: href('en', `/writing/${postSlug(p)}/`),
     })),
+    customData: '<language>en-us</language>',
   });
 }

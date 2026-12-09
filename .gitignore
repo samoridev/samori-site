@@ -7,3 +7,4 @@ dist/
 deploy/.env
 deploy/deploy_key
 deploy/deploy_key.pub
+public/admin/cms/

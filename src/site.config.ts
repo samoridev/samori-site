@@ -1,25 +1,16 @@
-// Everything about the brand that the pages show, in one place.
-// To change the site's words, change them here (not inside the pages).
+// Site-wide settings. Page copy lives in src/content (editable in the admin panel at /admin/);
+// interface words (menus, buttons, form labels) live in src/i18n/ui.ts.
+
 export const SITE = {
   url: 'https://samori.tech',
   name: 'SAMORI',
-  title: 'SAMORI | هوش مصنوعی و تکنولوژی',
-  description:
-    'خبر و تحلیل هوش مصنوعی و تکنولوژی به فارسی، و ابزارهایی که SAMORI برای ساخت خودکار محتوا می‌سازد.',
-  hero: {
-    title: 'هوش مصنوعی و تکنولوژی، روشن و کاربردی',
-    text: 'هر روز مهم‌ترین خبرهای هوش مصنوعی و تکنولوژی را ساده و دقیق می‌نویسیم، و ابزارهایی می‌سازیم که ساختن محتوا را خودکار می‌کنند.',
-  },
-  lang: 'fa',
-  dir: 'rtl',
-  telegram: { name: 'نبض تکنولوژی', url: 'https://t.me/tech_pulse_fa', handle: '@tech_pulse_fa' },
+  city: 'New York',
+  // n8n webhooks (workflows "SAMORI · Site chat" and "SAMORI · Site contact" in the engine repo)
+  chatEndpoint: 'https://n8n.samori.tech/webhook/samori-chat',
+  contactEndpoint: 'https://n8n.samori.tech/webhook/samori-contact',
+  // the Persian tech channel run by the content engine
+  telegram: { url: 'https://t.me/tech_pulse_fa', handle: '@tech_pulse_fa' },
   postsPerPage: 12,
-  homePosts: 6,
+  homePosts: 3,
+  founded: 2026,
 };
-
-export const NAV = [
-  { href: '/', label: 'خانه' },
-  { href: '/blog/', label: 'نوشته‌ها' },
-  { href: '/projects/', label: 'پروژه‌ها' },
-  { href: '/about/', label: 'درباره' },
-];

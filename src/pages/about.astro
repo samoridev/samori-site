@@ -1,23 +1,4 @@
 ---
-import Base from '../layouts/Base.astro';
-import { SITE } from '../site.config';
+import About from '@/views/About.astro';
 ---
-
-<Base title="درباره" description="SAMORI چیست و اینجا چه منتشر می‌شود.">
-  <section class="narrow page-head">
-    <h1>دربارهٔ SAMORI</h1>
-    <p class="lead">{SITE.description}</p>
-  </section>
-  <section class="narrow section prose">
-    <h2>اینجا چه منتشر می‌شود</h2>
-    <ul>
-      <li>نوشته‌هایی دربارهٔ تازه‌های هوش مصنوعی و تکنولوژی، کامل‌تر از پست‌های کوتاه کانال.</li>
-      <li>پروژه‌ها و ابزارهایی که SAMORI برای ساختن خودکار محتوا می‌سازد.</li>
-    </ul>
-    <h2>کانال تلگرام</h2>
-    <p>
-      خبرهای کوتاه هر روز در کانال «{SITE.telegram.name}» منتشر می‌شود:
-      <a href={SITE.telegram.url} rel="noopener" dir="ltr">{SITE.telegram.handle}</a>
-    </p>
-  </section>
-</Base>
+<About lang="en" />

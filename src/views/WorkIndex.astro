@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkRows from '../components/WorkRows.astro';
+import type { Lang } from '../i18n/ui';
+import { page, work } from '../lib/content';
+import { emphasize } from '../lib/text';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const copy = await page(lang, 'work');
+const items = await work(lang);
+---
+<Base lang={lang} title={copy.data.title} description={copy.data.description} path="/work/">
+  <section class="page-head">
+    <div class="wrap">
+      <h1 class="page-title" set:html={emphasize(copy.data.heading)} />
+      {copy.data.intro && <p class="lead">{copy.data.intro}</p>}
+    </div>
+  </section>
+  <section class="section section-tight">
+    <div class="wrap">
+      <WorkRows lang={lang} items={items} />
+    </div>
+  </section>
+</Base>

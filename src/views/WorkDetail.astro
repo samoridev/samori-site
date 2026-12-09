@@ -1,0 +1,39 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { UI, href, type Lang } from '../i18n/ui';
+import { num, workSlug, workTranslationOf, type Work } from '../lib/content';
+import { backArrow } from '../lib/text';
+
+interface Props { lang: Lang; entry: Work }
+const { lang, entry } = Astro.props;
+const t = UI[lang];
+const d = entry.data;
+const { Content } = await render(entry);
+const slug = workSlug(entry);
+const tr = await workTranslationOf(entry);
+const alternates = { [lang]: href(lang, `/work/${slug}/`), ...(tr ? { [lang === 'en' ? 'fa' : 'en']: href(lang === 'en' ? 'fa' : 'en', `/work/${slug}/`) } : {}) };
+---
+<Base lang={lang} title={d.title} description={d.summary} path={`/work/${slug}/`} alternates={alternates}>
+  <article>
+    <header class="page-head">
+      <div class="wrap">
+        <a class="back" href={href(lang, '/work/')}><span aria-hidden="true">{backArrow(lang)}</span> {t.back.work}</a>
+        <h1 class="page-title">{d.title}</h1>
+        <p class="lead">{d.summary}</p>
+        <dl class="facts">
+          <div><dt>{t.year}</dt><dd>{num(Number(d.year), lang).replace(/٬/g, '')}</dd></div>
+          <div><dt>{lang === 'fa' ? 'وضعیت' : 'Status'}</dt><dd><span class={`status status-${d.status}`}>{t.status[d.status]}</span></dd></div>
+          {d.role && <div><dt>{t.role}</dt><dd>{d.role}</dd></div>}
+          {d.stack.length > 0 && <div><dt>{t.stack}</dt><dd dir="ltr">{d.stack.join(' · ')}</dd></div>}
+        </dl>
+        {d.link && <a class="btn btn-outline" href={d.link} target="_blank" rel="noopener">{d.linkLabel ?? t.visit} <span aria-hidden="true">↗</span></a>}
+      </div>
+    </header>
+    <div class="wrap">
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+</Base>

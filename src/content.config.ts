@@ -2,40 +2,72 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const url = z.string().regex(/^https?:\/\//, 'must start with http:// or https://');
+// Every collection keeps one folder per language: en/ and fa/. A translation has the same file name in
+// the other folder (this is also how the admin panel at /admin/ stores them). Entry id = "en/<file name>".
+const byPath = ({ entry }: { entry: string }) => entry.replace(/\.mdx?$/, '');
+const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'lowercase latin letters, digits and dashes');
 
-// A post is one Markdown file in src/content/posts/, named YYYY-MM-DD-<slug>.md.
-// The content engine writes the same format; see README-fa.md.
 const posts = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
+  loader: glob({ pattern: '{en,fa}/**/*.md', base: './src/content/posts', generateId: byPath }),
   schema: z.object({
-    title: z.string().min(3),
-    description: z.string().min(10),
+    title: z.string(),
+    description: z.string(),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
-    slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'English letters, digits and dashes only').optional(),
+    // URL part of the post (latin); default: the file name without its date
+    permalink: slug.optional(),
     tags: z.array(z.string()).default([]),
-    cover: z.string().optional(), // e.g. /images/posts/<slug>.jpg (file in public/images/posts/)
+    // an image under public/ (the admin panel uploads to /media/); never a news-agency photo
+    cover: z.string().optional(),
     coverAlt: z.string().optional(),
     source: z.enum(['manual', 'engine']).default('manual'),
-    telegram: url.optional(), // link to the same story on the Telegram channel
-    sources: z.array(z.object({ title: z.string(), url })).default([]),
+    telegram: z.string().url().optional(),
+    sources: z.array(z.object({ title: z.string(), url: z.string().url() })).default([]),
     draft: z.boolean().default(false),
   }),
 });
 
-// A project is one Markdown file in src/content/projects/.
-const projects = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+const work = defineCollection({
+  loader: glob({ pattern: '{en,fa}/**/*.md', base: './src/content/work', generateId: byPath }),
   schema: z.object({
     title: z.string(),
     summary: z.string(),
-    status: z.enum(['live', 'building', 'planned']).default('building'),
+    status: z.enum(['live', 'building', 'planned']),
+    year: z.coerce.string(),
+    role: z.string().optional(),
+    stack: z.array(z.string()).default([]),
     order: z.number().default(100),
-    link: url.optional(),
+    link: z.string().url().optional(),
     linkLabel: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });
 
-export const collections = { posts, projects };
+const services = defineCollection({
+  loader: glob({ pattern: '{en,fa}/**/*.md', base: './src/content/services', generateId: byPath }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    includes: z.array(z.string()).default([]),
+    order: z.number().default(100),
+    draft: z.boolean().default(false),
+  }),
+});
+
+// Copy of the fixed pages (home, services, work, writing, about, contact).
+const pages = defineCollection({
+  loader: glob({ pattern: '{en,fa}/*.md', base: './src/content/pages', generateId: byPath }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    heading: z.string(),
+    intro: z.string().optional(),
+    now: z.string().optional(),
+    cta: z.object({ title: z.string(), text: z.string().optional(), button: z.string() }).optional(),
+    steps: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    principles: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = { posts, work, services, pages };

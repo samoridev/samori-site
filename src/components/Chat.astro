@@ -1,0 +1,179 @@
+---
+// The site assistant: a small chat window that talks to the n8n workflow "SAMORI · Site chat".
+// No outside scripts; the conversation is kept only in this browser tab (sessionStorage).
+import { UI, type Lang } from '../i18n/ui';
+import { SITE } from '../site.config';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = UI[lang].chat;
+const strings = JSON.stringify({ hello: c.hello, typing: c.typing, error: c.error, limit: c.limit });
+---
+<div class="chat" data-chat data-endpoint={SITE.chatEndpoint} data-lang={lang} data-strings={strings}>
+  <button class="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel">
+    <span class="chat-dot" aria-hidden="true"></span>{c.open}
+  </button>
+  <section id="chat-panel" class="chat-panel" aria-label={c.title} hidden>
+    <header class="chat-head">
+      <div>
+        <strong>{c.title}</strong>
+        <span>{c.note}</span>
+      </div>
+      <button type="button" class="chat-clear">{c.clear}</button>
+      <button type="button" class="chat-close" aria-label={c.close}>×</button>
+    </header>
+    <ol class="chat-log" aria-live="polite"></ol>
+    <div class="chat-suggest">
+      {c.suggestions.map((s) => <button type="button">{s}</button>)}
+    </div>
+    <form class="chat-form">
+      <label class="visually-hidden" for="chat-input">{c.placeholder}</label>
+      <textarea id="chat-input" rows="1" maxlength="800" placeholder={c.placeholder} autocomplete="off"></textarea>
+      <button type="submit">{c.send}</button>
+    </form>
+  </section>
+</div>
+
+<script>
+  type Msg = { role: 'user' | 'assistant'; content: string };
+  type State = { session: string; messages: Msg[] };
+
+  const root = document.querySelector<HTMLElement>('[data-chat]');
+  if (root) init(root);
+
+  function init(root: HTMLElement) {
+    const endpoint = root.dataset.endpoint!;
+    const lang = root.dataset.lang!;
+    const s = JSON.parse(root.dataset.strings!) as Record<string, string>;
+    const toggle = root.querySelector<HTMLButtonElement>('.chat-toggle')!;
+    const panel = root.querySelector<HTMLElement>('.chat-panel')!;
+    const log = root.querySelector<HTMLOListElement>('.chat-log')!;
+    const form = root.querySelector<HTMLFormElement>('.chat-form')!;
+    const input = form.querySelector('textarea')!;
+    const sendBtn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const suggest = root.querySelector<HTMLElement>('.chat-suggest')!;
+    const KEY = 'samori-chat-v1';
+    let busy = false;
+    let state: State = load();
+
+    function load(): State {
+      try {
+        const v = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+        if (v && typeof v.session === 'string' && Array.isArray(v.messages)) return v;
+      } catch { /* a broken or blocked storage starts a fresh chat */ }
+      return { session: crypto.randomUUID(), messages: [] };
+    }
+    function save() {
+      state.messages = state.messages.slice(-24);
+      try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch { /* private mode */ }
+    }
+
+    // links in answers: only http(s) addresses become links; everything else stays plain text
+    function fill(el: HTMLElement, text: string) {
+      const re = /https?:\/\/[^\s<>"']+[^\s<>"'.,;:!?)\]]/g;
+      let last = 0;
+      for (const m of text.matchAll(re)) {
+        el.append(text.slice(last, m.index));
+        const a = document.createElement('a');
+        a.href = m[0];
+        a.textContent = m[0].replace(/^https:\/\/samori\.tech/, 'samori.tech');
+        if (!m[0].startsWith('https://samori.tech')) { a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; }
+        el.append(a);
+        last = m.index! + m[0].length;
+      }
+      el.append(text.slice(last));
+    }
+    function bubble(role: string, text: string, cls = '') {
+      const li = document.createElement('li');
+      li.className = `msg ${role === 'user' ? 'msg-user' : 'msg-bot'} ${cls}`.trim();
+      li.dir = 'auto';
+      fill(li, text);
+      log.append(li);
+      return li;
+    }
+    function render() {
+      log.replaceChildren();
+      bubble('assistant', s.hello);
+      for (const m of state.messages) bubble(m.role, m.content);
+      suggest.hidden = state.messages.length > 0;
+      log.scrollTop = log.scrollHeight;
+    }
+    function open(yes: boolean) {
+      panel.hidden = !yes;
+      toggle.setAttribute('aria-expanded', String(yes));
+      root.classList.toggle('is-open', yes);
+      if (yes) { render(); input.focus(); }
+    }
+
+    async function ask(text: string) {
+      if (busy || !text) return;
+      busy = true;
+      sendBtn.disabled = true;
+      state.messages.push({ role: 'user', content: text.slice(0, 800) });
+      save();
+      render();
+      const wait = bubble('assistant', s.typing, 'msg-wait');
+      log.scrollTop = log.scrollHeight;
+      let reply = s.error;
+      try {
+        const ctl = new AbortController();
+        const timer = setTimeout(() => ctl.abort(), 45000);
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ session: state.session, lang, page: location.pathname, messages: state.messages.slice(-12) }),
+          signal: ctl.signal,
+        });
+        clearTimeout(timer);
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && typeof data.reply === 'string' && data.reply.trim()) reply = data.reply.trim();
+        else if (res.status === 429 || data.limited) reply = s.limit;
+      } catch { /* network error or timeout: the error text below */ }
+      wait.remove();
+      if (reply !== s.error && reply !== s.limit) {
+        state.messages.push({ role: 'assistant', content: reply });
+        save();
+        bubble('assistant', reply);
+      } else {
+        state.messages.pop(); // the question can be sent again
+        save();
+        render();
+        bubble('assistant', reply, 'msg-error');
+        input.value = text;
+      }
+      log.scrollTop = log.scrollHeight;
+      busy = false;
+      sendBtn.disabled = false;
+    }
+
+    toggle.addEventListener('click', () => open(panel.hidden));
+    root.querySelector('.chat-close')!.addEventListener('click', () => { open(false); toggle.focus(); });
+    root.querySelector('.chat-clear')!.addEventListener('click', () => {
+      state = { session: crypto.randomUUID(), messages: [] };
+      save();
+      render();
+      input.focus();
+    });
+    root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { open(false); toggle.focus(); } });
+    suggest.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button');
+      if (b) ask(b.textContent!.trim());
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      input.value = '';
+      input.style.height = '';
+      ask(text);
+    });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }
+    });
+    input.addEventListener('input', () => {
+      input.style.height = '';
+      input.style.height = Math.min(input.scrollHeight, 140) + 'px';
+    });
+    document.querySelectorAll<HTMLElement>('[data-open-chat]').forEach((b) =>
+      b.addEventListener('click', (e) => { e.preventDefault(); open(true); }));
+  }
+</script>

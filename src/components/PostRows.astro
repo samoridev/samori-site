@@ -1,0 +1,27 @@
+---
+import { href, UI, type Lang } from '../i18n/ui';
+import { formatDate, postSlug, readingMinutes, type Post } from '../lib/content';
+
+interface Props { lang: Lang; posts: Post[] }
+const { lang, posts } = Astro.props;
+const t = UI[lang];
+---
+{posts.length === 0 ? <p class="muted">{t.noPosts}</p> : (
+  <ul class="rows post-rows">
+    {posts.map((p) => (
+      <li>
+        <a class="row-link" href={href(lang, `/writing/${postSlug(p)}/`)}>
+          <span class="row-meta">
+            <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, lang)}</time>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <span>{t.readTime(readingMinutes(p.body ?? '', lang))}</span>
+          </span>
+          <span class="row-main">
+            <span class="row-title">{p.data.title}</span>
+            <span class="row-text">{p.data.description}</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}

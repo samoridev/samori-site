@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import ServiceList from '../components/ServiceList.astro';
+import WorkRows from '../components/WorkRows.astro';
+import PostRows from '../components/PostRows.astro';
+import { UI, href, type Lang } from '../i18n/ui';
+import { page, posts, services, work } from '../lib/content';
+import { arrow, emphasize } from '../lib/text';
+import { SITE } from '../site.config';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+const copy = await page(lang, 'home');
+const svc = await services(lang);
+const items = (await work(lang)).slice(0, 4);
+const latest = (await posts(lang)).slice(0, SITE.homePosts);
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: SITE.name,
+  url: SITE.url,
+  logo: `${SITE.url}/brand/logo.png`,
+  image: `${SITE.url}/og-default.png`,
+  description: copy.data.description,
+  address: { '@type': 'PostalAddress', addressLocality: 'New York', addressRegion: 'NY', addressCountry: 'US' },
+  knowsLanguage: ['en', 'fa'],
+  sameAs: [SITE.telegram.url],
+};
+---
+<Base lang={lang} title={copy.data.title} description={copy.data.description} path="/" jsonld={jsonld}>
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="hero-title" set:html={emphasize(copy.data.heading)} />
+      {copy.data.intro && <p class="hero-text">{copy.data.intro}</p>}
+      <div class="actions">
+        <a class="btn" href={href(lang, '/contact/')}>{t.start}</a>
+        <a class="link-arrow" href={href(lang, '/work/')}>{t.seeWork} <span aria-hidden="true">{arrow(lang)}</span></a>
+      </div>
+      {copy.data.now && (
+        <p class="now"><span class="label">{t.labels.now}</span><span>{copy.data.now}</span></p>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap section-grid">
+      <h2 class="label section-side">{t.labels.services}</h2>
+      <div class="section-main">
+        <ServiceList lang={lang} items={svc} />
+        <a class="link-arrow more" href={href(lang, '/services/')}>{t.more.services} <span aria-hidden="true">{arrow(lang)}</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap section-grid">
+      <h2 class="label section-side">{t.labels.work}</h2>
+      <div class="section-main">
+        <WorkRows lang={lang} items={items} />
+        <a class="link-arrow more" href={href(lang, '/work/')}>{t.more.work} <span aria-hidden="true">{arrow(lang)}</span></a>
+      </div>
+    </div>
+  </section>
+
+  {latest.length > 0 && (
+    <section class="section">
+      <div class="wrap section-grid">
+        <h2 class="label section-side">{t.labels.writing}</h2>
+        <div class="section-main">
+          <PostRows lang={lang} posts={latest} />
+          <a class="link-arrow more" href={href(lang, '/writing/')}>{t.more.writing} <span aria-hidden="true">{arrow(lang)}</span></a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {copy.data.cta && (
+    <section class="cta">
+      <div class="wrap cta-inner">
+        <h2 class="cta-title" set:html={emphasize(copy.data.cta.title)} />
+        {copy.data.cta.text && <p>{copy.data.cta.text}</p>}
+        <div class="actions">
+          <a class="btn btn-light" href={href(lang, '/contact/')}>{copy.data.cta.button}</a>
+          <button class="link-arrow link-light" type="button" data-open-chat>{lang === 'fa' ? 'از دستیار بپرسید' : 'Or ask the assistant'}</button>
+        </div>
+      </div>
+    </section>
+  )}
+</Base>

@@ -1,0 +1,71 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { UI, href, other, type Lang } from '../i18n/ui';
+import { formatDate, postSlug, readingMinutes, translationOf, type Post } from '../lib/content';
+import { backArrow } from '../lib/text';
+import { SITE } from '../site.config';
+
+interface Props { lang: Lang; entry: Post }
+const { lang, entry } = Astro.props;
+const t = UI[lang];
+const d = entry.data;
+const { Content } = await render(entry);
+const slug = postSlug(entry);
+const tr = await translationOf(entry);
+const own = href(lang, `/writing/${slug}/`);
+const alternates = { [lang]: own, ...(tr ? { [other(lang)]: href(other(lang), `/writing/${postSlug(tr)}/`) } : {}) };
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: d.title,
+  description: d.description,
+  datePublished: d.date.toISOString(),
+  dateModified: (d.updated ?? d.date).toISOString(),
+  inLanguage: lang,
+  mainEntityOfPage: new URL(own, SITE.url).href,
+  author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: `${SITE.url}/brand/logo.png` } },
+  ...(d.cover ? { image: new URL(d.cover, SITE.url).href } : {}),
+};
+---
+<Base lang={lang} title={d.title} description={d.description} path={`/writing/${slug}/`} alternates={alternates}
+      type="article" image={d.cover} jsonld={jsonld} published={d.date}>
+  <article class="post">
+    <header class="page-head post-head">
+      <div class="wrap narrow">
+        <a class="back" href={href(lang, '/writing/')}><span aria-hidden="true">{backArrow(lang)}</span> {t.back.writing}</a>
+        <h1 class="page-title">{d.title}</h1>
+        <p class="lead">{d.description}</p>
+        <p class="post-meta">
+          <time datetime={d.date.toISOString()}>{formatDate(d.date, lang)}</time>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <span>{t.readTime(readingMinutes(entry.body ?? '', lang))}</span>
+          {tr && (<><span class="dot-sep" aria-hidden="true">·</span><a href={href(other(lang), `/writing/${postSlug(tr)}/`)} hreflang={other(lang)}>{t.translation}</a></>)}
+        </p>
+      </div>
+    </header>
+    {d.cover && (
+      <figure class="wrap narrow cover">
+        <img src={d.cover} alt={d.coverAlt ?? ''} loading="eager" decoding="async" />
+      </figure>
+    )}
+    <div class="wrap narrow">
+      <div class="prose">
+        <Content />
+      </div>
+      {(d.sources.length > 0 || d.telegram || d.tags.length > 0) && (
+        <footer class="post-foot">
+          {d.sources.length > 0 && (
+            <div>
+              <h2 class="label">{t.sources}</h2>
+              <ul class="plain-list">{d.sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener nofollow">{s.title}</a></li>)}</ul>
+            </div>
+          )}
+          {d.telegram && <p><a href={d.telegram} target="_blank" rel="noopener">{t.onTelegram} <span aria-hidden="true">↗</span></a></p>}
+          {d.tags.length > 0 && <ul class="tags">{d.tags.map((x) => <li><bdi>#{x}</bdi></li>)}</ul>}
+        </footer>
+      )}
+    </div>
+  </article>
+</Base>

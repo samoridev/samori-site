@@ -1,0 +1,12 @@
+---
+import WritingIndex from '@/views/WritingIndex.astro';
+import { posts } from '@/lib/content';
+import { SITE } from '@/site.config';
+
+export async function getStaticPaths() {
+  const pages = Math.ceil((await posts('en')).length / SITE.postsPerPage);
+  return Array.from({ length: Math.max(0, pages - 1) }, (_, i) => ({ params: { page: String(i + 2) } }));
+}
+const n = Number(Astro.params.page);
+---
+<WritingIndex lang="en" n={n} />

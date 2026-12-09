@@ -1,11 +1,20 @@
 ---
-import Base from '../layouts/Base.astro';
+import Base from '@/layouts/Base.astro';
+import { UI } from '@/i18n/ui';
+const en = UI.en.notFound;
+const fa = UI.fa.notFound;
 ---
-
-<Base title="پیدا نشد" description="این صفحه پیدا نشد.">
-  <section class="narrow page-head notfound">
-    <h1>این صفحه پیدا نشد</h1>
-    <p class="lead">شاید نشانی عوض شده یا صفحه برداشته شده است.</p>
-    <p><a class="btn" href="/">صفحهٔ اصلی</a> <a class="btn btn-outline" href="/blog/">نوشته‌ها</a></p>
+<Base lang="en" title={en.title} description={en.text} path="/404/" noindex alternates={{ en: '/' }}>
+  <section class="page-head not-found">
+    <div class="wrap">
+      <p class="label">404</p>
+      <h1 class="page-title">{en.title}</h1>
+      <p class="lead">{en.text}</p>
+      <p><a class="link-arrow" href="/">{en.home} <span aria-hidden="true">→</span></a></p>
+      <div class="nf-fa" lang="fa" dir="rtl">
+        <p class="lead">{fa.title}. {fa.text}</p>
+        <p><a class="link-arrow" href="/fa/">{fa.home} <span aria-hidden="true">←</span></a></p>
+      </div>
+    </div>
   </section>
 </Base>

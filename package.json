@@ -4,17 +4,22 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "predev": "node scripts/vendor-cms.mjs",
     "build": "astro build",
+    "prebuild": "node scripts/vendor-cms.mjs",
     "preview": "astro preview",
     "assets": "node scripts/brand-assets.mjs F:/brand"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/inter": "^5.3.1",
     "@fontsource-variable/vazirmatn": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
     "astro": "^7.4.14"
   },
   "devDependencies": {
+    "@sveltia/cms": "^5.6.8",
     "sharp": "^0.35.6"
   },
   "engines": {

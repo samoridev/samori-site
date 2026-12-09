@@ -1,0 +1,10 @@
+---
+import WorkDetail from '@/views/WorkDetail.astro';
+import { work, workSlug } from '@/lib/content';
+
+export async function getStaticPaths() {
+  return (await work('en')).map((entry) => ({ params: { slug: workSlug(entry) }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<WorkDetail lang="en" entry={entry} />

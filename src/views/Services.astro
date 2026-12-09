@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import ServiceList from '../components/ServiceList.astro';
+import { UI, href, type Lang } from '../i18n/ui';
+import { num, page, services } from '../lib/content';
+import { emphasize } from '../lib/text';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+const copy = await page(lang, 'services');
+const svc = await services(lang);
+const home = await page(lang, 'home');
+const faqLd = copy.data.faq.length
+  ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: copy.data.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
+  : undefined;
+---
+<Base lang={lang} title={copy.data.title} description={copy.data.description} path="/services/" jsonld={faqLd}>
+  <section class="page-head">
+    <div class="wrap">
+      <h1 class="page-title" set:html={emphasize(copy.data.heading)} />
+      {copy.data.intro && <p class="lead">{copy.data.intro}</p>}
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap section-grid">
+      <h2 class="label section-side">{t.labels.services}</h2>
+      <div class="section-main"><ServiceList lang={lang} items={svc} detailed /></div>
+    </div>
+  </section>
+
+  {copy.data.steps.length > 0 && (
+    <section class="section">
+      <div class="wrap section-grid">
+        <h2 class="label section-side">{t.labels.process}</h2>
+        <ol class="steps section-main">
+          {copy.data.steps.map((s, i) => (
+            <li>
+              <span class="step-num">{num(i + 1, lang)}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+
+  {copy.data.faq.length > 0 && (
+    <section class="section">
+      <div class="wrap section-grid">
+        <h2 class="label section-side">{t.labels.faq}</h2>
+        <div class="faq section-main">
+          {copy.data.faq.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {home.data.cta && (
+    <section class="cta">
+      <div class="wrap cta-inner">
+        <h2 class="cta-title" set:html={emphasize(home.data.cta.title)} />
+        {home.data.cta.text && <p>{home.data.cta.text}</p>}
+        <div class="actions">
+          <a class="btn btn-light" href={href(lang, '/contact/')}>{home.data.cta.button}</a>
+        </div>
+      </div>
+    </section>
+  )}
+</Base>
