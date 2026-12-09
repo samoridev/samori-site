@@ -17,6 +17,15 @@ const { lang, heading, intro, now, steps } = Astro.props;
 const t = UI[lang];
 const num = (i: number) => (lang === 'fa' ? (i + 1).toLocaleString('fa-IR', { minimumIntegerDigits: 2 }) : String(i + 1).padStart(2, '0'));
 const shown = steps.slice(0, 3);
+// What each face of the cube shows: the parts of a system (front: the mark; the top one lights up red at the end).
+const FACES = [
+  { icon: '', label: { en: 'AI systems', fa: 'سیستم‌های هوشمند' } },
+  { icon: '<circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7.2 6h9.6M6.2 7.9l4.6 8.3M17.8 7.9l-4.6 8.3"/>', label: { en: 'Automation', fa: 'اتوماسیون' } },
+  { icon: '<path d="M4 12a8 8 0 1 1 3.2 6.4L4 19.5l1.1-3.1A7.9 7.9 0 0 1 4 12Z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/>', label: { en: 'Assistants', fa: 'دستیار هوشمند' } },
+  { icon: '<path d="M11 3l1.8 4.7 4.7 1.8-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8Z"/><path d="M18 14l.8 2.2 2.2.8-2.2.8L18 20l-.8-2.2L15 17l2.2-.8Z"/>', label: { en: 'Content', fa: 'تولید محتوا' } },
+  { icon: '<circle cx="12" cy="12" r="8.5"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/>', label: { en: 'Your approval', fa: 'تأیید شما' } },
+  { icon: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.2 5 2.8-5 2.8Z"/>', label: { en: 'Video', fa: 'ویدیو' } },
+];
 ---
 <section class="story dark" data-story>
   <div class="story-bg" aria-hidden="true"><div class="floor story-floor"></div></div>
@@ -26,8 +35,13 @@ const shown = steps.slice(0, 3);
       <div class="story-core"></div>
       <div class="story-camera">
         <div class="story-obj">
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <div class={`face f${i}`}>{i === 0 && <img src="/brand/mark-white.png" alt="" width="96" height="49" />}</div>
+          {FACES.map((f, i) => (
+            <div class={`face f${i}`}>
+              {i === 0
+                ? <img src="/brand/mark-white.png" alt="" width="96" height="49" />
+                : <svg class="face-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={f.icon} />}
+              <span class="face-label">{f.label[lang]}</span>
+            </div>
           ))}
           <div class="story-drop"><i></i></div>
         </div>

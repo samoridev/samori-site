@@ -13,6 +13,8 @@ export const SITE = {
   // ways to reach me, shown on the contact page and in the footer
   email: 'samoridev@gmail.com',
   support: { url: 'https://t.me/SAMORIDEV_SUPPORTBOT', handle: '@SAMORIDEV_SUPPORTBOT' },
+  // me on Telegram: where the site assistant sends people it cannot help
+  owner: { url: 'https://t.me/samoridev', handle: '@samoridev' },
   postsPerPage: 12,
   homePosts: 3,
   founded: 2026,

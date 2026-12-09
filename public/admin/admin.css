@@ -5,7 +5,7 @@
 
 html:root {
   --sui-base-hue: 212;
-  --sui-font-family-default: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Vazirmatn, Tahoma, sans-serif;
+  --sui-font-family-default: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', 'Estedad Variable', Tahoma, sans-serif;
   --sui-control-medium-border-radius: 10px;
   --sui-button-medium-border-radius: 999px;
   --sui-textbox-border-radius: 10px;

@@ -1,23 +1,31 @@
 ---
 // The site assistant: a small chat window that talks to the n8n workflow "SAMORI · Site chat".
 // No outside scripts; the conversation is kept only in this browser tab (sessionStorage).
+// Each line of an answer gets its own direction (Persian right to left, English left to right), and English
+// words, links and addresses inside a Persian line are isolated so the word order never scrambles.
+// When the assistant cannot help, the answer comes with `handoff` and the chat shows my Telegram and email.
+// On a phone the window fills the screen and follows the on-screen keyboard.
 import { UI, type Lang } from '../i18n/ui';
 import { SITE } from '../site.config';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = UI[lang].chat;
-const strings = JSON.stringify({ hello: c.hello, typing: c.typing, error: c.error, limit: c.limit });
+const strings = JSON.stringify({ hello: c.hello, typing: c.typing, error: c.error, limit: c.limit, tg: c.handoffTg, mail: c.handoffMail });
+const contact = JSON.stringify({ tg: SITE.owner.url, mail: 'mailto:' + SITE.email });
 ---
-<div class="chat" data-chat data-endpoint={SITE.chatEndpoint} data-lang={lang} data-strings={strings}>
+<div class="chat" data-chat data-endpoint={SITE.chatEndpoint} data-lang={lang} data-strings={strings} data-contact={contact}>
   <button class="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel">
     <span class="chat-dot" aria-hidden="true"></span>{c.open}
   </button>
   <section id="chat-panel" class="chat-panel" aria-label={c.title} hidden>
     <header class="chat-head">
+      <span class="chat-avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 3.2 6.4L4 19.5l1.1-3.1A7.9 7.9 0 0 1 4 12Z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg>
+      </span>
       <div>
         <strong>{c.title}</strong>
-        <span>{c.note}</span>
+        <span><i class="chat-online" aria-hidden="true"></i>{c.note}</span>
       </div>
       <button type="button" class="chat-clear">{c.clear}</button>
       <button type="button" class="chat-close" aria-label={c.close}>×</button>
@@ -28,23 +36,44 @@ const strings = JSON.stringify({ hello: c.hello, typing: c.typing, error: c.erro
     </div>
     <form class="chat-form">
       <label class="visually-hidden" for="chat-input">{c.placeholder}</label>
-      <textarea id="chat-input" rows="1" maxlength="800" placeholder={c.placeholder} autocomplete="off"></textarea>
+      <textarea id="chat-input" rows="1" maxlength="800" placeholder={c.placeholder} autocomplete="off" enterkeyhint="send" dir="auto"></textarea>
       <button type="submit">{c.send}</button>
     </form>
+    <p class="chat-human">
+      {c.human}{' '}
+      <a href={SITE.owner.url} target="_blank" rel="noopener noreferrer">{c.humanTg}</a>
+      <span aria-hidden="true">·</span>
+      <a href={'mailto:' + SITE.email}>{c.humanMail}</a>
+    </p>
   </section>
 </div>
 
 <script>
-  type Msg = { role: 'user' | 'assistant'; content: string };
+  type Msg = { role: 'user' | 'assistant'; content: string; handoff?: boolean };
   type State = { session: string; messages: Msg[] };
 
   const root = document.querySelector<HTMLElement>('[data-chat]');
   if (root) init(root);
 
+  // a link, an email address or a Telegram @name
+  const TOKEN = /(https?:\/\/[^\s<>"']+[^\s<>"'.,;:!?)\]،؛»])|([\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,})|(@[A-Za-z][A-Za-z0-9_]{3,31})/g;
+  // a run of English words (with digits and a few joiners) inside a Persian line
+  const LATIN = /[A-Za-z][A-Za-z0-9+#&.'’\-/ ]*[A-Za-z0-9+#]|[A-Za-z]/g;
+
+  function dirOf(text: string, fallback: string) {
+    const plain = text.replace(TOKEN, ' ');
+    const fa = (plain.match(/[؀-ۿ]/g) || []).length;
+    const en = (plain.match(/[A-Za-z]/g) || []).length;
+    if (!fa && !en) return fallback;
+    return fa * 2 >= en ? 'rtl' : 'ltr';
+  }
+
   function init(root: HTMLElement) {
     const endpoint = root.dataset.endpoint!;
     const lang = root.dataset.lang!;
+    const pageDir = lang === 'fa' ? 'rtl' : 'ltr';
     const s = JSON.parse(root.dataset.strings!) as Record<string, string>;
+    const to = JSON.parse(root.dataset.contact!) as { tg: string; mail: string };
     const toggle = root.querySelector<HTMLButtonElement>('.chat-toggle')!;
     const panel = root.querySelector<HTMLElement>('.chat-panel')!;
     const log = root.querySelector<HTMLOListElement>('.chat-log')!;
@@ -52,7 +81,7 @@ const strings = JSON.stringify({ hello: c.hello, typing: c.typing, error: c.erro
     const input = form.querySelector('textarea')!;
     const sendBtn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
     const suggest = root.querySelector<HTMLElement>('.chat-suggest')!;
-    const KEY = 'samori-chat-v1';
+    const KEY = 'samori-chat-v2';
     let busy = false;
     let state: State = load();
 
@@ -68,41 +97,103 @@ const strings = JSON.stringify({ hello: c.hello, typing: c.typing, error: c.erro
       try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch { /* private mode */ }
     }
 
-    // links in answers: only http(s) addresses become links; everything else stays plain text
-    function fill(el: HTMLElement, text: string) {
-      const re = /https?:\/\/[^\s<>"']+[^\s<>"'.,;:!?)\]]/g;
+    // plain text with English runs isolated (only inside a right-to-left line)
+    function words(el: HTMLElement, text: string, rtl: boolean) {
+      if (!rtl) { el.append(text); return; }
       let last = 0;
-      for (const m of text.matchAll(re)) {
+      for (const m of text.matchAll(LATIN)) {
         el.append(text.slice(last, m.index));
-        const a = document.createElement('a');
-        a.href = m[0];
-        a.textContent = m[0].replace(/^https:\/\/samori\.tech/, 'samori.tech');
-        if (!m[0].startsWith('https://samori.tech')) { a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; }
-        el.append(a);
+        const b = document.createElement('bdi');
+        b.textContent = m[0];
+        el.append(b);
         last = m.index! + m[0].length;
       }
       el.append(text.slice(last));
     }
+    // one line: links, emails and @names become links (isolated left to right); the rest is plain text
+    function line(el: HTMLElement, text: string, rtl: boolean) {
+      let last = 0;
+      for (const m of text.matchAll(TOKEN)) {
+        words(el, text.slice(last, m.index), rtl);
+        const a = document.createElement('a');
+        a.dir = 'ltr';
+        if (m[1]) {
+          a.href = m[1];
+          a.textContent = m[1].replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
+          if (!m[1].startsWith('https://samori.tech')) { a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; }
+        } else if (m[2]) {
+          a.href = 'mailto:' + m[2];
+          a.textContent = m[2];
+        } else {
+          a.href = 'https://t.me/' + m[3].slice(1);
+          a.textContent = m[3];
+          a.target = '_blank'; a.rel = 'noopener noreferrer';
+        }
+        el.append(a);
+        last = m.index! + m[0].length;
+      }
+      words(el, text.slice(last), rtl);
+    }
     function bubble(role: string, text: string, cls = '') {
       const li = document.createElement('li');
       li.className = `msg ${role === 'user' ? 'msg-user' : 'msg-bot'} ${cls}`.trim();
-      li.dir = 'auto';
-      fill(li, text);
+      li.dir = dirOf(text, pageDir);
+      for (const raw of text.split('\n')) {
+        const ln = document.createElement('span');
+        ln.className = raw.trim() ? 'ln' : 'ln ln-gap';
+        ln.dir = dirOf(raw, li.dir);
+        line(ln, raw, ln.dir === 'rtl');
+        li.append(ln);
+      }
       log.append(li);
       return li;
+    }
+    function handoff() {
+      const li = document.createElement('li');
+      li.className = 'msg-handoff';
+      const tg = document.createElement('a');
+      tg.href = to.tg; tg.target = '_blank'; tg.rel = 'noopener noreferrer';
+      tg.className = 'handoff-tg';
+      tg.textContent = s.tg;
+      const mail = document.createElement('a');
+      mail.href = to.mail;
+      mail.className = 'handoff-mail';
+      mail.textContent = s.mail;
+      li.append(tg, mail);
+      log.append(li);
     }
     function render() {
       log.replaceChildren();
       bubble('assistant', s.hello);
-      for (const m of state.messages) bubble(m.role, m.content);
+      for (const m of state.messages) {
+        bubble(m.role, m.content);
+        if (m.handoff) handoff();
+      }
       suggest.hidden = state.messages.length > 0;
       log.scrollTop = log.scrollHeight;
     }
+
+    // phones: the window fills the screen and shrinks with the keyboard (visualViewport)
+    const small = matchMedia('(max-width: 560px)');
+    const vv = window.visualViewport;
+    const fit = () => {
+      if (!vv) return;
+      panel.style.setProperty('--vvh', vv.height + 'px');
+      panel.style.setProperty('--vvt', vv.offsetTop + 'px');
+    };
+    vv?.addEventListener('resize', fit);
+    vv?.addEventListener('scroll', fit);
+
     function open(yes: boolean) {
       panel.hidden = !yes;
       toggle.setAttribute('aria-expanded', String(yes));
       root.classList.toggle('is-open', yes);
-      if (yes) { render(); input.focus(); }
+      document.documentElement.classList.toggle('chat-lock', yes && small.matches);
+      if (yes) {
+        fit();
+        render();
+        if (!small.matches) input.focus();
+      }
     }
 
     async function ask(text: string) {
@@ -115,30 +206,33 @@ const strings = JSON.stringify({ hello: c.hello, typing: c.typing, error: c.erro
       const wait = bubble('assistant', s.typing, 'msg-wait');
       log.scrollTop = log.scrollHeight;
       let reply = s.error;
+      let help = false;
       try {
         const ctl = new AbortController();
         const timer = setTimeout(() => ctl.abort(), 45000);
         const res = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ session: state.session, lang, page: location.pathname, messages: state.messages.slice(-12) }),
+          body: JSON.stringify({ session: state.session, lang, page: location.pathname, messages: state.messages.slice(-12).map(({ role, content }) => ({ role, content })) }),
           signal: ctl.signal,
         });
         clearTimeout(timer);
         const data = await res.json().catch(() => ({}));
-        if (res.ok && typeof data.reply === 'string' && data.reply.trim()) reply = data.reply.trim();
+        if (res.ok && typeof data.reply === 'string' && data.reply.trim()) { reply = data.reply.trim(); help = data.handoff === true; }
         else if (res.status === 429 || data.limited) reply = s.limit;
       } catch { /* network error or timeout: the error text below */ }
       wait.remove();
       if (reply !== s.error && reply !== s.limit) {
-        state.messages.push({ role: 'assistant', content: reply });
+        state.messages.push({ role: 'assistant', content: reply, ...(help ? { handoff: true } : {}) });
         save();
         bubble('assistant', reply);
+        if (help) handoff();
       } else {
         state.messages.pop(); // the question can be sent again
         save();
         render();
         bubble('assistant', reply, 'msg-error');
+        handoff();
         input.value = text;
       }
       log.scrollTop = log.scrollHeight;
@@ -167,12 +261,14 @@ const strings = JSON.stringify({ hello: c.hello, typing: c.typing, error: c.erro
       ask(text);
     });
     input.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }
+      // on a phone, Enter makes a new line; the send button sends
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !small.matches) { e.preventDefault(); form.requestSubmit(); }
     });
     input.addEventListener('input', () => {
       input.style.height = '';
       input.style.height = Math.min(input.scrollHeight, 140) + 'px';
     });
+    input.addEventListener('focus', () => { if (small.matches) setTimeout(() => { fit(); log.scrollTop = log.scrollHeight; }, 300); });
     document.querySelectorAll<HTMLElement>('[data-open-chat]').forEach((b) =>
       b.addEventListener('click', (e) => { e.preventDefault(); open(true); }));
   }
