@@ -14,19 +14,19 @@ backend:
 
 site_url: https://samori.tech
 display_url: https://samori.tech
-logo_url: /brand/mark.png
+logo:
+  src: /brand/mark.png
 media_folder: public/media
 public_folder: /media
 slug:
   encoding: ascii
-  clean_accents: true
 
 # English is the main language; Persian lives in a parallel folder (en/ and fa/) under each collection.
 i18n:
   structure: multiple_folders
   locales: [en, fa]
   default_locale: en
-  save_all_locales: false
+  initial_locales: all # each entry starts with both languages; a language can be switched off per entry
 
 collections:
   - name: posts
@@ -129,6 +129,7 @@ collections:
       - name: home
         label: Home
         file: "src/content/pages/{{locale}}/home.md"
+        i18n: true
         fields:
           - { label: Browser title, name: title, widget: string, i18n: true }
           - { label: Search description, name: description, widget: text, i18n: true }
@@ -147,6 +148,7 @@ collections:
       - name: services
         label: Services page
         file: "src/content/pages/{{locale}}/services.md"
+        i18n: true
         fields:
           - { label: Browser title, name: title, widget: string, i18n: true }
           - { label: Search description, name: description, widget: text, i18n: true }
@@ -171,6 +173,7 @@ collections:
       - name: work
         label: Work page
         file: "src/content/pages/{{locale}}/work.md"
+        i18n: true
         fields:
           - { label: Browser title, name: title, widget: string, i18n: true }
           - { label: Search description, name: description, widget: text, i18n: true }
@@ -179,6 +182,7 @@ collections:
       - name: writing
         label: Writing page
         file: "src/content/pages/{{locale}}/writing.md"
+        i18n: true
         fields:
           - { label: Browser title, name: title, widget: string, i18n: true }
           - { label: Search description, name: description, widget: text, i18n: true }
@@ -187,6 +191,7 @@ collections:
       - name: about
         label: About page
         file: "src/content/pages/{{locale}}/about.md"
+        i18n: true
         fields:
           - { label: Browser title, name: title, widget: string, i18n: true }
           - { label: Search description, name: description, widget: text, i18n: true }
@@ -197,6 +202,7 @@ collections:
       - name: contact
         label: Contact page
         file: "src/content/pages/{{locale}}/contact.md"
+        i18n: true
         fields:
           - { label: Browser title, name: title, widget: string, i18n: true }
           - { label: Search description, name: description, widget: text, i18n: true }
