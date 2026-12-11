@@ -1,0 +1,26 @@
+---
+// The steps of the home copy (the same story the cube plays in the first screen), told in full: three cards.
+import { UI, type Lang } from '../i18n/ui';
+import { emphasize } from '../lib/text';
+
+interface Props { lang: Lang; steps: { title: string; text: string }[] }
+const { lang, steps } = Astro.props;
+const t = UI[lang];
+const num = (i: number) => (lang === 'fa' ? (i + 1).toLocaleString('fa-IR', { minimumIntegerDigits: 2 }) : String(i + 1).padStart(2, '0'));
+---
+{steps.length > 0 && (
+  <section class="how dark">
+    <div class="wrap">
+      <p class="label">{t.home.stepsLabel}</p>
+      <ol class="how-grid">
+        {steps.slice(0, 3).map((s, i) => (
+          <li class="how-card">
+            <p class="how-num">{num(i)}</p>
+            <h3 set:html={emphasize(s.title)} />
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}
