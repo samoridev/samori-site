@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import HowSteps from '../components/HowSteps.astro';
 import { UI, href, type Lang } from '../i18n/ui';
 import { page } from '../lib/content';
 import { emphasize } from '../lib/text';
@@ -25,16 +26,7 @@ const home = await page(lang, 'home');
       <div class="section-main prose"><Content /></div>
     </div>
   </section>
-  {copy.data.principles.length > 0 && (
-    <section class="section">
-      <div class="wrap section-grid">
-        <h2 class="label section-side">{t.labels.principles}</h2>
-        <ol class="principles section-main">
-          {copy.data.principles.map((p) => <li>{p}</li>)}
-        </ol>
-      </div>
-    </section>
-  )}
+  <HowSteps lang={lang} steps={copy.data.principles.map((p) => ({ text: p }))} label={t.labels.principles} all />
   {home.data.cta && (
     <section class="cta dark">
       <div class="wrap cta-inner">

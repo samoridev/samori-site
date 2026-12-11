@@ -13,7 +13,7 @@
   onScroll();
 
   if (!still && 'IntersectionObserver' in window) {
-    const sel = 'main .section .label, .service, .rows > li, .steps > li, .principles > li, .faq details, .cta-inner > *, .contact-form, .reach-card';
+    const sel = 'main .section .label, .service, .rows > li, .faq details, .cta-inner > *, .contact-form, .reach-card';
     // only what is still below the first screen, so nothing visible blinks
     const els = [...document.querySelectorAll<HTMLElement>(sel)].filter((el) => el.getBoundingClientRect().top > innerHeight * 0.92);
     const io = new IntersectionObserver((entries) => {

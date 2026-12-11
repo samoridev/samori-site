@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import ServiceList from '../components/ServiceList.astro';
+import HowSteps from '../components/HowSteps.astro';
 import { UI, href, type Lang } from '../i18n/ui';
-import { num, page, services } from '../lib/content';
+import { page, services } from '../lib/content';
 import { emphasize } from '../lib/text';
 
 interface Props { lang: Lang }
@@ -30,22 +31,7 @@ const faqLd = copy.data.faq.length
     </div>
   </section>
 
-  {copy.data.steps.length > 0 && (
-    <section class="section">
-      <div class="wrap section-grid">
-        <h2 class="label section-side">{t.labels.process}</h2>
-        <ol class="steps section-main">
-          {copy.data.steps.map((s, i) => (
-            <li>
-              <span class="step-num">{num(i + 1, lang)}</span>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  )}
+  <HowSteps lang={lang} steps={copy.data.steps} label={t.labels.process} all />
 
   {copy.data.faq.length > 0 && (
     <section class="section">

@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import WorkRows from '../components/WorkRows.astro';
+import LiveSystems from '../components/LiveSystems.astro';
 import type { Lang } from '../i18n/ui';
 import { page, work } from '../lib/content';
 import { emphasize } from '../lib/text';
@@ -17,9 +17,5 @@ const items = await work(lang);
       {copy.data.intro && <p class="lead">{copy.data.intro}</p>}
     </div>
   </section>
-  <section class="section section-tight">
-    <div class="wrap">
-      <WorkRows lang={lang} items={items} />
-    </div>
-  </section>
+  <LiveSystems lang={lang} items={items} head={false} />
 </Base>
