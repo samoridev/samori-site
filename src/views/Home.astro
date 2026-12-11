@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import HeroStory from '../components/HeroStory.astro';
 import ServiceList from '../components/ServiceList.astro';
-import WorkRows from '../components/WorkRows.astro';
+import LiveSystems from '../components/LiveSystems.astro';
+import HowSteps from '../components/HowSteps.astro';
 import PostRows from '../components/PostRows.astro';
 import { UI, href, type Lang } from '../i18n/ui';
 import { page, posts, services, work } from '../lib/content';
@@ -14,7 +15,7 @@ const { lang } = Astro.props;
 const t = UI[lang];
 const copy = await page(lang, 'home');
 const svc = await services(lang);
-const items = (await work(lang)).slice(0, 4);
+const items = (await work(lang)).slice(0, 3);
 const latest = (await posts(lang)).slice(0, SITE.homePosts);
 const jsonld = {
   '@context': 'https://schema.org',
@@ -32,22 +33,16 @@ const jsonld = {
 <Base lang={lang} title={copy.data.title} description={copy.data.description} path="/" jsonld={jsonld}>
   <HeroStory lang={lang} heading={copy.data.heading} intro={copy.data.intro} now={copy.data.now} steps={copy.data.steps} />
 
+  {/* proof first: what runs today, then how a job becomes a system, then the services */}
+  <LiveSystems lang={lang} items={items} />
+  <HowSteps lang={lang} steps={copy.data.steps} />
+
   <section class="section">
     <div class="wrap section-grid">
       <h2 class="label section-side">{t.labels.services}</h2>
       <div class="section-main">
         <ServiceList lang={lang} items={svc} />
         <a class="link-arrow more" href={href(lang, '/services/')}>{t.more.services} <span aria-hidden="true">{arrow(lang)}</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-mist">
-    <div class="wrap section-grid">
-      <h2 class="label section-side">{t.labels.work}</h2>
-      <div class="section-main">
-        <WorkRows lang={lang} items={items} />
-        <a class="link-arrow more" href={href(lang, '/work/')}>{t.more.work} <span aria-hidden="true">{arrow(lang)}</span></a>
       </div>
     </div>
   </section>

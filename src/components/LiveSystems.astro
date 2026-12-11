@@ -1,0 +1,83 @@
+---
+// "Running today": the systems that work now, each with a small picture of what it does (plain HTML and CSS,
+// no screenshots to keep up to date): the content engine's approval card in Telegram, a short from the video
+// engine with its captions, and this site's assistant, which a visitor can try right here.
+import { UI, href, type Lang } from '../i18n/ui';
+import { workSlug, type Work } from '../lib/content';
+import { arrow, emphasize } from '../lib/text';
+
+interface Props { lang: Lang; items: Work[] }
+const { lang, items } = Astro.props;
+const t = UI[lang];
+const h = t.home;
+const kind = (w: Work) => {
+  const s = workSlug(w);
+  return s.includes('video') ? 'video' : s.includes('content') ? 'content' : s.includes('samori') || s.includes('site') ? 'assistant' : 'generic';
+};
+---
+<section class="live dark">
+  <div class="wrap">
+    <p class="label">{h.liveLabel}</p>
+    <h2 class="live-title" set:html={emphasize(h.liveTitle)} />
+    <p class="live-intro">{h.liveIntro}</p>
+    <ul class="live-grid">
+      {items.map((w) => {
+        const k = kind(w);
+        return (
+          <li class={`live-card live-${k}`}>
+            <div class="mock" aria-hidden="true">
+              {k === 'content' && (
+                <div class="tg">
+                  <p class="tg-head"><span class="tg-dot"></span>{h.botName}</p>
+                  <div class="tg-msg">
+                    <div class="tg-pic"></div>
+                    <p class="tg-title">{h.postTitle}</p>
+                    <i class="bar w90"></i><i class="bar w70"></i><i class="bar w80"></i>
+                  </div>
+                  <p class="tg-keys"><span class="ok">✅ {h.approve}</span><span>✏️ {h.change}</span><span>❌ {h.reject}</span></p>
+                </div>
+              )}
+              {k === 'video' && (
+                <div class="phone">
+                  <div class="phone-screen">
+                    <span class="phone-shape s1"></span><span class="phone-shape s2"></span>
+                    <p class="phone-cap">{h.clipWords.map((x, i) => <span class={i === 1 ? 'hl' : undefined}>{x}</span>)}</p>
+                    <span class="phone-bar"><i></i></span>
+                  </div>
+                  <p class="phone-ok">✅ {h.approve}</p>
+                </div>
+              )}
+              {k === 'assistant' && (
+                <div class="bubbles">
+                  <p class="b-user">{h.chatUser}</p>
+                  <p class="b-bot">{h.chatBot}</p>
+                  <p class="b-typing"><i></i><i></i><i></i></p>
+                </div>
+              )}
+              {k === 'generic' && <div class="mock-generic"></div>}
+            </div>
+            <div class="live-body">
+              <p class="live-meta"><span class={`status status-${w.data.status}`}>{t.status[w.data.status]}</span></p>
+              <h3>{w.data.title}</h3>
+              <p>{w.data.summary}</p>
+              <p class="live-links">
+                <a class="link-arrow link-light" href={href(lang, `/work/${workSlug(w)}/`)}>{h.readCase} <span aria-hidden="true">{arrow(lang)}</span></a>
+                {k === 'assistant' && <button class="btn btn-small btn-glow" type="button" data-open-chat>{h.tryIt}</button>}
+              </p>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+    <div class="live-cta">
+      <div>
+        <p class="live-cta-title" set:html={emphasize(h.midTitle)} />
+        <p class="live-cta-text">{h.midText}</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-glow" href={href(lang, '/contact/')}>{t.start}</a>
+        <a class="link-arrow link-light" href={href(lang, '/work/')}>{t.more.work} <span aria-hidden="true">{arrow(lang)}</span></a>
+      </div>
+    </div>
+  </div>
+</section>
