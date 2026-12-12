@@ -778,3 +778,19 @@ html[dir='rtl'] .msg-bot, html[dir='ltr'] .msg-user { border-top-right-radius: 4
   .page-head, .story { background: none; color: var(--ink); }
   .page-head .page-title, .hero-title, .story-title { color: var(--ink); }
 }
+
+/* ── Body text: both edges straight (justified), the tidy look Persian readers expect ─────────────────────────
+   Owner's choice (2026-12-12): paragraphs and list items of the content are justified; English breaks long words
+   with hyphens so a justified line never shows wide gaps; the last line of a paragraph never holds one lonely word.
+   Headings, buttons, labels, pills, chat bubbles, the Telegram mockups and centered captions keep their own
+   alignment: only plain text blocks inside <main> are touched. */
+main :is(p, li, dd):not(:is(.story-caption, .tg-keys, .tg-title, .tg-head, .phone-cap, .phone-ok, .now-pill, .now-label,
+  .label, .post-meta, .news-kicker, .news-source, .tags, .pulse, .ok)),
+main .lead {
+  text-align: justify;
+  text-justify: inter-word;
+  text-wrap: pretty;
+}
+main :is(.bubbles, .chat, .msg, .mock, .phone, .tg, .actions, nav, form) :is(p, li, dd) { text-align: start; text-wrap: wrap; }
+html[lang='en'] main :is(p, li, dd), html[lang='en'] main .lead { hyphens: auto; -webkit-hyphens: auto; }
+.service-emoji { margin-inline-end: 0.45em; }

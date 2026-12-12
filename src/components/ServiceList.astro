@@ -1,5 +1,5 @@
 ---
-import type { Lang } from '../i18n/ui';
+import { href, type Lang } from '../i18n/ui';
 import { num, type Service } from '../lib/content';
 
 interface Props { lang: Lang; items: Service[]; detailed?: boolean }
@@ -11,10 +11,13 @@ const two = (i: number) => num(i + 1, lang).padStart(2, lang === 'fa' ? '۰' : '
     <li class="service">
       <span class="service-num" aria-hidden="true">{two(i)}</span>
       <div class="service-body">
-        <h3>{s.data.title}</h3>
+        <h3>{s.data.emoji && <span class="service-emoji" aria-hidden="true">{s.data.emoji}</span>}{s.data.title}</h3>
         <p>{s.data.summary}</p>
         {detailed && s.data.includes.length > 0 && (
           <ul class="tags">{s.data.includes.map((x) => <li>{x}</li>)}</ul>
+        )}
+        {detailed && s.data.cta && (
+          <a class="link-arrow more" href={href(lang, '/contact/') + (s.data.topic ? '?topic=' + encodeURIComponent(s.data.topic) : '')}>{s.data.cta}</a>
         )}
       </div>
     </li>

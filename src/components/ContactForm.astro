@@ -52,6 +52,9 @@ const strings = JSON.stringify({ sending: f.sending, send: f.send, ok: f.ok, fai
 <script>
   const form = document.querySelector<HTMLFormElement>('[data-contact]');
   if (form) {
+    const want = new URLSearchParams(location.search).get('topic');
+    const pick = form.querySelector<HTMLSelectElement>('#cf-topic');
+    if (want && pick && Array.from(pick.options).some((o) => o.value === want)) pick.value = want;
     const started = Date.now();
     const s = JSON.parse(form.dataset.strings!) as Record<string, string>;
     const status = form.querySelector<HTMLElement>('.form-status')!;

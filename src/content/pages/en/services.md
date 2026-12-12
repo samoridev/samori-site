@@ -1,16 +1,16 @@
 ---
 title: "Services"
-description: "Workflow automation, content engines, AI assistants and AI visuals, built on n8n and current AI models, with approvals, logs and spending caps."
-heading: "What I *build*"
-intro: "Four kinds of work, one approach: start small, prove it on real tasks, then automate more."
+description: "Workflow automation, content engines, AI assistants, AI visuals and website design, built on n8n and current AI models, with approvals, logs and spending caps."
+heading: "What I *build for you* 🛠️"
+intro: "Five kinds of work, one approach: start small, prove it on real tasks, then hand more over to the system, step by step."
 steps:
-  - title: "A short call"
+  - title: "☕ A short call"
     text: "Thirty minutes about the work you want off your plate. No preparation needed."
-  - title: "A written plan"
+  - title: "📝 A written plan"
     text: "What gets automated, what stays with a person, what it costs to build and what it costs to run each month."
-  - title: "Built in small steps"
+  - title: "🛠️ Built in small steps"
     text: "You try each part as soon as it is ready. Everything runs on your own accounts, so you own every workflow and every key."
-  - title: "Hand-over"
+  - title: "🎁 Hand-over"
     text: "Plain-language documentation and a walkthrough. If you like, I keep it running for a monthly fee."
 faq:
   - q: "Do I need to be technical?"
@@ -23,6 +23,8 @@ faq:
     a: "Usually, yes. n8n connects to hundreds of services out of the box, and anything with an API can be added."
   - q: "What if the AI gets something wrong?"
     a: "Anything that goes out under your name waits for your approval, and every step is logged, so mistakes are caught early and can be traced."
+  - q: "Do you design websites too?"
+    a: "Yes: company and personal sites, landing pages and online shops, with hosting, domain and basic SEO. Each project is priced after a short conversation, and you get support after launch."
   - q: "Do you work with clients outside New York?"
     a: "Yes. The work is done remotely, and calls are scheduled at a time that suits you."
 ---
