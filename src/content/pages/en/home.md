@@ -11,7 +11,7 @@ steps:
     text: "Every step, input and decision is laid out on the table, to see what a machine should do and what still needs a person."
   - title: "And rebuilt as a *system.*"
     text: "Clean layers of automation, with AI only where it helps. It asks before it acts, and keeps going while you are busy with everything else."
-now: "Building a video engine that turns a script into a finished short, with approval at every step."
+now: "Building a video engine that turns photos, a ready clip or a script into a finished short, with approval at every step."
 cta:
   title: "Let's build something *remarkable.*"
   text: "Share what takes up your week. You'll get a straight, honest answer on whether AI can help, and if so, what it would take."
