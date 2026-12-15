@@ -61,6 +61,13 @@ const work = defineCollection({
     order: z.number().default(100),
     link: z.string().url().optional(),
     linkLabel: z.string().optional(),
+    // redesign 4: the case-study card. A short kind ("Content system"), the three lines of the case
+    // (outcome only when it is verified), and which picture to draw: a Telegram card, a phone or a browser.
+    category: z.string().optional(),
+    challenge: z.string().optional(),
+    solution: z.string().optional(),
+    outcome: z.string().optional(),
+    visual: z.enum(['telegram', 'phone', 'browser']).optional(),
     draft: z.boolean().default(false),
   }),
 });
@@ -72,14 +79,18 @@ const services = defineCollection({
     summary: z.string(),
     includes: z.array(z.string()).default([]),
     order: z.number().default(100),
-    emoji: z.string().optional(),            // shown before the title, e.g. "🌐"
-    cta: z.string().optional(),              // a button under the service, e.g. "💬 استعلام قیمت"
+    // the drawn icon of the service (src/components/Icon.astro); default: chosen from the file name
+    icon: z.enum(['automation', 'content', 'assistant', 'visuals', 'web']).optional(),
+    emoji: z.string().optional(),            // kept for old files; no longer shown (redesign 4 uses drawn icons)
+    cta: z.string().optional(),              // the button text of the service, e.g. "Get a quote"
     topic: z.string().optional(),            // the contact form topic that button picks (a key of UI.form.topics)
+    related: z.array(slug).default([]),      // file names of projects (work) that show this service in practice
     draft: z.boolean().default(false),
   }),
 });
 
-// Copy of the fixed pages (home, services, work, writing, about, contact).
+// Copy of the fixed pages (home, services, work, writing, news, about, contact). Words between *stars* in a
+// heading are set in italic. The services page's `steps` are the five stages of the process (shown on home too).
 const pages = defineCollection({
   loader: glob({ pattern: '{en,fa}/*.md', base: './src/content/pages', generateId: byPath }),
   schema: z.object({
@@ -87,6 +98,8 @@ const pages = defineCollection({
     description: z.string(),
     heading: z.string(),
     intro: z.string().optional(),
+    // one large sentence under the first screen (home: what SAMORI does; about: the belief behind it)
+    statement: z.string().optional(),
     now: z.string().optional(),
     cta: z.object({ title: z.string(), text: z.string().optional(), button: z.string() }).optional(),
     steps: z.array(z.object({ title: z.string(), text: z.string() })).default([]),

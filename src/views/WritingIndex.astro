@@ -1,9 +1,12 @@
 ---
+// The blog (/writing/ and /writing/page/N/): a plain head and the posts as an editorial list, with a pager.
+// Copy: src/content/pages/<lang>/writing.md; the posts: src/content/posts/<lang>/*.md.
 import Base from '../layouts/Base.astro';
-import PostRows from '../components/PostRows.astro';
+import Arrow from '../components/Arrow.astro';
+import PageHead from '../components/PageHead.astro';
+import PostList from '../components/PostList.astro';
 import { UI, href, type Lang } from '../i18n/ui';
 import { page, posts } from '../lib/content';
-import { arrow, backArrow, emphasize } from '../lib/text';
 import { SITE } from '../site.config';
 
 interface Props { lang: Lang; n?: number }
@@ -18,20 +21,14 @@ const path = n === 1 ? '/writing/' : `/writing/page/${n}/`;
 ---
 <Base lang={lang} title={n === 1 ? copy.data.title : `${copy.data.title} · ${t.page(n)}`} description={copy.data.description}
       path={path} alternates={n === 1 ? undefined : { [lang]: href(lang, path) }}>
-  <section class="page-head">
+  <PageHead label={t.nav.writing} title={copy.data.heading} intro={n === 1 ? copy.data.intro : t.page(n)} plain />
+  <section class="sec sec-tight">
     <div class="wrap">
-      <h1 class="page-title" set:html={emphasize(copy.data.heading)} />
-      {copy.data.intro && n === 1 && <p class="lead">{copy.data.intro}</p>}
-      {n > 1 && <p class="lead">{t.page(n)}</p>}
-    </div>
-  </section>
-  <section class="section section-tight">
-    <div class="wrap">
-      <PostRows lang={lang} posts={list} />
+      <PostList lang={lang} posts={list} />
       {pages > 1 && (
-        <nav class="pager" aria-label={lang === 'fa' ? 'صفحه‌ها' : 'Pages'}>
-          {n > 1 ? <a href={url(n - 1)}><span aria-hidden="true">{backArrow(lang)}</span> {t.newer}</a> : <span />}
-          {n < pages ? <a href={url(n + 1)}>{t.older} <span aria-hidden="true">{arrow(lang)}</span></a> : <span />}
+        <nav class="pager" aria-label={t.pages}>
+          {n > 1 ? <a href={url(n - 1)}><Arrow />{t.newer}</a> : <span />}
+          {n < pages ? <a href={url(n + 1)}>{t.older}<Arrow /></a> : <span />}
         </nav>
       )}
     </div>

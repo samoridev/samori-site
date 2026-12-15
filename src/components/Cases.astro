@@ -1,0 +1,43 @@
+---
+// The case studies: one wide card each, the picture on one side (sides alternate) and on the other the kind,
+// the status, the title, one line, then the challenge, the solution and (only when verified) the outcome.
+// On the home page they sit on deep navy; on the projects page `light` puts them on white.
+import Arrow from './Arrow.astro';
+import CaseVisual from './CaseVisual.astro';
+import { UI, href, type Lang } from '../i18n/ui';
+import { workSlug, workVisual, type Work } from '../lib/content';
+import { yearText } from '../lib/text';
+
+interface Props { lang: Lang; items: Work[]; light?: boolean; level?: 2 | 3 }
+const { lang, items, light = false, level = 2 } = Astro.props;
+const t = UI[lang];
+const H = level === 2 ? 'h2' : 'h3';
+---
+<ol class:list={['cases', { 'cases-light': light }]}>
+  {items.map((w) => {
+    const d = w.data;
+    const url = href(lang, `/work/${workSlug(w)}/`);
+    return (
+      <li class="case">
+        <div class="case-visual"><CaseVisual lang={lang} kind={workVisual(w)} /></div>
+        <div class="case-body">
+          <p class="case-meta">
+            {d.category && <span class="case-cat">{d.category}</span>}
+            <span class={`status status-${d.status}`}>{t.status[d.status]}</span>
+            <span>{yearText(d.year, lang)}</span>
+          </p>
+          <H class="case-title"><a href={url}>{d.title}</a></H>
+          <p class="case-summary">{d.summary}</p>
+          {(d.challenge || d.solution || d.outcome) && (
+            <dl class="csr">
+              {d.challenge && <div><dt>{t.csr.challenge}</dt><dd>{d.challenge}</dd></div>}
+              {d.solution && <div><dt>{t.csr.solution}</dt><dd>{d.solution}</dd></div>}
+              {d.outcome && <div><dt>{t.csr.outcome}</dt><dd>{d.outcome}</dd></div>}
+            </dl>
+          )}
+          <a class="link-arrow" href={url}>{t.readCase}<Arrow /></a>
+        </div>
+      </li>
+    );
+  })}
+</ol>

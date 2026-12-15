@@ -11,7 +11,14 @@ export default defineConfig({
     // no inline <style>: the server sends a strict Content-Security-Policy (deploy/nginx.conf)
     inlineStylesheets: 'never',
   },
-  vite: { build: { assetsInlineLimit: 0 } },
+  vite: {
+    build: {
+      assetsInlineLimit: 0,
+      // the one big file is three.js (about 147 KB gzip): the live 3D of the home page, fetched only on
+      // capable desktops after the page has loaded; every other visitor sees still pictures
+      chunkSizeWarningLimit: 650,
+    },
+  },
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/admin/'),
