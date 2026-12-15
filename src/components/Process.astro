@@ -1,0 +1,18 @@
+---
+// The five stages of a project, on a line that draws itself as it scrolls into view (CSS only, where the
+// browser supports scroll-driven animations). The stages are the `steps` of src/content/pages/<lang>/services.md.
+import { type Lang } from '../i18n/ui';
+import { idx } from '../lib/content';
+
+interface Props { lang: Lang; steps: { title: string; text: string }[] }
+const { lang, steps } = Astro.props;
+---
+<ol class="process">
+  {steps.map((s, i) => (
+    <li class="step">
+      <span class="step-num" aria-hidden="true">{idx(i + 1, lang)}</span>
+      <h3>{s.title}</h3>
+      <p>{s.text}</p>
+    </li>
+  ))}
+</ol>

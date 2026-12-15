@@ -1,9 +1,16 @@
 ---
+// One case study (/work/<file name>/): the head with the facts and the project's picture, the challenge /
+// solution / outcome band (outcome only when verified), the story (the body of the work file), the next project.
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { UI, href, type Lang } from '../i18n/ui';
-import { num, workSlug, workTranslationOf, type Work } from '../lib/content';
-import { backArrow } from '../lib/text';
+import Arrow from '../components/Arrow.astro';
+import Icon from '../components/Icon.astro';
+import CaseVisual from '../components/CaseVisual.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { UI, href, other, type Lang } from '../i18n/ui';
+import { work, workSlug, workTranslationOf, workVisual, type Work } from '../lib/content';
+import { yearText } from '../lib/text';
+import { SITE } from '../site.config';
 
 interface Props { lang: Lang; entry: Work }
 const { lang, entry } = Astro.props;
@@ -11,29 +18,76 @@ const t = UI[lang];
 const d = entry.data;
 const { Content } = await render(entry);
 const slug = workSlug(entry);
+const own = href(lang, `/work/${slug}/`);
 const tr = await workTranslationOf(entry);
-const alternates = { [lang]: href(lang, `/work/${slug}/`), ...(tr ? { [lang === 'en' ? 'fa' : 'en']: href(lang === 'en' ? 'fa' : 'en', `/work/${slug}/`) } : {}) };
+const alternates = { [lang]: own, ...(tr ? { [other(lang)]: href(other(lang), `/work/${workSlug(tr)}/`) } : {}) };
+const all = await work(lang);
+const next = all.length > 1 ? all[(all.findIndex((w) => w.id === entry.id) + 1) % all.length] : undefined;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: d.title,
+  description: d.summary,
+  dateCreated: String(d.year),
+  inLanguage: lang,
+  url: new URL(own, SITE.url).href,
+  keywords: d.stack.join(', '),
+  creator: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+};
 ---
-<Base lang={lang} title={d.title} description={d.summary} path={`/work/${slug}/`} alternates={alternates}>
+<Base lang={lang} title={d.title} description={d.summary} path={`/work/${slug}/`} alternates={alternates} jsonld={jsonld}>
   <article>
     <header class="page-head">
-      <div class="wrap">
-        <a class="back" href={href(lang, '/work/')}><span aria-hidden="true">{backArrow(lang)}</span> {t.back.work}</a>
-        <h1 class="page-title">{d.title}</h1>
-        <p class="lead">{d.summary}</p>
-        <dl class="facts">
-          <div><dt>{t.year}</dt><dd>{num(Number(d.year), lang).replace(/٬/g, '')}</dd></div>
-          <div><dt>{lang === 'fa' ? 'وضعیت' : 'Status'}</dt><dd><span class={`status status-${d.status}`}>{t.status[d.status]}</span></dd></div>
-          {d.role && <div><dt>{t.role}</dt><dd>{d.role}</dd></div>}
-          {d.stack.length > 0 && <div><dt>{t.stack}</dt><dd dir="ltr">{d.stack.join(' · ')}</dd></div>}
-        </dl>
-        {d.link && <a class="btn btn-outline" href={d.link} target="_blank" rel="noopener">{d.linkLabel ?? t.visit} <span aria-hidden="true">↗</span></a>}
+      <div class="wrap page-head-grid">
+        <div class="page-head-copy">
+          <a class="back" href={href(lang, '/work/')}><Arrow />{t.back.work}</a>
+          <p class="label">{d.category ?? t.labels.project}</p>
+          <h1 class="page-title">{d.title}</h1>
+          <p class="lead">{d.summary}</p>
+          <dl class="facts">
+            <div><dt>{t.statusLabel}</dt><dd><span class={`status status-${d.status}`}>{t.status[d.status]}</span></dd></div>
+            <div><dt>{t.year}</dt><dd>{yearText(d.year, lang)}</dd></div>
+            {d.role && <div><dt>{t.role}</dt><dd>{d.role}</dd></div>}
+            {d.stack.length > 0 && <div><dt>{t.stack}</dt><dd dir="ltr">{d.stack.join(' · ')}</dd></div>}
+          </dl>
+          {d.link && (
+            <div class="head-actions">
+              <a class="btn" href={d.link} target="_blank" rel="noopener">{d.linkLabel ?? t.visit}<Icon name="external" size={16} /></a>
+            </div>
+          )}
+        </div>
+        <div class="case-head-visual"><div class="case-visual"><CaseVisual lang={lang} kind={workVisual(entry)} /></div></div>
       </div>
     </header>
-    <div class="wrap">
-      <div class="prose">
-        <Content />
+
+    {(d.challenge || d.solution || d.outcome) && (
+      <section class="sec sec-tight">
+        <div class="wrap">
+          <div class="csr-band">
+            {d.challenge && <div><h2>{t.csr.challenge}</h2><p>{d.challenge}</p></div>}
+            {d.solution && <div><h2>{t.csr.solution}</h2><p>{d.solution}</p></div>}
+            {d.outcome && <div><h2>{t.csr.outcome}</h2><p>{d.outcome}</p></div>}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="sec sec-tight case-story">
+      <div class="wrap wrap-narrow">
+        <div class="prose"><Content /></div>
       </div>
-    </div>
+    </section>
+
+    {next && (
+      <nav class="sec sec-tight" aria-label={t.nextProject}>
+        <div class="wrap">
+          <a class="next-link" href={href(lang, `/work/${workSlug(next)}/`)}>
+            <span><small>{t.nextProject}</small><strong>{next.data.title}</strong></span>
+            <span class="svc-go" aria-hidden="true"><Arrow /></span>
+          </a>
+        </div>
+      </nav>
+    )}
   </article>
+  <CtaBand lang={lang} />
 </Base>

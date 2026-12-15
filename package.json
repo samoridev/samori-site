@@ -8,7 +8,8 @@
     "build": "astro build",
     "prebuild": "node scripts/vendor-cms.mjs",
     "preview": "astro preview",
-    "assets": "node scripts/brand-assets.mjs F:/brand"
+    "assets": "node scripts/brand-assets.mjs F:/brand",
+    "stills": "node scripts/render-3d.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
@@ -16,7 +17,8 @@
     "@fontsource-variable/estedad": "^5.3.1",
     "@fontsource-variable/inter": "^5.3.1",
     "@fontsource/instrument-serif": "^5.3.1",
-    "astro": "^7.4.14"
+    "astro": "^7.4.14",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@sveltia/cms": "^5.6.8",

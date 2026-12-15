@@ -1,0 +1,60 @@
+---
+// The picture of a case study, made from real material rather than stock art:
+// - telegram: the approval card of the content engine, with the latest news picture and headline of the site;
+// - phone: a short video in the making, over another news picture, with its captions and the approval badge;
+// - browser: this site, with its headline, the 3D emblem and the assistant's first words.
+// It is decoration (the case text says the same), so it is hidden from screen readers.
+import { Image } from 'astro:assets';
+import Still from './Still.astro';
+import { UI, type Lang } from '../i18n/ui';
+import { news, page, type CaseVisualKind } from '../lib/content';
+import { emphasize } from '../lib/text';
+
+interface Props { lang: Lang; kind: CaseVisualKind }
+const { lang, kind } = Astro.props;
+const t = UI[lang];
+const withPic = (await news(lang)).filter((n) => n.data.image);
+const a = withPic[0];
+const b = withPic[1] ?? withPic[0];
+const heading = kind === 'browser' ? (await page(lang, 'home')).data.heading : '';
+const words = t.mock.clipWords;
+---
+<div class="mock" aria-hidden="true">
+  {kind === 'telegram' && (
+    <div class="mock-card">
+      <div class="tg-head">
+        <span class="tg-avatar"><img src="/brand/mark-white.png" alt="" width="16" height="8" loading="lazy" decoding="async" /></span>
+        <span>{t.mock.botName}</span>
+        <span class="tg-time">{t.mock.time}</span>
+      </div>
+      <div class="tg-body">
+        {a?.data.image && (
+          <div class="tg-pic"><Image src={a.data.image} alt="" widths={[400, 640]} sizes="380px" loading="lazy" decoding="async" /></div>
+        )}
+        {a && <p class="tg-title">{a.data.title}</p>}
+        <div class="tg-lines"><i></i><i></i><i></i></div>
+      </div>
+      <div class="tg-keys"><span class="ok">{t.mock.approve}</span><span>{t.mock.change}</span><span>{t.mock.reject}</span></div>
+    </div>
+  )}
+  {kind === 'phone' && (
+    <div class="phone">
+      <div class="phone-screen">
+        {b?.data.image && <Image src={b.data.image} alt="" widths={[320, 480]} sizes="200px" loading="lazy" decoding="async" />}
+        <span class="phone-ok">{t.mock.approved}</span>
+        <p class="phone-cap">{words.map((w, i) => <span class={i === words.length - 1 ? 'hl' : undefined}>{w}</span>)}</p>
+        <span class="phone-bar"><i></i></span>
+      </div>
+    </div>
+  )}
+  {kind === 'browser' && (
+    <div class="mock-card is-browser">
+      <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">samori.tech</span></div>
+      <div class="browser-body">
+        <b set:html={emphasize(heading)} />
+        <Still name="hero" sizes="200px" />
+        <p class="browser-chat">{t.mock.chatBot}</p>
+      </div>
+    </div>
+  )}
+</div>

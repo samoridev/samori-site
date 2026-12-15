@@ -1,0 +1,22 @@
+---
+// The head of a section: the small red-stroke label (with its number on the home page), the headline
+// (*words* in stars are set in italic) and, on the other side, a short intro and a link onward.
+import Arrow from './Arrow.astro';
+import { type Lang } from '../i18n/ui';
+import { idx } from '../lib/content';
+import { emphasize } from '../lib/text';
+
+interface Props { lang: Lang; label: string; title: string; n?: number; intro?: string; more?: { href: string; text: string }; level?: 2 | 3 }
+const { lang, label, title, n, intro, more, level = 2 } = Astro.props;
+const H = level === 2 ? 'h2' : 'h3';
+---
+<div class="sec-head">
+  <p class="label">{n && <span class="idx">{idx(n, lang)}</span>}{label}</p>
+  <H class="sec-title" set:html={emphasize(title)} />
+  {(intro || more) && (
+    <div class="sec-side">
+      {intro && <p class="sec-intro">{intro}</p>}
+      {more && <a class="link-arrow" href={more.href}>{more.text}<Arrow /></a>}
+    </div>
+  )}
+</div>

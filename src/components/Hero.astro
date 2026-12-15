@@ -1,0 +1,56 @@
+---
+// The first screen of the home page: the headline and the two calls on one side, the SAMORI sculpture on the other.
+// Everyone first sees the rendered still (src/assets/3d/hero.webp). On a desktop with a fine pointer, WebGL 2,
+// no data saver and no reduced-motion wish, the live Three.js sculpture (src/three/hero.ts, ~150 KB) loads after
+// the page is idle and fades in over the still: it turns toward the pointer and drifts apart as the page scrolls.
+// Phones and slow machines keep the still. The `now` line says what is being built at the moment.
+import Arrow from './Arrow.astro';
+import Still from './Still.astro';
+import { UI, href, type Lang } from '../i18n/ui';
+import { emphasize } from '../lib/text';
+
+interface Props { lang: Lang; heading: string; intro?: string; now?: string }
+const { lang, heading, intro, now } = Astro.props;
+const t = UI[lang];
+---
+<section class="hero" data-hero>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="label">{t.home.eyebrow}</p>
+      <h1 class="hero-title" set:html={emphasize(heading)} />
+      {intro && <p class="hero-sub">{intro}</p>}
+      <div class="hero-actions">
+        <a class="btn" href={href(lang, '/services/')}>{t.home.ctaServices}<Arrow /></a>
+        <a class="btn btn-ghost" href={href(lang, '/work/')}>{t.home.ctaWork}</a>
+      </div>
+    </div>
+    <figure class="hero-stage" data-stage>
+      <Still name="hero" eager sizes="(max-width: 980px) 92vw, 760px" alt={t.home.stillAlt} />
+      <figcaption class="stage-caption">{t.home.figure}</figcaption>
+    </figure>
+  </div>
+  {now && (
+    <div class="wrap hero-foot">
+      <p class="now"><span class="pulse" aria-hidden="true"></span><span class="now-k">{t.labels.now}</span><span class="now-t">{now}</span></p>
+    </div>
+  )}
+</section>
+
+<script>
+  // Start the live sculpture only where it will run well; otherwise the still stays.
+  const stage = document.querySelector<HTMLElement>('[data-stage]');
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
+  const capable = () => {
+    if (!matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches) return false;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || conn?.saveData) return false;
+    if ((memory && memory < 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4)) return false;
+    try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
+  };
+  if (stage && capable()) {
+    const go = () => import('../three/hero').then((m) => m.startHero(stage)).catch(() => {});
+    const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 900));
+    if (document.readyState === 'complete') idle();
+    else addEventListener('load', idle, { once: true });
+  }
+</script>
