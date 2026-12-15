@@ -1,17 +1,34 @@
 ---
-// The first screen of the home page: the headline and the two calls on one side, the SAMORI sculpture on the other.
-// Everyone first sees the rendered still (src/assets/3d/hero.webp). On a desktop with a fine pointer, WebGL 2,
-// no data saver and no reduced-motion wish, the live Three.js sculpture (src/three/hero.ts, ~150 KB) loads after
-// the page is idle and fades in over the still: it turns toward the pointer and drifts apart as the page scrolls.
-// Phones and slow machines keep the still. The `now` line says what is being built at the moment.
+// The first screen of the home page (redesign 5, 2026-12-15): the headline, the line under it and the two calls on
+// one side; on the other, «the M passage», a 3D sculpture of the SAMORI M (src/three/passage.ts): a navy M in front,
+// open ceramic frames and one glass pane behind it, a red line along the floor.
+// - Desktop with a fine pointer, WebGL 2, no data saver and no reduced-motion wish: the live scene
+//   (src/three/hero.ts) loads right after the page and fills the whole first screen behind the text; the frames rise
+//   out of the floor, the camera follows the pointer a little and walks along the passage as the page scrolls.
+// - Everyone else sees rendered stills of the same scene (`npm run stills -- hero hero-m`): the wide picture behind
+//   the text on a desktop, the framed one under the text on phones and tablets. Persian mirrors the wide picture.
+// The `now` line at the foot says what is being built at the moment.
+import { getImage } from 'astro:assets';
 import Arrow from './Arrow.astro';
-import Still from './Still.astro';
+import wide from '../assets/3d/hero.webp';
+import framed from '../assets/3d/hero-m.webp';
 import { UI, href, type Lang } from '../i18n/ui';
 import { emphasize } from '../lib/text';
 
 interface Props { lang: Lang; heading: string; intro?: string; now?: string }
 const { lang, heading, intro, now } = Astro.props;
 const t = UI[lang];
+
+// one <picture>, two drawings: the wide one from 1024 px up, the framed one below (art direction)
+const set = async (src: typeof wide, widths: number[], format: 'avif' | 'webp') =>
+  (await getImage({ src, widths: widths.filter((w) => w <= src.width), format, quality: 78 })).srcSet.attribute;
+const WIDE = [1280, 1920, 2400];
+const FRAMED = [480, 720, 960, 1200];
+const sources = {
+  wideAvif: await set(wide, WIDE, 'avif'), wideWebp: await set(wide, WIDE, 'webp'),
+  framedAvif: await set(framed, FRAMED, 'avif'), framedWebp: await set(framed, FRAMED, 'webp'),
+};
+const fallback = await getImage({ src: framed, width: 960, format: 'webp', quality: 78 });
 ---
 <section class="hero" data-hero>
   <div class="wrap hero-grid">
@@ -24,11 +41,18 @@ const t = UI[lang];
         <a class="btn btn-ghost" href={href(lang, '/work/')}>{t.home.ctaWork}</a>
       </div>
     </div>
-    <figure class="hero-stage" data-stage>
-      <Still name="hero" eager sizes="(max-width: 980px) 92vw, 760px" alt={t.home.stillAlt} />
-      <figcaption class="stage-caption">{t.home.figure}</figcaption>
-    </figure>
   </div>
+  <figure class="hero-stage" data-stage>
+    <picture class="hero-still">
+      <source media="(min-width: 1024px)" type="image/avif" srcset={sources.wideAvif} sizes="100vw" />
+      <source media="(min-width: 1024px)" type="image/webp" srcset={sources.wideWebp} sizes="100vw" />
+      <source type="image/avif" srcset={sources.framedAvif} sizes="100vw" />
+      <source type="image/webp" srcset={sources.framedWebp} sizes="100vw" />
+      <img src={fallback.src} width={framed.width} height={framed.height} alt={t.home.stillAlt}
+           loading="eager" fetchpriority="high" decoding="async" />
+    </picture>
+    <figcaption class="stage-caption">{t.home.figure}</figcaption>
+  </figure>
   {now && (
     <div class="wrap hero-foot">
       <p class="now"><span class="pulse" aria-hidden="true"></span><span class="now-k">{t.labels.now}</span><span class="now-t">{now}</span></p>
@@ -37,7 +61,8 @@ const t = UI[lang];
 </section>
 
 <script>
-  // Start the live sculpture only where it will run well; otherwise the still stays.
+  // Start the live passage only where it will run well; everyone else keeps the still (the class no-live shows it).
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
   const stage = document.querySelector<HTMLElement>('[data-stage]');
   const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
   const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
@@ -47,10 +72,14 @@ const t = UI[lang];
     if ((memory && memory < 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4)) return false;
     try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
   };
-  if (stage && capable()) {
-    const go = () => import('../three/hero').then((m) => m.startHero(stage)).catch(() => {});
-    const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 900));
-    if (document.readyState === 'complete') idle();
-    else addEventListener('load', idle, { once: true });
+  if (hero && stage) {
+    if (!capable()) hero.classList.add('no-live');
+    else {
+      const fail = () => hero.classList.add('no-live');
+      // right away, but at the first quiet moment: the text is already on screen
+      const go = () => import('../three/hero').then((m) => m.startHero(stage, fail)).catch(fail);
+      if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 700 });
+      else setTimeout(go, 200);
+    }
   }
 </script>

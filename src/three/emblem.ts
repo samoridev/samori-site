@@ -1,6 +1,6 @@
-// The SAMORI emblem in 3D, one module for two uses:
-// - the live sculpture in the home hero (desktop only, started by src/three/hero.ts), and
-// - the stills every other page shows (rendered once by `npm run stills` into src/assets/3d/).
+// The SAMORI emblem in 3D (redesign 4): the stills of the inner pages (rendered once by `npm run stills` into
+// src/assets/3d/). Since redesign 5 the home hero is «the M passage» (src/three/passage.ts); the 'hero' preset and
+// the live mode here are no longer used and go when the inner pages are redesigned.
 // Parts: the M of the logo (traced from the original artwork into mark-outline.json, never redrawn) as
 // lacquered navy metal; a round plinth ringed by a thin navy line (the logo's circle); frosted glass panes
 // (the layers of a system); the red stroke of the wordmark's R. Each preset arranges the same parts.

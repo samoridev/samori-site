@@ -2,7 +2,7 @@
 // The picture of a case study, made from real material rather than stock art:
 // - telegram: the approval card of the content engine, with the latest news picture and headline of the site;
 // - phone: a short video in the making, over another news picture, with its captions and the approval badge;
-// - browser: this site, with its headline, the 3D emblem and the assistant's first words.
+// - browser: this site, with its headline, the M passage of the home hero and the assistant's first words.
 // It is decoration (the case text says the same), so it is hidden from screen readers.
 import { Image } from 'astro:assets';
 import Still from './Still.astro';
@@ -52,7 +52,7 @@ const words = t.mock.clipWords;
       <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">samori.tech</span></div>
       <div class="browser-body">
         <b set:html={emphasize(heading)} />
-        <Still name="hero" sizes="200px" />
+        <Still name="hero-m" sizes="200px" />
         <p class="browser-chat">{t.mock.chatBot}</p>
       </div>
     </div>

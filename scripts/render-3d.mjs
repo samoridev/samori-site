@@ -1,6 +1,7 @@
-// Renders the stills of the 3D emblem (src/three/emblem.ts) into src/assets/3d/*.webp.
+// Renders the 3D stills into src/assets/3d/*.webp: hero and hero-m from the home hero's «M passage»
+// (src/three/passage.ts), the others from the emblem (src/three/emblem.ts).
 // Phones, reduced-motion visitors and every page other than the home hero show these pictures; the live
-// sculpture only runs in the home hero on a desktop. Run it again after changing emblem.ts:
+// scene only runs in the home hero on a desktop. Run it again after changing passage.ts or emblem.ts:
 //   npm run stills              (all pictures)
 //   npm run stills -- hero cta  (only these)
 // Needs Google Chrome on this computer (or CHROME=<path to chrome>). Draws each picture 1.5x larger, then
@@ -15,9 +16,10 @@ import sharp from 'sharp';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const out = join(root, 'src/assets/3d');
-// name: [width, height] of the finished picture
+// name: [width, height, scene] of the finished picture; without a scene it is the emblem preset of that name
 const STILLS = {
-  hero: [1600, 1600],
+  hero: [2400, 1500, 'scene=passage&preset=hero'],      // the home hero on a desktop: behind the text, cropped to fit
+  'hero-m': [1200, 840, 'scene=passage&preset=hero-m'], // the home hero on phones and tablets: under the text
   cta: [1600, 1200],
   services: [1200, 1200],
   work: [1200, 1200],
@@ -73,10 +75,10 @@ try {
   });
   await send('Runtime.enable');
   await send('Page.enable');
-  for (const [name, [w, h]] of todo) {
+  for (const [name, [w, h, scene]] of todo) {
     const started = Date.now();
     const rw = Math.round(w * SS), rh = Math.round(h * SS);
-    await send('Page.navigate', { url: `${base}?preset=${name}&w=${rw}&h=${rh}` });
+    await send('Page.navigate', { url: `${base}?${scene ?? `preset=${name}`}&w=${rw}&h=${rh}` });
     let png;
     for (let i = 0; i < 600 && !png; i++) {
       await sleep(200);

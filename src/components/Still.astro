@@ -1,9 +1,12 @@
 ---
-// A rendered still of the 3D emblem (src/assets/3d/<name>.webp, made by `npm run stills` from src/three/emblem.ts).
+// A rendered still of the 3D scenes (src/assets/3d/<name>.webp, made by `npm run stills`): hero and hero-m are the home
+// hero's «M passage» (src/three/passage.ts; the hero itself builds its own <picture> in Hero.astro), the rest the emblem
+// (src/three/emblem.ts).
 // Astro turns it into AVIF and WebP in a few widths at build time. Each picture is drawn on the page colour it
 // sits on (the light stage #f4f6f8 or the deep navy), so it blends into its section without a frame.
 import { Picture } from 'astro:assets';
 import hero from '../assets/3d/hero.webp';
+import heroM from '../assets/3d/hero-m.webp';
 import cta from '../assets/3d/cta.webp';
 import services from '../assets/3d/services.webp';
 import work from '../assets/3d/work.webp';
@@ -12,7 +15,7 @@ import contact from '../assets/3d/contact.webp';
 import journal from '../assets/3d/journal.webp';
 import lost from '../assets/3d/lost.webp';
 
-const STILLS = { hero, cta, services, work, about, contact, journal, lost };
+const STILLS = { hero, 'hero-m': heroM, cta, services, work, about, contact, journal, lost };
 export type StillName = keyof typeof STILLS;
 
 interface Props { name: StillName; alt?: string; sizes?: string; eager?: boolean; class?: string }

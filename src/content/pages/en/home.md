@@ -1,8 +1,8 @@
 ---
 title: "SAMORI — AI automation, content engines, assistants and websites"
 description: "SAMORI designs and builds AI systems for founders and small teams: n8n automations, content engines, support assistants and websites that do real work and keep a person in the loop. Based in New York."
-heading: "Build smarter. *Grow beyond.*"
-intro: "AI automation, content systems, assistants and websites, engineered to do real work and to ask before they act."
+heading: "Technology that moves *business forward.*"
+intro: "Intelligent digital systems, automation and creative experiences, designed and built to help businesses work smarter and grow faster."
 statement: "SAMORI turns the repetitive work of a small team into *calm, visible systems:* AI does the heavy lifting, and a person keeps the final say."
 steps:
   - title: "It starts as one *tangled* job."

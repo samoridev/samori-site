@@ -8,7 +8,7 @@
 
 :root {
   --white: #ffffff;
-  --stage: #f4f6f8;          /* keep equal to STAGE in src/three/emblem.ts */
+  --stage: #f4f6f8;          /* keep equal to STAGE in src/three/emblem.ts and src/three/passage.ts */
   --paper: #f4f6f8;
   --paper-2: #eaeef2;
   --line: #e1e6ec;
@@ -48,7 +48,7 @@
   --shadow-1: 0 1px 2px rgb(14 28 42 / 0.05), 0 10px 30px -14px rgb(14 28 42 / 0.2);
   --shadow-2: 0 2px 6px rgb(14 28 42 / 0.05), 0 30px 70px -28px rgb(14 28 42 / 0.38);
 
-  --fs-hero: clamp(3rem, 1rem + 5.6vw, 7rem);
+  --fs-hero: clamp(2.75rem, 0.8rem + 4.6vw, 5.75rem);
   --fs-h1: clamp(2.6rem, 1.4rem + 3.9vw, 5.25rem);
   --fs-h2: clamp(2.1rem, 1.25rem + 2.9vw, 4.1rem);
   --fs-h3: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem);
@@ -61,7 +61,7 @@
 :lang(fa) {
   --font-text: var(--font-fa);
   --font-display: var(--font-fa);
-  --fs-hero: clamp(2.5rem, 1rem + 4.7vw, 5.6rem);
+  --fs-hero: clamp(2.3rem, 0.9rem + 3.6vw, 4.5rem);
   --fs-h1: clamp(2.15rem, 1.3rem + 2.8vw, 4rem);
   --fs-h2: clamp(1.8rem, 1.2rem + 2vw, 3.1rem);
 }
@@ -217,43 +217,52 @@ html[lang='fa'] .mobile-panel a.m-link { font-size: 1.35rem; font-weight: 700; l
 .mobile-panel .m-foot { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 28px; }
 .mobile-panel .m-foot .btn { flex: 1; }
 
-/* ---------- home: hero ---------- */
-.hero { position: relative; background: var(--stage); }
-.hero-grid {
-  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(24px, 4vw, 72px);
-  min-block-size: min(calc(100svh - var(--header-h) - 76px), 900px); padding-block: clamp(20px, 3vh, 40px);
-}
-.hero-copy { position: relative; z-index: 1; padding-block: 24px; }
-.hero-title { margin-block: 22px 0; font-size: var(--fs-hero); font-weight: 560; letter-spacing: -0.048em; line-height: 0.98; }
-.hero-title em { display: block; font-size: 1.04em; letter-spacing: -0.02em; }
-html[lang='fa'] .hero-title { letter-spacing: 0; line-height: 1.28; font-weight: 800; }
+/* ---------- home: hero (redesign 5) ----------
+   The text on the start side. From 1024 px the M passage fills the whole first screen behind it: the live canvas
+   (src/three/hero.ts) or, where it does not run, the wide still; Persian mirrors the still. Below 1024 px the framed
+   still sits under the text. The still is hidden where the live scene is expected (desktop, fine pointer, motion
+   allowed, scripts on) until the script says otherwise with .no-live. */
+.hero { position: relative; isolation: isolate; background: var(--stage); }
+.hero-grid { position: relative; z-index: 2; padding-block: clamp(28px, 5vw, 48px) 8px; }
+.hero-copy { position: relative; }
+.hero-title { margin-block: 22px 0; font-size: var(--fs-hero); font-weight: 560; letter-spacing: -0.045em; line-height: 0.98; text-wrap: balance; }
+.hero-title em { display: block; font-size: 1.06em; letter-spacing: -0.02em; }
+html[lang='fa'] .hero-title { letter-spacing: 0; line-height: 1.3; font-weight: 800; }
 html[lang='fa'] .hero-title em { font-size: 1em; }
-.hero-sub { max-inline-size: 34rem; margin-block-start: 26px; font-size: var(--fs-lead); line-height: 1.55; color: var(--ink-2); }
+.hero-sub { max-inline-size: 33rem; margin-block-start: 26px; font-size: var(--fs-lead); line-height: 1.55; color: var(--ink-2); text-wrap: pretty; }
 html[lang='fa'] .hero-sub { line-height: 1.95; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 34px; }
-.hero-stage {
-  position: relative; justify-self: center; inline-size: min(100%, calc(100svh - var(--header-h) - 120px), 820px);
-  aspect-ratio: 1; margin: 0;
-}
-.hero-stage .still, .hero-stage .still img, .stage-canvas {
-  position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover;
-}
-.stage-canvas { opacity: 0; transition: opacity 1s var(--ease); }
+.hero-stage { position: relative; margin: 0; }
+.hero-still { display: block; transition: opacity 0.9s var(--ease); }
+.hero-still img { display: block; inline-size: 100%; block-size: auto; }
+.stage-canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; transition: opacity 0.9s var(--ease); }
 .hero-stage.is-live .stage-canvas { opacity: 1; }
 .stage-caption, .fig-caption {
   font: 500 0.6875rem/1.5 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);
 }
 html[lang='fa'] :is(.stage-caption, .fig-caption) { font-family: var(--font-fa); font-size: 0.75rem; letter-spacing: 0; text-transform: none; }
-.hero-stage .stage-caption { position: absolute; inset-block-end: 2%; inset-inline: 0; text-align: center; }
-/* corner marks: the stage is framed like a drawing */
-.hero-stage::before, .hero-stage::after {
-  content: ''; position: absolute; z-index: 1; inline-size: 18px; block-size: 18px; border: 0 solid var(--line-2); pointer-events: none;
+.hero-stage .stage-caption { padding-inline: var(--gutter); text-align: center; }
+.hero-foot { position: relative; z-index: 2; display: flex; align-items: center; gap: 20px; padding-block: 14px 22px; }
+@media (min-width: 1024px) {
+  .hero-grid {
+    display: grid; align-content: center;
+    min-block-size: clamp(600px, calc(100svh - var(--header-h) - 58px), 900px);
+  }
+  .hero-copy { max-inline-size: min(40rem, 47%); }
+  .hero-stage { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+  .hero-still { position: absolute; inset: 0; }
+  .hero-still img { block-size: 100%; object-fit: cover; object-position: 100% 50%; }
+  html[dir='rtl'] .hero-still img { transform: scaleX(-1); }
+  .hero-stage .stage-caption { position: absolute; z-index: 1; inset-block-start: 26px; inset-inline-end: 0; padding-inline: var(--gutter); }
+  /* the passage runs back behind the text: a soft haze on the text side keeps the words clean */
+  .hero-stage::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to right, var(--stage) 0%, rgb(244 246 248 / 0.86) 30%, rgb(244 246 248 / 0) 55%);
+  }
+  html[dir='rtl'] .hero-stage::after { background: linear-gradient(to left, var(--stage) 0%, rgb(244 246 248 / 0.86) 30%, rgb(244 246 248 / 0) 55%); }
 }
-.hero-stage::before { inset-block-start: 4%; inset-inline-start: 4%; border-block-start-width: 1px; border-inline-start-width: 1px; }
-.hero-stage::after { inset-block-end: 4%; inset-inline-end: 4%; border-block-end-width: 1px; border-inline-end-width: 1px; }
-.hero-foot {
-  display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 18px 22px;
-  border-block-start: 1px solid var(--line);
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .hero:not(.no-live) .hero-still { opacity: 0; }
 }
 .now { display: flex; align-items: center; gap: 12px; min-inline-size: 0; font-size: 0.9375rem; color: var(--ink-2); }
 .now-k { flex: none; font-weight: 650; color: var(--ink); }
@@ -892,7 +901,7 @@ html[dir='rtl'] .msg-user { border-start-end-radius: 16px; border-start-start-ra
   .hero-copy > :nth-child(2), .page-head-copy > :nth-child(2) { animation-delay: 0.07s; }
   .hero-copy > :nth-child(3), .page-head-copy > :nth-child(3) { animation-delay: 0.14s; }
   .hero-copy > :nth-child(n + 4), .page-head-copy > :nth-child(n + 4) { animation-delay: 0.21s; }
-  .hero-stage, .page-visual { animation: settle 1.3s var(--ease) both 0.1s; }
+  .hero-still, .page-visual { animation: settle 1.3s var(--ease) both 0.1s; }
   @supports (animation-timeline: view()) {
     .process::after { animation: draw linear both; animation-timeline: view(); animation-range: entry 30% cover 55%; }
     @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -929,8 +938,6 @@ html[lang='en'] main :is(.page-head .lead, .sec-intro) { hyphens: auto; -webkit-
 }
 @media (max-width: 980px) {
   :root { --header-h: 66px; }
-  .hero-grid { grid-template-columns: minmax(0, 1fr); min-block-size: 0; gap: 8px; padding-block: 28px 8px; }
-  .hero-stage { inline-size: min(100%, 560px); }
   .sec-head { grid-template-columns: minmax(0, 1fr); }
   .approach { grid-template-columns: minmax(0, 1fr); }
   .case, .case:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
