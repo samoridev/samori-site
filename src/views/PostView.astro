@@ -1,12 +1,9 @@
 ---
-// One blog post: a reading-progress line, the headline, date and reading time, the cover, the article, the sources,
-// the tags, the newer and older posts. SEO: BlogPosting structured data; both language versions linked.
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Arrow from '../components/Arrow.astro';
-import Icon from '../components/Icon.astro';
 import { UI, href, other, type Lang } from '../i18n/ui';
-import { formatDate, neighbours, postSlug, posts, readingMinutes, translationOf, type Post } from '../lib/content';
+import { formatDate, postSlug, readingMinutes, translationOf, type Post } from '../lib/content';
+import { backArrow } from '../lib/text';
 import { SITE } from '../site.config';
 
 interface Props { lang: Lang; entry: Post }
@@ -18,7 +15,6 @@ const slug = postSlug(entry);
 const tr = await translationOf(entry);
 const own = href(lang, `/writing/${slug}/`);
 const alternates = { [lang]: own, ...(tr ? { [other(lang)]: href(other(lang), `/writing/${postSlug(tr)}/`) } : {}) };
-const { newer, older } = neighbours(await posts(lang), entry, (a, b) => a.id === b.id);
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -35,15 +31,13 @@ const jsonld = {
 ---
 <Base lang={lang} title={d.title} description={d.description} path={`/writing/${slug}/`} alternates={alternates}
       type="article" image={d.cover} jsonld={jsonld} published={d.date}>
-  <div class="read-progress" aria-hidden="true"></div>
-  <article>
-    <header class="article-head">
-      <div class="wrap wrap-narrow">
-        <a class="back" href={href(lang, '/writing/')}><Arrow />{t.back.writing}</a>
-        {d.tags.length > 0 && <p class="kicker">{d.tags[0]}</p>}
-        <h1 class="article-title">{d.title}</h1>
+  <article class="post">
+    <header class="page-head post-head">
+      <div class="wrap narrow">
+        <a class="back" href={href(lang, '/writing/')}><span aria-hidden="true">{backArrow(lang)}</span> {t.back.writing}</a>
+        <h1 class="page-title">{d.title}</h1>
         <p class="lead">{d.description}</p>
-        <p class="article-meta">
+        <p class="post-meta">
           <time datetime={d.date.toISOString()}>{formatDate(d.date, lang)}</time>
           <span class="dot-sep" aria-hidden="true">·</span>
           <span>{t.readTime(readingMinutes(entry.body ?? '', lang))}</span>
@@ -51,29 +45,25 @@ const jsonld = {
         </p>
       </div>
     </header>
-    <div class="wrap wrap-narrow article-body">
-      {d.cover && (
-        <figure class="cover">
-          <img src={d.cover} alt={d.coverAlt ?? ''} loading="eager" decoding="async" />
-        </figure>
-      )}
-      <div class="prose"><Content /></div>
-      {(d.sources.length > 0 || d.telegram || d.tags.length > 0 || newer || older) && (
-        <footer class="article-foot">
+    {d.cover && (
+      <figure class="wrap narrow cover">
+        <img src={d.cover} alt={d.coverAlt ?? ''} loading="eager" decoding="async" />
+      </figure>
+    )}
+    <div class="wrap narrow">
+      <div class="prose">
+        <Content />
+      </div>
+      {(d.sources.length > 0 || d.telegram || d.tags.length > 0) && (
+        <footer class="post-foot">
           {d.sources.length > 0 && (
             <div>
               <h2 class="label">{t.sources}</h2>
-              <ul class="source-list">{d.sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener nofollow">{s.title}</a></li>)}</ul>
+              <ul class="plain-list">{d.sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener nofollow">{s.title}</a></li>)}</ul>
             </div>
           )}
-          {d.telegram && <p><a class="channel-link" href={d.telegram} target="_blank" rel="noopener"><Icon name="telegram" />{t.onTelegram}</a></p>}
+          {d.telegram && <p><a href={d.telegram} target="_blank" rel="noopener">{t.onTelegram} <span aria-hidden="true">↗</span></a></p>}
           {d.tags.length > 0 && <ul class="tags">{d.tags.map((x) => <li><bdi>#{x}</bdi></li>)}</ul>}
-          {(newer || older) && (
-            <nav class="article-nav" aria-label={t.pages}>
-              {newer && <a href={href(lang, `/writing/${postSlug(newer)}/`)}><small>{t.article.newer}</small><strong>{newer.data.title}</strong></a>}
-              {older && <a class="is-next" href={href(lang, `/writing/${postSlug(older)}/`)}><small>{t.article.older}</small><strong>{older.data.title}</strong></a>}
-            </nav>
-          )}
         </footer>
       )}
     </div>

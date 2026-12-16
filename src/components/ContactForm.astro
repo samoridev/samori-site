@@ -1,7 +1,6 @@
 ---
 // Contact form: sends to the n8n workflow "SAMORI · Site contact", which forwards it to the owner's Telegram.
 // Spam guards: a hidden field people never fill, and a minimum time on the page before sending.
-// A field that needs work is marked (aria-invalid, a red edge) and gets the focus; nothing is sent until all are fine.
 import { UI, type Lang } from '../i18n/ui';
 import { SITE } from '../site.config';
 
@@ -70,18 +69,9 @@ const strings = JSON.stringify({ sending: f.sending, send: f.send, ok: f.ok, fai
         elapsed: Date.now() - started,
       };
       const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email);
-      // mark each field that needs work (screen readers hear it) and move to the first one
-      const bad = { name: !data.name, email: !emailOk, message: data.message.length < 10 };
-      let first: HTMLElement | null = null;
-      for (const [n, isBad] of Object.entries(bad)) {
-        const el = form.elements.namedItem(n) as HTMLElement | null;
-        if (!el) continue;
-        if (isBad) { el.setAttribute('aria-invalid', 'true'); first ??= el; } else el.removeAttribute('aria-invalid');
-      }
-      if (first) {
+      if (!data.name || !emailOk || data.message.length < 10) {
         status.textContent = s.invalid;
         status.className = 'form-status is-error';
-        first.focus();
         return;
       }
       btn.disabled = true;

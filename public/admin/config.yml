@@ -109,7 +109,7 @@ collections:
       - { label: Text, name: body, widget: markdown, i18n: true }
 
   - name: work
-    label: Projects
+    label: Work
     label_singular: Project
     folder: src/content/work
     create: true
@@ -133,16 +133,6 @@ collections:
       - { label: Order (small numbers first), name: order, widget: number, value_type: int, default: 10, i18n: duplicate }
       - { label: Link, name: link, widget: string, required: false, i18n: duplicate }
       - { label: Link label, name: linkLabel, widget: string, required: false, i18n: true }
-      - { label: Category (small label above the title, e.g. Content system), name: category, widget: string, required: false, i18n: true }
-      - { label: Challenge (one or two sentences), name: challenge, widget: text, required: false, i18n: true }
-      - { label: Solution (one or two sentences), name: solution, widget: text, required: false, i18n: true }
-      - { label: Outcome (only a real, checked result; leave empty until there is one), name: outcome, widget: text, required: false, i18n: true }
-      - label: Picture (the drawn mockup of this project)
-        name: visual
-        widget: select
-        required: false
-        i18n: duplicate
-        options: [{ label: Telegram card, value: telegram }, { label: Phone with a short video, value: phone }, { label: Browser window, value: browser }]
       - { label: Draft (hidden from the site), name: draft, widget: boolean, default: false, required: false, i18n: duplicate }
       - { label: Case study, name: body, widget: markdown, i18n: true }
 
@@ -162,31 +152,7 @@ collections:
       - { label: Summary, name: summary, widget: text, i18n: true }
       - { label: Includes, name: includes, widget: list, required: false, i18n: true }
       - { label: Order (small numbers first), name: order, widget: number, value_type: int, default: 10, i18n: duplicate }
-      - label: Icon
-        name: icon
-        widget: select
-        required: false
-        i18n: duplicate
-        options: [{ label: Automation, value: automation }, { label: Content, value: content }, { label: Assistant, value: assistant }, { label: Visuals and video, value: visuals }, { label: Website, value: web }]
-      - { label: Button text (e.g. Automate a process), name: cta, widget: string, required: false, i18n: true }
-      - label: Contact form topic the button picks
-        name: topic
-        widget: select
-        required: false
-        i18n: duplicate
-        options: [{ label: Workflow automation, value: automation }, { label: Content engine, value: content }, { label: AI assistant, value: assistant }, { label: AI visuals or video, value: visuals }, { label: Website design, value: web }, { label: Something else, value: other }]
-      - label: Projects that show this service
-        name: related
-        widget: relation
-        collection: work
-        value_field: "{{slug}}"
-        search_fields: [title]
-        display_fields: [title]
-        multiple: true
-        required: false
-        i18n: duplicate
       - { label: Draft (hidden from the site), name: draft, widget: boolean, default: false, required: false, i18n: duplicate }
-      - { label: Page text, name: body, widget: markdown, required: false, i18n: true }
 
   - name: pages
     label: Pages
@@ -201,31 +167,18 @@ collections:
         fields:
           - { label: Browser title, name: title, widget: string, i18n: true }
           - { label: Search description, name: description, widget: text, i18n: true }
-          # the home page of redesign-home (2026-12-16); keep in step with src/content.config.ts
-          - { label: "Hero: first caption (also the line on the site picture)", name: heading, widget: string, i18n: true }
-          - { label: "Hero: the next two captions (shown while the 3D mark opens)", name: lines, widget: list, required: false, i18n: true }
-          - { label: "Hero: small sentence at the bottom", name: tagline, widget: string, required: false, i18n: true }
-          - { label: "About: the big sentence (fills in word by word)", name: statement, widget: text, required: false, i18n: true }
-          - { label: "About: the two short paragraphs", name: story, widget: list, field: { label: Paragraph, name: text, widget: text }, required: false, i18n: true }
-          - { label: "About: title of the four rules (e.g. You stay in charge)", name: rulesTitle, widget: string, required: false, i18n: true }
-          - label: "About: the four rules"
-            name: rules
+          - { label: Heading, name: heading, widget: string, i18n: true }
+          - { label: Intro, name: intro, widget: text, required: false, i18n: true }
+          - { label: Now (what you are working on), name: now, widget: string, required: false, i18n: true }
+          - label: Scroll story (the 3D cube on the first screen; best with 3 steps)
+            name: steps
             widget: list
             required: false
             i18n: true
             fields:
-              - { label: Title, name: title, widget: string }
-              - { label: Text, name: text, widget: string }
-          - label: "Tools (the dark section)"
-            name: tools
-            widget: object
-            required: false
-            i18n: true
-            fields:
-              - { label: Sentence, name: text, widget: text }
-              - { label: Floating labels (the first is red), name: chips, widget: list }
-              - { label: Words of the moving strip, name: belt, widget: list }
-          - label: "Contact section (only the title is shown on the home page)"
+              - { label: Title (wrap words in *stars* to colour them), name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+          - label: Closing call to action
             name: cta
             widget: object
             required: false
@@ -243,7 +196,7 @@ collections:
           - { label: Search description, name: description, widget: text, i18n: true }
           - { label: Heading, name: heading, widget: string, i18n: true }
           - { label: Intro, name: intro, widget: text, required: false, i18n: true }
-          - label: Process (the five stages, also shown on the home page)
+          - label: How I work (steps)
             name: steps
             widget: list
             required: false
@@ -260,7 +213,7 @@ collections:
               - { label: Question, name: q, widget: string }
               - { label: Answer, name: a, widget: text }
       - name: work
-        label: Projects page
+        label: Work page
         file: "src/content/pages/{{locale}}/work.md"
         i18n: true
         fields:
@@ -268,17 +221,8 @@ collections:
           - { label: Search description, name: description, widget: text, i18n: true }
           - { label: Heading, name: heading, widget: string, i18n: true }
           - { label: Intro, name: intro, widget: text, required: false, i18n: true }
-      - name: news
-        label: News page
-        file: "src/content/pages/{{locale}}/news.md"
-        i18n: true
-        fields:
-          - { label: Browser title, name: title, widget: string, i18n: true }
-          - { label: Search description, name: description, widget: text, i18n: true }
-          - { label: Heading, name: heading, widget: string, i18n: true }
-          - { label: Intro, name: intro, widget: text, required: false, i18n: true }
       - name: writing
-        label: Blog page
+        label: Writing page
         file: "src/content/pages/{{locale}}/writing.md"
         i18n: true
         fields:
@@ -295,7 +239,6 @@ collections:
           - { label: Search description, name: description, widget: text, i18n: true }
           - { label: Heading, name: heading, widget: string, i18n: true }
           - { label: Intro, name: intro, widget: text, required: false, i18n: true }
-          - { label: Statement (the big sentence on deep navy), name: statement, widget: text, required: false, i18n: true }
           - { label: Principles, name: principles, widget: list, required: false, i18n: true }
           - { label: Story, name: body, widget: markdown, i18n: true }
       - name: contact

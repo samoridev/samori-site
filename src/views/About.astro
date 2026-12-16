@@ -1,13 +1,9 @@
 ---
-// The about page: the head with its 3D still, the founder's story (the body of about.md, in the first person),
-// three plain facts (how many systems run today is counted from the projects), then the principles on deep navy
-// beside one statement, and the closing call.
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
-import CtaBand from '../components/CtaBand.astro';
-import { UI, type Lang } from '../i18n/ui';
-import { num, page, work } from '../lib/content';
+import HowSteps from '../components/HowSteps.astro';
+import { UI, href, type Lang } from '../i18n/ui';
+import { page } from '../lib/content';
 import { emphasize } from '../lib/text';
 
 interface Props { lang: Lang }
@@ -15,36 +11,29 @@ const { lang } = Astro.props;
 const t = UI[lang];
 const copy = await page(lang, 'about');
 const { Content } = await render(copy);
-const running = (await work(lang)).filter((w) => w.data.status === 'live').length;
+const home = await page(lang, 'home');
 ---
 <Base lang={lang} title={copy.data.title} description={copy.data.description} path="/about/">
-  <PageHead label={t.nav.about} title={copy.data.heading} intro={copy.data.intro} still="about" />
-
-  <section class="sec">
-    <div class="wrap about-story">
-      <h2 class="label">{t.labels.story}</h2>
-      <div class="prose"><Content /></div>
-    </div>
+  <section class="page-head">
     <div class="wrap">
-      <dl class="fact-strip">
-        <div><dt>{t.about.running}</dt><dd>{num(running, lang)}</dd></div>
-        <div><dt>{t.about.languages}</dt><dd>{t.about.languagesValue}</dd></div>
-        <div><dt>{t.about.based}</dt><dd>{t.about.basedValue}</dd></div>
-      </dl>
+      <h1 class="page-title" set:html={emphasize(copy.data.heading)} />
+      {copy.data.intro && <p class="lead">{copy.data.intro}</p>}
     </div>
   </section>
-
-  {copy.data.principles.length > 0 && (
-    <section class="sec dark">
-      <div class="wrap about-grid">
-        <div>
-          <h2 class="label">{t.labels.principles}</h2>
-          {copy.data.statement && <p class="statement" set:html={emphasize(copy.data.statement)} />}
-        </div>
-        <ol class="principles">{copy.data.principles.map((p) => <li>{p}</li>)}</ol>
+  <section class="section section-tight">
+    <div class="wrap section-grid">
+      <span class="label section-side" aria-hidden="true">SAMORI</span>
+      <div class="section-main prose"><Content /></div>
+    </div>
+  </section>
+  <HowSteps lang={lang} steps={copy.data.principles.map((p) => ({ text: p }))} label={t.labels.principles} all />
+  {home.data.cta && (
+    <section class="cta dark">
+      <div class="wrap cta-inner">
+        <h2 class="cta-title" set:html={emphasize(home.data.cta.title)} />
+        {home.data.cta.text && <p>{home.data.cta.text}</p>}
+        <div class="actions"><a class="btn btn-glow" href={href(lang, '/contact/')}>{home.data.cta.button}</a></div>
       </div>
     </section>
   )}
-
-  <CtaBand lang={lang} cta={copy.data.cta} />
 </Base>

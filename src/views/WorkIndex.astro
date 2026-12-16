@@ -1,25 +1,21 @@
 ---
-// The projects page (/work/): the head with its 3D still, then every case study as a wide card on white.
-// Copy: src/content/pages/<lang>/work.md; the projects: src/content/work/<lang>/*.md.
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
-import Cases from '../components/Cases.astro';
-import CtaBand from '../components/CtaBand.astro';
-import { UI, type Lang } from '../i18n/ui';
+import LiveSystems from '../components/LiveSystems.astro';
+import type { Lang } from '../i18n/ui';
 import { page, work } from '../lib/content';
+import { emphasize } from '../lib/text';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const t = UI[lang];
 const copy = await page(lang, 'work');
 const items = await work(lang);
 ---
 <Base lang={lang} title={copy.data.title} description={copy.data.description} path="/work/">
-  <PageHead label={t.labels.work} title={copy.data.heading} intro={copy.data.intro} still="work" />
-  <section class="sec sec-tight">
+  <section class="page-head">
     <div class="wrap">
-      {items.length > 0 ? <Cases lang={lang} items={items} light /> : <p class="muted">{t.noPosts}</p>}
+      <h1 class="page-title" set:html={emphasize(copy.data.heading)} />
+      {copy.data.intro && <p class="lead">{copy.data.intro}</p>}
     </div>
   </section>
-  <CtaBand lang={lang} cta={copy.data.cta} />
+  <LiveSystems lang={lang} items={items} head={false} />
 </Base>

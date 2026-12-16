@@ -1,31 +1,20 @@
 ---
-// The "page not found" page (nginx serves it for every missing address): the fallen emblem, the words in English
-// and Persian, and links to good places to start again.
 import Base from '@/layouts/Base.astro';
-import Arrow from '@/components/Arrow.astro';
-import Still from '@/components/Still.astro';
 import { UI } from '@/i18n/ui';
-import { emphasize, plain } from '@/lib/text';
-const en = UI.en;
-const fa = UI.fa;
-const links = [['/', en.notFound.home], ['/services/', en.nav.services], ['/news/', en.nav.news], ['/contact/', en.nav.contact]];
+const en = UI.en.notFound;
+const fa = UI.fa.notFound;
 ---
-<Base lang="en" title={plain(en.notFound.title)} description={en.notFound.text} path="/404/" noindex alternates={{ en: '/' }}>
-  <section class="page-head">
-    <div class="wrap lost">
-      <div class="page-head-copy">
-        <p class="label">404</p>
-        <h1 class="page-title" set:html={emphasize(en.notFound.title)} />
-        <p class="lead">{en.notFound.text}</p>
-        <ul class="lost-links">
-          {links.map(([u, label]) => <li><a class="link-arrow" href={u}>{label}<Arrow /></a></li>)}
-        </ul>
-        <div class="lost-fa" lang="fa" dir="rtl">
-          <p>{plain(fa.notFound.title)} {fa.notFound.text}</p>
-          <a class="link-arrow" href="/fa/">{fa.notFound.home}<Arrow /></a>
-        </div>
+<Base lang="en" title={en.title} description={en.text} path="/404/" noindex alternates={{ en: '/' }}>
+  <section class="page-head not-found">
+    <div class="wrap">
+      <p class="label">404</p>
+      <h1 class="page-title">{en.title}</h1>
+      <p class="lead">{en.text}</p>
+      <p><a class="link-arrow" href="/">{en.home} <span aria-hidden="true">→</span></a></p>
+      <div class="nf-fa" lang="fa" dir="rtl">
+        <p class="lead">{fa.title}. {fa.text}</p>
+        <p><a class="link-arrow" href="/fa/">{fa.home} <span aria-hidden="true">←</span></a></p>
       </div>
-      <figure class="page-visual"><Still name="lost" eager sizes="(max-width: 980px) 80vw, 560px" /></figure>
     </div>
   </section>
 </Base>

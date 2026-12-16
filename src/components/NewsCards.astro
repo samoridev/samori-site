@@ -1,43 +1,37 @@
 ---
-// News cards: picture, topic, date, title and one line. With `lead`, the first card is wide (the featured story).
-// A story without its own picture gets a designed navy cover with its topic: no stock or agency photos.
+// News cards: picture, date, title and one line. The first card of the first page is large.
+// A story without its own picture gets a designed cover (brand gradient + its first tag): no stock or agency photos.
 import { Image } from 'astro:assets';
 import { UI, href, type Lang } from '../i18n/ui';
-import { formatDate, newsSlug, type News } from '../lib/content';
+import { formatDate, newsSlug, readingMinutes, type News } from '../lib/content';
 
-interface Props { lang: Lang; items: News[]; lead?: boolean }
-const { lang, items, lead = false } = Astro.props;
+interface Props { lang: Lang; items: News[]; first?: boolean }
+const { lang, items, first = false } = Astro.props;
 const t = UI[lang];
 ---
 {items.length === 0 ? <p class="muted">{t.news.empty}</p> : (
   <ul class="news-grid">
-    {items.map((p, i) => {
-      const big = lead && i === 0;
-      const tag = p.data.tags[0];
-      return (
-        <li class:list={['news-card', { 'is-lead': big }]}>
-          <a href={href(lang, `/news/${newsSlug(p)}/`)}>
-            <span class="news-media">
-              {p.data.image
-                ? <Image src={p.data.image} alt={p.data.imageAlt ?? ''} widths={[480, 800, 1200]}
-                         sizes={big ? '(max-width: 980px) 92vw, 720px' : '(max-width: 720px) 92vw, (max-width: 980px) 46vw, 400px'}
-                         loading={big ? 'eager' : 'lazy'} decoding="async" />
-                : <span class="news-cover" aria-hidden="true"><span>{tag ?? t.nav.news}</span></span>}
+    {items.map((p, i) => (
+      <li class={first && i === 0 ? 'news-card is-lead' : 'news-card'}>
+        <a href={href(lang, `/news/${newsSlug(p)}/`)}>
+          <span class="news-media">
+            {p.data.image
+              ? <Image src={p.data.image} alt={p.data.imageAlt ?? ''} widths={[480, 800, 1200]}
+                       sizes={first && i === 0 ? '(max-width: 900px) 100vw, 1100px' : '(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 360px'}
+                       loading={first && i === 0 ? 'eager' : 'lazy'} decoding="async" />
+              : <span class="news-cover" aria-hidden="true"><span>{p.data.tags[0] ?? t.nav.news}</span></span>}
+          </span>
+          <span class="news-body">
+            <span class="row-meta">
+              <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, lang)}</time>
+              <span class="dot-sep" aria-hidden="true">·</span>
+              <span>{t.readTime(readingMinutes(p.body ?? '', lang))}</span>
             </span>
-            <span class="news-body">
-              <span class="row-meta">
-                {big && <span class="kicker">{t.news.featured}</span>}
-                {big && <span class="dot-sep" aria-hidden="true">·</span>}
-                {tag && !big && <span class="kicker">{tag}</span>}
-                {tag && !big && <span class="dot-sep" aria-hidden="true">·</span>}
-                <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, lang)}</time>
-              </span>
-              <span class="news-title">{p.data.title}</span>
-              <span class="news-text">{p.data.description}</span>
-            </span>
-          </a>
-        </li>
-      );
-    })}
+            <span class="news-title">{p.data.title}</span>
+            <span class="news-text">{p.data.description}</span>
+          </span>
+        </a>
+      </li>
+    ))}
   </ul>
 )}

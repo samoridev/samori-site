@@ -1,0 +1,158 @@
+---
+// The first screen of the home page: the headline on one side, a small 3D cube on the other.
+// The cube plays the story of the home copy's `steps` by itself, in one screen (no long scroll):
+// one tangled job, then it comes apart, then its faces settle into a neat stack of layers (a system);
+// the caption under it names each step. Pure CSS 3D and ~3 KB of script: no WebGL, no library.
+// Without script, or with reduced motion, it is a still picture; the steps are told in full below.
+import { UI, href, type Lang } from '../i18n/ui';
+import { arrow, emphasize } from '../lib/text';
+
+interface Props {
+  lang: Lang;
+  heading: string;
+  intro?: string;
+  now?: string;
+  steps: { title: string; text: string }[];
+}
+const { lang, heading, intro, now, steps } = Astro.props;
+const t = UI[lang];
+const num = (i: number) => (lang === 'fa' ? (i + 1).toLocaleString('fa-IR', { minimumIntegerDigits: 2 }) : String(i + 1).padStart(2, '0'));
+const shown = steps.slice(0, 3);
+// What each face of the cube shows: the parts of a system (front: the mark; the top one lights up red at the end).
+const FACES = [
+  { icon: '', label: { en: 'AI systems', fa: 'سیستم‌های هوشمند' } },
+  { icon: '<circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7.2 6h9.6M6.2 7.9l4.6 8.3M17.8 7.9l-4.6 8.3"/>', label: { en: 'Automation', fa: 'اتوماسیون' } },
+  { icon: '<path d="M4 12a8 8 0 1 1 3.2 6.4L4 19.5l1.1-3.1A7.9 7.9 0 0 1 4 12Z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/>', label: { en: 'Assistants', fa: 'دستیار هوشمند' } },
+  { icon: '<path d="M11 3l1.8 4.7 4.7 1.8-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8Z"/><path d="M18 14l.8 2.2 2.2.8-2.2.8L18 20l-.8-2.2L15 17l2.2-.8Z"/>', label: { en: 'Content', fa: 'تولید محتوا' } },
+  { icon: '<circle cx="12" cy="12" r="8.5"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/>', label: { en: 'Your approval', fa: 'تأیید شما' } },
+  { icon: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.2 5 2.8-5 2.8Z"/>', label: { en: 'Video', fa: 'ویدیو' } },
+];
+---
+<section class="story dark" data-story>
+  <div class="story-bg" aria-hidden="true"><div class="floor story-floor"></div></div>
+  <div class="wrap story-grid">
+    <div class="story-visual" aria-hidden="true">
+      <div class="story-glow"></div>
+      <div class="story-core"></div>
+      <div class="story-camera">
+        <div class="story-obj">
+          {FACES.map((f, i) => (
+            <div class={`face f${i}`}>
+              {i === 0
+                ? <img src="/brand/mark-white.png" alt="" width="96" height="49" />
+                : <svg class="face-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={f.icon} />}
+              <span class="face-label">{f.label[lang]}</span>
+            </div>
+          ))}
+          <div class="story-drop"><i></i></div>
+        </div>
+      </div>
+      <div class="story-shadow"></div>
+      {shown.length > 0 && (
+        <p class="story-caption" aria-hidden="true">
+          {shown.map((s, i) => <span class={i === 0 ? 'is-on' : undefined}><b>{num(i)}</b> <span set:html={emphasize(s.title)} /></span>)}
+        </p>
+      )}
+    </div>
+    <div class="story-text">
+      <div class="story-panel story-hero is-on">
+        <h1 class="hero-title" set:html={emphasize(heading)} />
+        {intro && <p class="hero-text">{intro}</p>}
+        <div class="actions">
+          <a class="btn btn-glow" href={href(lang, '/contact/')}>{t.start}</a>
+          <a class="link-arrow link-light" href={href(lang, '/work/')}>{t.seeWork} <span aria-hidden="true">{arrow(lang)}</span></a>
+        </div>
+        {now && <p class="now-pill"><span class="pulse" aria-hidden="true"></span><span class="now-label">{t.labels.now}</span><span>{now}</span></p>}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-story]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (root) {
+    const obj = root.querySelector<HTMLElement>('.story-obj')!;
+    const cam = root.querySelector<HTMLElement>('.story-camera')!;
+    const core = root.querySelector<HTMLElement>('.story-core')!;
+    const faces = [...root.querySelectorAll<HTMLElement>('.face')];
+    const caps = [...root.querySelectorAll<HTMLElement>('.story-caption > span')];
+
+    // Each face: [rotateY, rotateX] of its place on the cube, and its layer in the final stack (0 = top).
+    const BASE = [[0, 0], [90, 0], [180, 0], [-90, 0], [0, 90], [0, -90]];
+    const LAYER = [1, 2, 3, 4, 0, 5];
+    // "Tangled": every face a little out of place. [x, y, rotX, rotY, rotZ] (x, y in cube sizes).
+    const JIT = [[0.1, -0.06, 8, -6, 12], [-0.08, 0.09, -10, 7, -9], [0.06, 0.1, 6, 10, 7], [-0.1, -0.05, -7, -9, -14], [0.07, -0.1, 9, 5, 10], [-0.06, 0.08, -8, -6, -8]];
+    // A face pose: [x, y, rotX, rotY, rotZ, push, lit]; x, y and push in cube sizes.
+    type Pose = number[];
+    const pose = (i: number, stage: number): Pose => {
+      const [ry, rx] = BASE[i];
+      const j = JIT[i];
+      if (stage === 0) return [0, 0, rx, ry, 0, 0.5, 0];
+      if (stage === 1) return [j[0], j[1], rx + j[2], ry + j[3], j[4], 0.58, 0.08];
+      if (stage === 2) return [0, 0, rx, ry, 22, 1.08, 0.3];
+      return [0, (LAYER[i] - 2.5) * 0.21, 90, ry, 0, 0, LAYER[i] === 0 ? 1 : 0.5];
+    };
+    const CAM = [[-20, 0], [-14, 40], [-24, 110], [-30, 200]]; // [rotX, extra rotY] per stage
+    const CORE = [[0.3, 0.7], [0.5, 0.85], [1, 1.3], [0.35, 0.6]]; // [opacity, scale]
+    const ease = (t: number) => t * t * (3 - 2 * t);
+    const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+    // the play: [from stage, to stage, seconds]; a hold is a move from a stage to itself
+    const PLAY: [number, number, number][] = [[0, 0, 1.4], [0, 1, 1.3], [1, 1, 1.8], [1, 2, 1.3], [2, 2, 1.8], [2, 3, 1.5], [3, 3, 3.2], [3, 0, 1.8]];
+    const LOOP = PLAY.reduce((a, x) => a + x[2], 0);
+    const at = (sec: number): [number, number, number] => {
+      let t = sec % LOOP;
+      for (const [a, b, d] of PLAY) {
+        if (t < d) return [a, b, b === a ? 0 : t / d];
+        t -= d;
+      }
+      return [0, 0, 0];
+    };
+
+    let spin = 0, size = 200, active = -1, running = false, visible = true, prev = 0, clock = 0;
+
+    const draw = (a: number, b: number, t0: number) => {
+      const t = ease(t0);
+      for (let i = 0; i < faces.length; i++) {
+        const p = pose(i, a), q = pose(i, b);
+        const v = p.map((x, n) => mix(x, q[n], t));
+        faces[i].style.transform =
+          `translate3d(${(v[0] * size).toFixed(1)}px,${(v[1] * size).toFixed(1)}px,0) rotateY(${v[3].toFixed(2)}deg) rotateX(${v[2].toFixed(2)}deg) rotateZ(${v[4].toFixed(2)}deg) translateZ(${(v[5] * size).toFixed(1)}px)`;
+        faces[i].style.setProperty('--lit', v[6].toFixed(3));
+      }
+      const c0 = CAM[a], c1 = CAM[b];
+      cam.style.transform = `rotateX(${mix(c0[0], c1[0], t).toFixed(2)}deg) rotateY(${(spin + mix(c0[1], c1[1], t)).toFixed(2)}deg)`;
+      const o0 = CORE[a], o1 = CORE[b];
+      core.style.opacity = mix(o0[0], o1[0], t).toFixed(3);
+      core.style.transform = `translate(-50%, -50%) scale(${mix(o0[1], o1[1], t).toFixed(3)})`;
+      const stage = t0 < 0.5 ? a : b;
+      root.classList.toggle('is-system', stage === 3);
+      // the caption names the step the cube is in (the whole cube, stage 0, shows the first one)
+      const cap = Math.max(0, Math.min(caps.length - 1, stage - 1));
+      if (cap !== active) { active = cap; caps.forEach((el, n) => el.classList.toggle('is-on', n === cap)); }
+    };
+
+    const frame = (time: number) => {
+      const dt = Math.min(64, time - (prev || time));
+      prev = time;
+      spin = (spin + dt * 0.012) % 360; // a slow turn, about 30 s per round
+      clock += dt / 1000;
+      const [a, b, t] = at(clock);
+      draw(a, b, t);
+      if (running && visible && !document.hidden) requestAnimationFrame(frame);
+      else running = false;
+    };
+    const wake = () => {
+      if (still) { draw(2, 2, 0); return; }
+      if (!running && visible && !document.hidden) { running = true; prev = 0; requestAnimationFrame(frame); }
+    };
+    const measure = () => { size = obj.offsetWidth || 200; wake(); };
+
+    root.classList.add('is-live');
+    if (still) root.classList.add('is-still');
+    measure();
+    addEventListener('resize', measure, { passive: true });
+    document.addEventListener('visibilitychange', wake);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }).observe(root);
+  }
+</script>

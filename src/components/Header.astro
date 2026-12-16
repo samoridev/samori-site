@@ -1,53 +1,39 @@
 ---
-// The header on every page (redesign-home): the M mark, the menu and the language switch in one thin bar, fixed on
-// top and drawn white with mix-blend-mode: difference, so it reads black on the paper and white on dark sections.
-// On the home page the menu points at the page's own sections (Motion.astro / the home script play the curtain);
-// elsewhere it points at the pages. Below 900px the menu folds into a full-screen black panel (#menu): it opens
-// without script too (CSS :target), and the script adds Escape, focus and the scroll lock.
-import Logo from './Logo.astro';
 import { UI, href, other, type Lang } from '../i18n/ui';
 
-interface Props { lang: Lang; path: string; otherUrl?: string; sections?: { id: string; label: string }[] }
-const { lang, path, otherUrl, sections } = Astro.props;
+interface Props { lang: Lang; path: string; otherUrl?: string }
+const { lang, path, otherUrl } = Astro.props;
 const t = UI[lang];
-const pages = [
-  { key: 'services', path: '/services/' },
+const items = [
   { key: 'work', path: '/work/' },
+  { key: 'services', path: '/services/' },
   { key: 'news', path: '/news/' },
   { key: 'writing', path: '/writing/' },
   { key: 'about', path: '/about/' },
-  { key: 'contact', path: '/contact/' },
 ] as const;
 const current = (p: string) => path === p || (p !== '/' && path.startsWith(p));
 const switchUrl = otherUrl ?? href(other(lang), '/');
-const links = sections
-  ? sections.map((s) => ({ href: `#${s.id}`, label: s.label, cur: false }))
-  : pages.map((p) => ({ href: href(lang, p.path), label: t.nav[p.key], cur: current(p.path) }));
-const num = (i: number) => (lang === 'fa' ? (i + 1).toLocaleString('fa-IR') : String(i + 1).padStart(2, '0'));
 ---
-<header class="top">
-  <a class="brand" href={href(lang, '/')} aria-label={t.homeLabel}><Logo kind="mark" /></a>
-  <div class="top-end">
-    <nav aria-label={t.mainNav}>
-      {links.map((l) => <a href={l.href} aria-current={l.cur ? 'page' : undefined}>{l.label}</a>)}
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href={href(lang, '/')} aria-label="SAMORI — home">
+      <img src="/brand/mark-white.png" alt="" width="46" height="23" />
+      <img src="/brand/wordmark-white.png" alt="SAMORI" width="80" height="14" />
+    </a>
+    <nav class="nav" aria-label={lang === 'fa' ? 'منوی اصلی' : 'Main'}>
+      {items.map((i) => (
+        <a href={href(lang, i.path)} aria-current={current(i.path) ? 'page' : undefined}>{t.nav[i.key]}</a>
+      ))}
+      <a class="nav-cta" href={href(lang, '/contact/')} aria-current={current('/contact/') ? 'page' : undefined}>{t.nav.contact}</a>
+      <a class="lang-switch" href={switchUrl} hreflang={other(lang)} lang={other(lang)} title={t.switchLabel}>{t.switchTo}</a>
     </nav>
-    <a class="lang-switch" href={switchUrl} hreflang={other(lang)} lang={other(lang)} title={t.switchLabel} data-lang-switch>{t.switchTo}</a>
-    <a class="menu-btn" href="#menu" aria-controls="menu" aria-expanded="false" data-menu-open><i aria-hidden="true"></i>{t.menu}</a>
+    <details class="mobile-menu">
+      <summary>{t.menu}</summary>
+      <div class="mobile-panel">
+        {items.map((i) => <a href={href(lang, i.path)} aria-current={current(i.path) ? 'page' : undefined}>{t.nav[i.key]}</a>)}
+        <a href={href(lang, '/contact/')}>{t.nav.contact}</a>
+        <a class="lang-switch" href={switchUrl} hreflang={other(lang)} lang={other(lang)}>{t.switchTo}</a>
+      </div>
+    </details>
   </div>
 </header>
-<div class="menu" id="menu" aria-label={t.menu}>
-  <div class="menu-head">
-    <a class="brand" href={href(lang, '/')} aria-label={t.homeLabel}><Logo kind="mark" /></a>
-    <a class="menu-close" href="#main" data-menu-close>{t.close}</a>
-  </div>
-  <nav aria-label={t.mainNav}>
-    {links.map((l, i) => <a href={l.href} aria-current={l.cur ? 'page' : undefined} data-menu-close><small>{num(i)}</small>{l.label}</a>)}
-    {sections && pages.filter((p) => ['news', 'writing'].includes(p.key)).map((p, i) => (
-      <a href={href(lang, p.path)}><small>{num(links.length + i)}</small>{t.nav[p.key]}</a>
-    ))}
-  </nav>
-  <div class="menu-foot">
-    <a class="btn btn-red on-dark" href={href(lang, '/contact/')}>{t.start}</a>
-    <a class="btn btn-ghost-light" href={switchUrl} hreflang={other(lang)} lang={other(lang)}>{t.switchTo}</a>
-  </div>
-</div>

@@ -1,48 +1,19 @@
 ---
-// Small touches for every page, in one short script (no library):
-// - the menu panel (#menu, below 900px): opens and closes without a jump, Escape closes it, focus moves in and back,
-//   the page behind does not scroll; without script it still opens through CSS :target;
-// - blocks below the first screen rise in as they scroll into view, a few at a time;
-// - on narrow screens the step of the process in the middle of the screen fills its number.
-// Nothing moves for visitors who ask their system for reduced motion; without script everything is simply shown.
+// Small touches of motion for every page, in one ~1 KB script (no library):
+// - blocks below the first screen rise in as they scroll into view;
+// - cards tilt a little toward the pointer (mouse only);
+// - the header gets a shadow once the page has scrolled.
+// Nothing moves for visitors who ask their system for reduced motion; without script all is simply shown.
 ---
 <script>
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const menu = document.getElementById('menu');
-  const opener = document.querySelector<HTMLAnchorElement>('[data-menu-open]');
-  if (menu && opener) {
-    const open = () => {
-      menu.classList.add('open');
-      document.documentElement.classList.add('menu-open');
-      opener.setAttribute('aria-expanded', 'true');
-      menu.querySelector<HTMLElement>('nav a')?.focus();
-    };
-    const close = (back = true) => {
-      if (!menu.classList.contains('open')) return;
-      menu.classList.remove('open');
-      document.documentElement.classList.remove('menu-open');
-      opener.setAttribute('aria-expanded', 'false');
-      if (back) opener.focus();
-    };
-    opener.addEventListener('click', (e) => { e.preventDefault(); open(); });
-    menu.querySelectorAll<HTMLAnchorElement>('[data-menu-close]').forEach((a) => a.addEventListener('click', (e) => {
-      // the close link only closes; a section link closes, then the page goes on to the section
-      if (a.classList.contains('menu-close')) e.preventDefault();
-      close(a.classList.contains('menu-close'));
-    }));
-    addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-    matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches) close(false); });
-    // opened without script (#menu in the address): keep it working once the script runs
-    if (location.hash === '#menu') { history.replaceState(null, '', location.pathname + location.search); open(); }
-  }
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header?.classList.toggle('is-scrolled', scrollY > 4);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   if (!still && 'IntersectionObserver' in window) {
-    const sel = [
-      'main .sec-head', 'main .statement', '.rows > li', '.news-grid > li', '.post-list > li', '.journal-posts', '.faq details',
-      '.includes > li', '.other-svcs > li', '.csr-band > div', '.fact-strip > div', '.principles > li', '.about-story',
-      '.form-card', '.contact-aside > *', '.next-link', '.article-nav a', '.steps > li', '.svc-art', '.pic',
-    ].join(', ');
+    const sel = 'main .section .label, .service, .rows > li, .faq details, .cta-inner > *, .contact-form, .reach-card';
     // only what is still below the first screen, so nothing visible blinks
     const els = [...document.querySelectorAll<HTMLElement>(sel)].filter((el) => el.getBoundingClientRect().top > innerHeight * 0.92);
     const io = new IntersectionObserver((entries) => {
@@ -51,30 +22,30 @@
         const el = e.target as HTMLElement;
         io.unobserve(el);
         el.classList.add('in');
-        setTimeout(() => { el.classList.remove('rv', 'in'); el.style.removeProperty('transition-delay'); }, 1400);
+        setTimeout(() => { el.classList.remove('rv', 'in'); el.style.transitionDelay = ''; }, 1200);
       }
     }, { rootMargin: '0px 0px -8% 0px' });
     const order = new Map<Element | null, number>();
     for (const el of els) {
       const n = order.get(el.parentElement) ?? 0;
       order.set(el.parentElement, n + 1);
-      el.style.setProperty('transition-delay', `${Math.min(n, 5) * 70}ms`);
+      el.style.transitionDelay = `${Math.min(n, 5) * 80}ms`;
       el.classList.add('rv');
       io.observe(el);
     }
   }
 
-  // the process on a narrow screen: the step in the middle of the screen fills its number
-  const steps = [...document.querySelectorAll<HTMLElement>('.steps > li')];
-  if (steps.length && !document.querySelector('[data-home]')) {
-    const mark = () => {
-      const H = innerHeight;
-      for (const s of steps) {
-        const b = s.getBoundingClientRect();
-        s.classList.toggle('on', innerWidth <= 900 && b.top < H * 0.6 && b.bottom > H * 0.35);
-      }
-    };
-    addEventListener('scroll', mark, { passive: true });
-    mark();
+  if (!still && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    for (const card of document.querySelectorAll<HTMLElement>('.service, .reach-card')) {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        card.style.setProperty('--ty', `${((x - 0.5) * 5).toFixed(2)}deg`);
+        card.style.setProperty('--tx', `${((0.5 - y) * 5).toFixed(2)}deg`);
+        card.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+        card.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+      });
+      card.addEventListener('pointerleave', () => { card.style.removeProperty('--tx'); card.style.removeProperty('--ty'); });
+    }
   }
 </script>

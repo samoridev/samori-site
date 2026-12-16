@@ -1,75 +1,43 @@
 ---
-// The services page: the head with its 3D still, one wide row per service (icon, summary, what it includes,
-// a link to its own page and a button that opens the contact form on the right topic), the five stages,
-// the questions (also given to search engines as FAQPage data) and the closing call.
-// Copy: src/content/pages/<lang>/services.md and src/content/services/<lang>/*.md.
 import Base from '../layouts/Base.astro';
-import Arrow from '../components/Arrow.astro';
-import Icon from '../components/Icon.astro';
-import PageHead from '../components/PageHead.astro';
-import SectionHead from '../components/SectionHead.astro';
-import Process from '../components/Process.astro';
-import CtaBand from '../components/CtaBand.astro';
+import ServiceList from '../components/ServiceList.astro';
+import HowSteps from '../components/HowSteps.astro';
 import { UI, href, type Lang } from '../i18n/ui';
-import { idx, page, serviceIcon, serviceSlug, services } from '../lib/content';
+import { page, services } from '../lib/content';
+import { emphasize } from '../lib/text';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = UI[lang];
 const copy = await page(lang, 'services');
 const svc = await services(lang);
-const contact = href(lang, '/contact/');
+const home = await page(lang, 'home');
 const faqLd = copy.data.faq.length
   ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: copy.data.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
   : undefined;
 ---
 <Base lang={lang} title={copy.data.title} description={copy.data.description} path="/services/" jsonld={faqLd}>
-  <PageHead label={t.labels.services} title={copy.data.heading} intro={copy.data.intro} still="services">
-    <a class="btn" href={contact}>{t.start}<Arrow /></a>
-    <button class="btn btn-ghost" type="button" data-open-chat>{t.ask}</button>
-  </PageHead>
-
-  <section class="sec sec-tight">
+  <section class="page-head">
     <div class="wrap">
-      <ol class="svc-rows">
-        {svc.map((s, i) => {
-          const link = href(lang, `/services/${serviceSlug(s)}/`);
-          return (
-            <li class="svc-row" id={serviceSlug(s)}>
-              <span class="svc-num">{idx(i + 1, lang)}</span>
-              <Icon name={serviceIcon(s)} size={96} />
-              <div class="svc-row-text">
-                <h2><a href={link}>{s.data.title}</a></h2>
-                <p>{s.data.summary}</p>
-              </div>
-              <div class="svc-row-side">
-                {s.data.includes.length > 0 && <ul class="tags">{s.data.includes.map((x) => <li>{x}</li>)}</ul>}
-                <div class="svc-row-actions">
-                  <a class="link-arrow" href={link}>{t.details}<Arrow /></a>
-                  <a class="btn btn-ghost btn-small" href={s.data.topic ? `${contact}?topic=${s.data.topic}` : contact}>{s.data.cta ?? t.start}</a>
-                </div>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
+      <h1 class="page-title" set:html={emphasize(copy.data.heading)} />
+      {copy.data.intro && <p class="lead">{copy.data.intro}</p>}
     </div>
   </section>
 
-  {copy.data.steps.length > 0 && (
-    <section class="sec sec-gray">
-      <div class="wrap">
-        <SectionHead lang={lang} label={t.labels.process} title={t.home.processTitle} intro={t.home.processIntro} />
-        <Process lang={lang} steps={copy.data.steps} light />
-      </div>
-    </section>
-  )}
+  <section class="section section-tight">
+    <div class="wrap section-grid">
+      <h2 class="label section-side">{t.labels.services}</h2>
+      <div class="section-main"><ServiceList lang={lang} items={svc} detailed /></div>
+    </div>
+  </section>
+
+  <HowSteps lang={lang} steps={copy.data.steps} label={t.labels.process} all />
 
   {copy.data.faq.length > 0 && (
-    <section class="sec">
-      <div class="wrap">
-        <SectionHead lang={lang} label={t.labels.faq} title={t.faqTitle} />
-        <div class="faq">
+    <section class="section">
+      <div class="wrap section-grid">
+        <h2 class="label section-side">{t.labels.faq}</h2>
+        <div class="faq section-main">
           {copy.data.faq.map((f) => (
             <details>
               <summary>{f.q}</summary>
@@ -81,5 +49,15 @@ const faqLd = copy.data.faq.length
     </section>
   )}
 
-  <CtaBand lang={lang} cta={copy.data.cta} />
+  {home.data.cta && (
+    <section class="cta dark">
+      <div class="wrap cta-inner">
+        <h2 class="cta-title" set:html={emphasize(home.data.cta.title)} />
+        {home.data.cta.text && <p>{home.data.cta.text}</p>}
+        <div class="actions">
+          <a class="btn btn-glow" href={href(lang, '/contact/')}>{home.data.cta.button}</a>
+        </div>
+      </div>
+    </section>
+  )}
 </Base>

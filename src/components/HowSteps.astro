@@ -1,0 +1,29 @@
+---
+// Numbered dark cards. Home: the steps of the home copy (the same story the cube plays in the first screen),
+// three cards. Services: the working steps (label "How I work", every step). About: the principles (text only).
+import { UI, type Lang } from '../i18n/ui';
+import { emphasize } from '../lib/text';
+
+interface Props { lang: Lang; steps: { title?: string; text: string }[]; label?: string; all?: boolean }
+const { lang, steps, label, all = false } = Astro.props;
+const t = UI[lang];
+const list = all ? steps : steps.slice(0, 3);
+const num = (i: number) => (lang === 'fa' ? (i + 1).toLocaleString('fa-IR', { minimumIntegerDigits: 2 }) : String(i + 1).padStart(2, '0'));
+const cols = list.length === 4 ? ' how-4' : '';
+---
+{list.length > 0 && (
+  <section class="how dark">
+    <div class="wrap">
+      <p class="label">{label ?? t.home.stepsLabel}</p>
+      <ol class={`how-grid${cols}`}>
+        {list.map((s, i) => (
+          <li class={s.title ? 'how-card' : 'how-card how-plain'}>
+            <p class="how-num">{num(i)}</p>
+            {s.title && <h3 set:html={emphasize(s.title)} />}
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}

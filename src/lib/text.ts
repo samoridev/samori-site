@@ -10,7 +10,6 @@ export function emphasize(text: string): string {
 /** Strips the stars that mark emphasis (for <title> and meta tags). */
 export const plain = (text: string) => text.replace(/\*/g, '');
 
-
-/** A year as text: "2026", or "۲۰۲۶" on Persian pages (no thousands separator). */
-export const yearText = (y: string | number, lang: Lang) =>
-  lang === 'fa' ? String(y).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]) : String(y);
+/** Arrow pointing "forward" in the reading direction. */
+export const arrow = (lang: Lang) => (lang === 'fa' ? '←' : '→');
+export const backArrow = (lang: Lang) => (lang === 'fa' ? '→' : '←');
