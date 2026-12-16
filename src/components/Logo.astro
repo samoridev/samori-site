@@ -1,0 +1,21 @@
+---
+// The SAMORI logo as inline SVG in the current text colour (redesign-home): `mark` is the M alone (header),
+// `word` is the lettering alone (footer). Both are the clean redrawn logo from the design package; the mark
+// comes from src/lib/mark.ts, the lettering from src/assets/logo/wordmark.svg (its one path, read at build time).
+import { MARK_PATH, MARK_VIEWBOX } from '../lib/mark';
+import wordSvg from '../assets/logo/wordmark.svg?raw';
+
+interface Props { kind?: 'mark' | 'word'; class?: string; label?: string }
+const { kind = 'mark', class: cls, label } = Astro.props;
+const word = wordSvg.match(/viewBox="([^"]+)"/)?.[1] ?? '0 -2 1001 184';
+const wordPath = wordSvg.match(/<path[^>]*\sd="([^"]+)"/)?.[1] ?? '';
+---
+{kind === 'mark' ? (
+  <svg class:list={['logo', 'logo-mark', cls]} viewBox={MARK_VIEWBOX} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'} focusable="false">
+    <path d={MARK_PATH} fill="currentColor" />
+  </svg>
+) : (
+  <svg class:list={['logo', 'logo-word', cls]} viewBox={word} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'} focusable="false">
+    <path d={wordPath} fill="currentColor" fill-rule="evenodd" />
+  </svg>
+)}

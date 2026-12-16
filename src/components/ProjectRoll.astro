@@ -1,0 +1,71 @@
+---
+// The projects as one tilted, curved roll (src/three/roll.ts), on the home page (/work/ keeps its own list). Only the real
+// projects of the content collection (src/content/work/<lang>/*.md), each with its picture: telegram -> p1 (a phone
+// with a post waiting for approval), phone -> p2 (the video engine), browser -> p3 (the site); the words on the
+// pictures are painted in the page's language by src/scripts/project-art.ts.
+// The links are real HTML: hidden from view while the roll runs (keyboard focus scrolls the roll to the card), shown
+// as plain cards without WebGL, with reduced motion, or before the script runs.
+import { UI, href, type Lang } from '../i18n/ui';
+import { workSlug, workVisual, type Work } from '../lib/content';
+import { plain, yearText } from '../lib/text';
+import p1 from '../assets/work/p1.jpg';
+import p2 from '../assets/work/p2.jpg';
+import p3 from '../assets/work/p3.jpg';
+import about from '../assets/work/about.jpg';
+
+interface Props { lang: Lang; items: Work[]; heading: string }
+const { lang, items, heading } = Astro.props;
+const t = UI[lang];
+const PIC = { telegram: ['p1', p1], phone: ['p2', p2], browser: ['p3', p3] } as const;
+// the two lines on the browser picture are the home page's own first words
+const [l1, l2 = ''] = plain(heading).split(/(?<=[.!؟?])\s+/);
+const words = { newPost: t.mock.newPost, approve: t.mock.approve, edit: t.mock.change, l1, l2, start: t.start, view: t.home.view };
+---
+<div class="roll flat" data-roll data-pic={about.src} data-words={JSON.stringify(words)}>
+  <div>
+    <ul>
+      {items.map((w, i) => {
+        const [kind, img] = PIC[workVisual(w)];
+        const meta = `${t.status[w.data.status]} · ${yearText(w.data.year, lang)}`;
+        const text = { title: w.data.title, text: w.data.summary, meta, of: t.home.of(i + 1, items.length) };
+        return (
+          <li>
+            <a class="roll-card" href={href(lang, `/work/${workSlug(w)}/`)} data-i={i} data-kind={kind} data-src={img.src} data-text={JSON.stringify(text)}>
+              <img src={img.src} width={img.width} height={img.height} alt="" loading="lazy" decoding="async" />
+              <span><small>{text.of}</small><b>{w.data.title}</b><span>{w.data.summary}</span><small>{meta}</small></span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+    <canvas aria-hidden="true"></canvas>
+  </div>
+</div>
+<div class="cur" aria-hidden="true"></div>
+
+<script>
+  import type { RollItem } from '../three/roll';
+
+  const roll = document.querySelector<HTMLElement>('[data-roll]');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canGL = (() => {
+    try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
+  })();
+  if (roll && !calm && canGL) {
+    const links = [...roll.querySelectorAll<HTMLAnchorElement>('.roll-card')];
+    const items: RollItem[] = links.map((a) => ({ kind: a.dataset.kind as RollItem['kind'], src: a.dataset.src!, text: JSON.parse(a.dataset.text!), link: a }));
+    // three.js is fetched only when the roll comes within two screens
+    const io = new IntersectionObserver(async ([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      try {
+        const { startRoll } = await import('../three/roll');
+        startRoll(roll, items, JSON.parse(roll.dataset.words!), roll.dataset.pic!);
+      } catch (err) {
+        console.error(err);
+        roll.classList.add('flat');
+      }
+    }, { rootMargin: '200% 0px' });
+    io.observe(roll);
+  }
+</script>

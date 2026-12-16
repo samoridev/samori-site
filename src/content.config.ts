@@ -105,6 +105,20 @@ const pages = defineCollection({
     steps: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
     faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     principles: z.array(z.string()).default([]),
+    // home page only (redesign-home, 2026-12-16). `heading` is the hero's first caption; `lines` are the next two
+    // captions, shown while the 3D mark opens and closes on scroll. `tagline` is the small sentence at the bottom
+    // of the hero; `story` the two paragraphs beside the figures; `rules` the rows under "You stay in charge";
+    // `tools` the dark section: its sentence, the floating labels and the words of the moving strip.
+    lines: z.array(z.string()).default([]),
+    tagline: z.string().optional(),
+    story: z.array(z.string()).default([]),
+    rulesTitle: z.string().optional(),
+    rules: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
+    tools: z.object({
+      text: z.string(),
+      chips: z.array(z.string()).default([]),
+      belt: z.array(z.string()).default([]),
+    }).optional(),
   }),
 });
 

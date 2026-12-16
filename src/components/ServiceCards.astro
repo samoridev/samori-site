@@ -1,0 +1,66 @@
+---
+// The services as five large cards that stack on each other while scrolling, alternating black and white, each with
+// its own moving drawing (src/scripts/card-art.ts) and its first four "includes". The whole card links to the
+// service's own page. Used on the home page (the /services/ page keeps its own list). The cards stack only when each fits the screen;
+// with reduced motion they sit in a plain column and the drawings stand still.
+import Arrow from './Arrow.astro';
+import { UI, href, type Lang } from '../i18n/ui';
+import { num, serviceIcon, serviceSlug, type Service } from '../lib/content';
+
+interface Props { lang: Lang; items: Service[]; level?: 2 | 3 }
+const { lang, items, level = 3 } = Astro.props;
+const t = UI[lang];
+const H = level === 2 ? 'h2' : 'h3';
+---
+<div class="cards" data-cards>
+  {items.map((s, i) => (
+    <article class="card" data-art={serviceIcon(s)} id={serviceSlug(s)}>
+      <div>
+        <span class="n" aria-hidden="true">{num(i + 1, lang)}</span>
+        <H><a href={href(lang, `/services/${serviceSlug(s)}/`)}>{s.data.title}</a></H>
+        <p>{s.data.summary}</p>
+        <span class="more" aria-hidden="true">{t.details}<Arrow /></span>
+      </div>
+      <div>
+        <canvas aria-hidden="true"></canvas>
+        {s.data.includes.length > 0 && <ul>{s.data.includes.slice(0, 4).map((x) => <li>{x}</li>)}</ul>}
+      </div>
+    </article>
+  ))}
+</div>
+
+<script>
+  import { paintArt, type ArtKind } from '../scripts/card-art';
+
+  const box = document.querySelector<HTMLElement>('[data-cards]');
+  if (box) {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cards = [...box.querySelectorAll<HTMLElement>('.card')];
+    const cvs = cards.map((c) => c.querySelector('canvas')!);
+    const kinds = cards.map((c) => c.dataset.art as ArtKind);
+    // stack only when every card fits on the screen
+    const fit = () => box.classList.toggle('stick', !calm && cards.every((c) => c.offsetHeight < innerHeight - 120));
+    fit();
+    addEventListener('resize', fit);
+    document.fonts?.ready.then(fit);
+    let near = false;
+    new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) requestAnimationFrame(frame); }, { rootMargin: '200px 0px' }).observe(box);
+    const vis = (b: DOMRect) => b.bottom > 0 && b.top < innerHeight;
+    const frame = (ms: number) => {
+      if (!near) return;
+      const t = calm ? 4 : ms / 1000;
+      const st = box.classList.contains('stick');
+      cards.forEach((c, i) => {
+        const n = cards[i + 1], b = c.getBoundingClientRect();
+        let q = 0;
+        if (st && n) q = Math.min(1, Math.max(0, 1 - (n.getBoundingClientRect().top - b.top) / b.height));
+        c.style.setProperty('--s', q ? String(1 - q * 0.035) : '1');
+        c.style.setProperty('--d', (q * 0.5).toFixed(2));
+        // with reduced motion the drawings are painted once, all of them, as still pictures
+        if ((calm || vis(b)) && q < 0.97) paintArt(cvs[i], kinds[i], t + i);
+      });
+      if (!calm) requestAnimationFrame(frame);
+    };
+    if (calm) addEventListener('resize', () => { if (near) requestAnimationFrame(frame); });
+  }
+</script>

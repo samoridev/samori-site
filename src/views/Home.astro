@@ -1,35 +1,45 @@
 ---
-// The home page (redesign 4): the first screen with the 3D emblem, then five numbered sections:
-// 01 the approach (one statement and three ideas), 02 the services, 03 the selected projects on deep navy,
-// 04 the five stages of a project, 05 the latest news and blog posts; then the closing call.
-// Copy: src/content/pages/<lang>/home.md (hero, statement, the three ideas, now, closing call) and
-// src/content/pages/<lang>/services.md (the five stages); section titles: src/i18n/ui.ts (home.*).
+// The home page (redesign-home, 2026-12-16, after samori-redesign/reference/index.html). Sections in order:
+// 1 hero (huge SAMORI, the 3D mark, pinned while it opens), 2 about, 3 tools (dark) + the moving strip,
+// 4 services (stacking cards), 5 process (dark), 6 projects (the tilted roll), 7 news and blog, 8 contact (dark,
+// the real form and the assistant). The menu points at the sections and plays the black curtain (`.veil`).
+// Copy: src/content/pages/<lang>/home.md (hero, statement, story, rules, tools, closing call),
+// src/content/pages/<lang>/services.md (the five stages); words: src/i18n/ui.ts (home.*, reach.*).
+// Motion: src/scripts/home/main.ts; styles: src/styles/home.css. Every section reads well without script.
 import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
-import Hero from '../components/Hero.astro';
-import Icon from '../components/Icon.astro';
-import SectionHead from '../components/SectionHead.astro';
-import ServiceGrid from '../components/ServiceGrid.astro';
-import Cases from '../components/Cases.astro';
+import HomeHero from '../components/home/HomeHero.astro';
+import HomeAbout from '../components/home/HomeAbout.astro';
+import HomeTools from '../components/home/HomeTools.astro';
+import ServiceCards from '../components/ServiceCards.astro';
 import Process from '../components/Process.astro';
-import NewsCards from '../components/NewsCards.astro';
-import PostList from '../components/PostList.astro';
-import CtaBand from '../components/CtaBand.astro';
+import ProjectRoll from '../components/ProjectRoll.astro';
+import ContactForm from '../components/ContactForm.astro';
 import { UI, href, type Lang } from '../i18n/ui';
-import { idx, news, page, posts, services, work } from '../lib/content';
-import { emphasize } from '../lib/text';
+import { formatDate, news, newsSlug, page, postSlug, posts, services, work } from '../lib/content';
+import { plain } from '../lib/text';
 import { SITE } from '../site.config';
+import '../styles/home.css';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = UI[lang];
+const s = t.home.sections;
 const copy = await page(lang, 'home');
+const d = copy.data;
 const stages = (await page(lang, 'services')).data.steps;
 const svc = await services(lang);
 const items = await work(lang);
-const latestNews = (await news(lang)).slice(0, 3);
-const latestPosts = (await posts(lang)).slice(0, SITE.homePosts);
-const ideaIcons = ['tangled', 'apart', 'system'];
+const latestNews = (await news(lang)).slice(0, 4);
+const latestPosts = (await posts(lang)).slice(0, Math.max(SITE.homePosts, 3));
+const running = items.filter((w) => w.data.status === 'live').length;
+const sections = [
+  { id: 'about', label: s.about },
+  { id: 'tools', label: s.tools },
+  { id: 'services', label: s.services },
+  { id: 'projects', label: s.projects },
+  { id: 'contact', label: s.contact },
+];
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
@@ -37,78 +47,98 @@ const jsonld = {
   url: SITE.url,
   logo: `${SITE.url}/brand/logo.png`,
   image: `${SITE.url}/og-default.png`,
-  description: copy.data.description,
+  description: d.description,
   slogan: lang === 'fa' ? 'هوشمندتر بسازید. فراتر بروید.' : 'Build smarter. Grow beyond.',
   address: { '@type': 'PostalAddress', addressLocality: 'New York', addressRegion: 'NY', addressCountry: 'US' },
   knowsLanguage: ['en', 'fa'],
   sameAs: [SITE.telegram.url],
 };
 ---
-<Base lang={lang} title={copy.data.title} description={copy.data.description} path="/" jsonld={jsonld}>
-  <Hero lang={lang} heading={copy.data.heading} intro={copy.data.intro} now={copy.data.now} />
+<Base lang={lang} title={d.title} description={d.description} path="/" jsonld={jsonld} sections={sections}>
+  <div data-home>
+    <HomeHero lang={lang} heading={d.heading} lines={d.lines} tagline={d.tagline} services={svc} />
 
-  <section class="sec" aria-labelledby="approach">
-    <div class="wrap">
-      <h2 class="label" id="approach"><span class="idx">{idx(1, lang)}</span>{t.labels.approach}</h2>
-      {copy.data.statement && <p class="statement" set:html={emphasize(copy.data.statement)} />}
-      {copy.data.steps.length > 0 && (
-        <ol class="approach">
-          {copy.data.steps.map((s, i) => (
-            <li>
-              <Icon name={ideaIcons[i] ?? 'system'} size={76} />
-              <span class="approach-k">{idx(i + 1, lang)}</span>
-              <h3 set:html={emphasize(s.title)} />
-              <p>{s.text}</p>
-            </li>
-          ))}
-        </ol>
-      )}
-    </div>
-  </section>
+    <HomeAbout lang={lang} statement={d.statement} story={d.story} rulesTitle={d.rulesTitle} rules={d.rules}
+               running={running} kinds={svc.length} />
 
-  <section class="sec sec-gray">
-    <div class="wrap">
-      <SectionHead lang={lang} n={2} label={t.labels.services} title={t.home.servicesTitle} intro={t.home.servicesIntro}
-                   more={{ href: href(lang, '/services/'), text: t.more.services }} />
-      <ServiceGrid lang={lang} items={svc} />
-    </div>
-  </section>
+    <HomeTools lang={lang} tools={d.tools} />
 
-  {items.length > 0 && (
-    <section class="sec dark">
+    <section class="serv" id="services" data-name={s.services}>
       <div class="wrap">
-        <SectionHead lang={lang} n={3} label={t.labels.work} title={t.home.workTitle} intro={t.home.workIntro}
-                     more={{ href: href(lang, '/work/'), text: t.more.work }} />
-        <Cases lang={lang} items={items} level={3} />
+        <h2 class="rise">{s.services}</h2>
+        <div class="lead-row"><b>{plain(t.home.servicesTitle)}</b><p>{t.home.servicesIntro}</p></div>
+        <ServiceCards lang={lang} items={svc} />
       </div>
     </section>
-  )}
 
-  {stages.length > 0 && (
-    <section class="sec">
-      <div class="wrap">
-        <SectionHead lang={lang} n={4} label={t.labels.process} title={t.home.processTitle} intro={t.home.processIntro} />
-        <Process lang={lang} steps={stages} />
-      </div>
-    </section>
-  )}
+    {stages.length > 0 && (
+      <section class="how dark" id="process" data-name={s.process}>
+        <div class="wrap">
+          <h2 class="rise">{plain(t.home.processTitle)}</h2>
+          <Process lang={lang} steps={stages} />
+        </div>
+      </section>
+    )}
 
-  {(latestNews.length > 0 || latestPosts.length > 0) && (
-    <section class="sec sec-gray">
-      <div class="wrap">
-        <SectionHead lang={lang} n={5} label={t.labels.journal} title={t.home.journalTitle} intro={t.home.journalIntro}
-                     more={{ href: href(lang, '/news/'), text: t.more.news }} />
-        <NewsCards lang={lang} items={latestNews} />
-        {latestPosts.length > 0 && (
-          <div class="journal-posts">
-            <h3 class="label">{t.labels.writing}</h3>
-            <PostList lang={lang} posts={latestPosts} />
-            <a class="link-arrow" href={href(lang, '/writing/')}>{t.more.writing}<Arrow /></a>
+    {items.length > 0 && (
+      <section class="proj" id="projects" data-name={s.projects}>
+        <h2 class="rise">{s.projects}</h2>
+        <ProjectRoll lang={lang} items={items} heading={d.heading} />
+        <div class="roll-more"><a class="btn btn-ghost" href={href(lang, '/work/')}>{t.more.work}</a></div>
+      </section>
+    )}
+
+    {(latestNews.length > 0 || latestPosts.length > 0) && (
+      <section class="journal" id="journal" data-name={s.journal}>
+        <div class="wrap">
+          <h2 class="rise">{s.journal}</h2>
+          <div class="lead-row"><b>{plain(t.home.journalTitle)}</b><p>{t.home.journalIntro}</p></div>
+          <div class="jcols">
+            {latestNews.length > 0 && (
+              <div>
+                <div class="jhead"><h3>{t.home.latestNews}</h3><a class="link-arrow" href={href(lang, '/news/')}>{t.more.news}<Arrow /></a></div>
+                <ul class="jlist">
+                  {latestNews.map((n) => (
+                    <li><a href={href(lang, `/news/${newsSlug(n)}/`)}><time datetime={n.data.date.toISOString()}>{formatDate(n.data.date, lang)}</time><strong>{n.data.title}</strong></a></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {latestPosts.length > 0 && (
+              <div>
+                <div class="jhead"><h3>{t.home.latestPosts}</h3><a class="link-arrow" href={href(lang, '/writing/')}>{t.more.writing}<Arrow /></a></div>
+                <ul class="jlist">
+                  {latestPosts.map((p) => (
+                    <li><a href={href(lang, `/writing/${postSlug(p)}/`)}><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, lang)}</time><strong>{p.data.title}</strong></a></li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
-        )}
+        </div>
+      </section>
+    )}
+
+    <section class="talk dark" id="contact" data-name={s.contact}>
+      <div class="wrap">
+        <h2 class="rise">{plain(d.cta.title)}</h2>
+        <div class="two">
+          <div>
+            <a class="big" dir="ltr" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            <p>{t.reach.emailNote}</p>
+            <a class="big" href={SITE.support.url} rel="noopener" target="_blank">{t.home.supportBot}</a>
+            <p>{t.reach.telegramNote}</p>
+            <button class="btn btn-ghost-light ask" type="button" data-open-chat>{t.ask}</button>
+          </div>
+          <ContactForm lang={lang} />
+        </div>
       </div>
     </section>
-  )}
+  </div>
 
-  <CtaBand lang={lang} cta={copy.data.cta} />
+  <div class="veil" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+
+  <script>
+    import '../scripts/home/main';
+  </script>
 </Base>
