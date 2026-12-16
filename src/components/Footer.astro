@@ -1,8 +1,9 @@
 ---
-// The footer on every page: the white logo and one line about SAMORI, then four columns (the site, the services,
-// ways to reach SAMORI, the languages), then the copyright. Only links that exist: the email, the Telegram support
-// bot, the Persian Telegram channel and the RSS feed.
-import Arrow from './Arrow.astro';
+// The footer on every page (redesign-home): dark, one line about SAMORI with the button to start a project, three
+// columns (the site, the services, ways to reach SAMORI and the other language), the SAMORI lettering across the
+// whole width, then the copyright and "back to top". Only links that exist: the email, the Telegram support bot,
+// the Persian Telegram channel and the RSS feed.
+import Logo from './Logo.astro';
 import { UI, href, other, LANG_META, type Lang } from '../i18n/ui';
 import { services, serviceSlug } from '../lib/content';
 import { SITE } from '../site.config';
@@ -12,17 +13,14 @@ const { lang, otherUrl } = Astro.props;
 const t = UI[lang];
 const svc = await services(lang);
 const year = new Date().getFullYear();
-const langUrl = (l: Lang) => (l === lang ? href(lang, '/') : otherUrl ?? href(l, '/'));
+const o = other(lang);
 ---
 <footer class="site-footer">
-  <div class="wrap footer-top">
-    <div class="footer-brand">
-      <img src="/brand/logo-white.png" alt="SAMORI" width="132" height="72" loading="lazy" decoding="async" />
-      <p class="footer-blurb">{t.footer.blurb}</p>
-    </div>
-    <a class="btn btn-light" href={href(lang, '/contact/')}>{t.start}<Arrow /></a>
-  </div>
   <div class="wrap footer-grid">
+    <div class="footer-lead">
+      <p class="footer-blurb">{t.footer.blurb}</p>
+      <a class="btn btn-red on-dark" href={href(lang, '/contact/')}>{t.start}</a>
+    </div>
     <nav class="footer-col" aria-label={t.footer.site}>
       <h2>{t.footer.site}</h2>
       <a href={href(lang, '/services/')}>{t.nav.services}</a>
@@ -42,16 +40,13 @@ const langUrl = (l: Lang) => (l === lang ? href(lang, '/') : otherUrl ?? href(l,
       <a href={SITE.support.url} rel="noopener" target="_blank">{t.footer.support} <span class="ext" aria-hidden="true">↗</span></a>
       <a href={SITE.telegram.url} rel="me noopener" target="_blank">{t.footer.channel} <span class="ext" aria-hidden="true">↗</span></a>
       <a href={href(lang, '/rss.xml')}>{t.footer.rss}</a>
-    </div>
-    <div class="footer-col">
-      <h2>{t.footer.language}</h2>
-      {(['en', 'fa'] as Lang[]).map((l) => (
-        <a href={langUrl(l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{LANG_META[l].name}</a>
-      ))}
+      <a href={otherUrl ?? href(o, '/')} hreflang={o} lang={o}>{LANG_META[o].name}</a>
     </div>
   </div>
+  <div class="wrap footer-word" dir="ltr"><Logo kind="word" label="SAMORI" /></div>
   <div class="wrap footer-bottom">
     <span>© {lang === 'fa' ? year.toLocaleString('fa-IR', { useGrouping: false }) : year} SAMORI. {t.footer.rights}</span>
     <span>{t.footer.based}</span>
+    <a href="#main">{t.footer.top} ↑</a>
   </div>
 </footer>

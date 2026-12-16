@@ -1,6 +1,8 @@
 // Interface words in both languages. English is the main language (served at /), Persian lives at /fa/.
 // Redesign 4 (2026-12-15): the SAMORI brand voice (no "I" or "we" in headings), menu names Services · Projects ·
 // News · Blog · About (the addresses stay /work/ and /writing/), no emojis outside the chat assistant.
+// Redesign-home (2026-12-16): the words of the new home page (section names of the menu and the curtain, the hero's
+// side lists, the four figures, the project pictures) are in `home` and `mock`; its sentences are in home.md.
 // The copy of each page (headings, intros, steps, questions) lives in src/content/pages/{en,fa}/*.md.
 
 export const LANGS = ['en', 'fa'] as const;
@@ -34,6 +36,7 @@ export const UI = {
     switchTo: 'فارسی',
     switchLabel: 'Read this site in Persian',
     menu: 'Menu',
+    close: 'Close',
     labels: {
       approach: 'Approach', services: 'Services', work: 'Selected projects', process: 'Process', journal: 'Journal',
       news: 'News', writing: 'Blog', now: 'Now', faq: 'Questions', principles: 'Principles', story: 'The story',
@@ -66,10 +69,25 @@ export const UI = {
       processIntro: 'Five steps, each with a clear result. Nothing is built without your yes, and everything runs on your own accounts.',
       journalTitle: 'News and *notes.*',
       journalIntro: 'The day’s AI news explained in plain language, and notes on building systems that hold up in real life.',
+      // redesign-home
+      sections: { about: 'About', tools: 'Tools', services: 'Services', process: 'Process', projects: 'Projects', journal: 'News', contact: 'Contact' },
+      build: 'What I build',
+      find: 'Find me',
+      telegram: 'Telegram',
+      channel: 'Tech channel',
+      email: 'Email',
+      figs: { running: 'systems running today', kinds: 'kinds of work I take on', languages: 'working languages, English and Persian', call: 'minutes for the first call' },
+      callMinutes: 30,
+      view: 'View project',
+      of: (i: number, n: number) => `${i} / ${n}`,
+      supportBot: 'Telegram support bot',
+      stillAlt: 'The SAMORI mark, an M in glossy black, standing in front of the word SAMORI.',
+      latestNews: 'Latest news',
+      latestPosts: 'From the blog',
     },
     // the pictures of the case studies (made of real news pictures and the site's own words)
     mock: {
-      botName: 'Content engine', time: '09:00', approve: 'Approve', change: 'Edit', reject: 'Skip',
+      botName: 'Content engine', time: '09:00', approve: 'Approve', change: 'Edit', reject: 'Skip', newPost: 'New post',
       clipWords: ['Every', 'step', 'approved'], approved: 'Approved',
       chatBot: 'Tell me what takes up your week, and I will show what a system could do.',
     },
@@ -117,6 +135,7 @@ export const UI = {
       support: 'Telegram support',
       rss: 'RSS',
       rights: 'All rights reserved.',
+      top: 'Back to top',
     },
     reach: {
       title: 'Other ways to get in touch',
@@ -177,6 +196,7 @@ export const UI = {
     switchTo: 'English',
     switchLabel: 'Read this site in English',
     menu: 'منو',
+    close: 'بستن',
     labels: {
       approach: 'رویکرد', services: 'خدمات', work: 'پروژه‌های منتخب', process: 'روند کار', journal: 'خبر و نوشته',
       news: 'اخبار', writing: 'بلاگ', now: 'این روزها', faq: 'پرسش‌ها', principles: 'اصول', story: 'داستان',
@@ -209,9 +229,23 @@ export const UI = {
       processIntro: 'پنج قدم، هر کدام با نتیجه‌ای روشن. هیچ چیزی بدون تأیید شما ساخته نمی‌شود و همه‌چیز روی حساب‌های خودتان اجرا می‌شود.',
       journalTitle: 'خبرها و *نوشته‌ها.*',
       journalIntro: 'خبرهای روز هوش مصنوعی به زبان ساده، و یادداشت‌هایی درباره‌ی ساختن سیستم‌هایی که در دنیای واقعی دوام می‌آورند.',
+      sections: { about: 'درباره', tools: 'ابزارها', services: 'خدمات', process: 'مسیر کار', projects: 'پروژه‌ها', journal: 'اخبار', contact: 'تماس' },
+      build: 'چه می‌سازم',
+      find: 'راه‌های تماس',
+      telegram: 'تلگرام',
+      channel: 'کانال فناوری',
+      email: 'ایمیل',
+      figs: { running: 'سیستم فعال همین امروز', kinds: 'نوع کاری که انجام می‌دهم', languages: 'زبان کاری، انگلیسی و فارسی', call: 'دقیقه برای اولین تماس' },
+      callMinutes: 30,
+      view: 'دیدن پروژه',
+      of: (i: number, n: number) => `${i.toLocaleString('fa-IR')} از ${n.toLocaleString('fa-IR')}`,
+      supportBot: 'ربات پشتیبانی تلگرام',
+      stillAlt: 'نشان SAMORI، حرف M به رنگ مشکی براق، جلوی کلمه‌ی SAMORI.',
+      latestNews: 'تازه‌ترین خبرها',
+      latestPosts: 'از بلاگ',
     },
     mock: {
-      botName: 'موتور محتوا', time: '۰۹:۰۰', approve: 'تأیید', change: 'ویرایش', reject: 'رد',
+      botName: 'موتور محتوا', time: '۰۹:۰۰', approve: 'تأیید', change: 'ویرایش', reject: 'رد', newPost: 'پست جدید',
       clipWords: ['هر', 'قدم', 'با تأیید'], approved: 'تأیید شد',
       chatBot: 'بگویید چه چیزی هفته‌تان را می‌گیرد؛ نشان می‌دهم یک سیستم چه کاری از پسش برمی‌آید.',
     },
@@ -259,6 +293,7 @@ export const UI = {
       support: 'پشتیبانی در تلگرام',
       rss: 'RSS',
       rights: 'همه‌ی حقوق محفوظ است.',
+      top: 'بازگشت به بالا',
     },
     reach: {
       title: 'راه‌های دیگر ارتباط',

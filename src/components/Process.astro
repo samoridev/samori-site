@@ -1,16 +1,17 @@
 ---
-// The five stages of a project, on a line that draws itself as it scrolls into view (CSS only, where the
-// browser supports scroll-driven animations). The stages are the `steps` of src/content/pages/<lang>/services.md.
+// The five stages of a project (src/content/pages/<lang>/services.md `steps`): five columns with large outlined
+// numbers that fill on hover (on a narrow screen: the step in the middle of the screen, see Motion.astro).
+// `light` is the version for a paper background; the default is for a dark section.
 import { type Lang } from '../i18n/ui';
-import { idx } from '../lib/content';
+import { num } from '../lib/content';
 
-interface Props { lang: Lang; steps: { title: string; text: string }[] }
-const { lang, steps } = Astro.props;
+interface Props { lang: Lang; steps: { title: string; text: string }[]; light?: boolean }
+const { lang, steps, light = false } = Astro.props;
 ---
-<ol class="process">
+<ol class:list={['steps', { light }]}>
   {steps.map((s, i) => (
-    <li class="step">
-      <span class="step-num" aria-hidden="true">{idx(i + 1, lang)}</span>
+    <li>
+      <b aria-hidden="true">{num(i + 1, lang)}</b>
       <h3>{s.title}</h3>
       <p>{s.text}</p>
     </li>

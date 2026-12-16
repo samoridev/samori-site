@@ -201,19 +201,31 @@ collections:
         fields:
           - { label: Browser title, name: title, widget: string, i18n: true }
           - { label: Search description, name: description, widget: text, i18n: true }
-          - { label: Heading, name: heading, widget: string, i18n: true }
-          - { label: Intro, name: intro, widget: text, required: false, i18n: true }
-          - { label: Now (what you are working on), name: now, widget: string, required: false, i18n: true }
-          - { label: Statement (the big sentence of the approach section), name: statement, widget: text, required: false, i18n: true }
-          - label: Approach (three ideas under the statement)
-            name: steps
+          # the home page of redesign-home (2026-12-16); keep in step with src/content.config.ts
+          - { label: "Hero: first caption (also the line on the site picture)", name: heading, widget: string, i18n: true }
+          - { label: "Hero: the next two captions (shown while the 3D mark opens)", name: lines, widget: list, required: false, i18n: true }
+          - { label: "Hero: small sentence at the bottom", name: tagline, widget: string, required: false, i18n: true }
+          - { label: "About: the big sentence (fills in word by word)", name: statement, widget: text, required: false, i18n: true }
+          - { label: "About: the two short paragraphs", name: story, widget: list, field: { label: Paragraph, name: text, widget: text }, required: false, i18n: true }
+          - { label: "About: title of the four rules (e.g. You stay in charge)", name: rulesTitle, widget: string, required: false, i18n: true }
+          - label: "About: the four rules"
+            name: rules
             widget: list
             required: false
             i18n: true
             fields:
-              - { label: Title (wrap words in *stars* to colour them), name: title, widget: string }
-              - { label: Text, name: text, widget: text }
-          - label: Closing call to action
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: string }
+          - label: "Tools (the dark section)"
+            name: tools
+            widget: object
+            required: false
+            i18n: true
+            fields:
+              - { label: Sentence, name: text, widget: text }
+              - { label: Floating labels (the first is red), name: chips, widget: list }
+              - { label: Words of the moving strip, name: belt, widget: list }
+          - label: "Contact section (only the title is shown on the home page)"
             name: cta
             widget: object
             required: false
