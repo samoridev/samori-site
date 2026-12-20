@@ -12,7 +12,7 @@ const c = homeWords(Astro.props.lang).card;
 ---
 <div class="card" data-card>
   <article class="msg">
-    <Image class="msg-pic" src={picture} alt={c.alt} widths={[420, 640, 928]} sizes="(max-width: 700px) 88vw, 360px" loading="eager" fetchpriority="high" />
+    <Image class="msg-pic" src={picture} alt={c.alt} widths={[420, 560, 720, 928]} sizes="(max-width: 700px) 84vw, 360px" loading="eager" fetchpriority="high" />
     <div class="msg-text">
       <p class="msg-who"><b>{c.channel}</b><span data-when="draft edited">{c.draft}</span></p>
       <h3 data-when="draft published rejected">{c.title}</h3>

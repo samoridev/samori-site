@@ -1,0 +1,29 @@
+---
+// Where I am now (New York time) and the direct ways to reach me. Used on the home page and the contact page.
+import { homeWords } from '../i18n/home';
+import { innerWords } from '../i18n/inner';
+import type { Lang } from '../i18n/ui';
+import { SITE } from '../site.config';
+
+interface Props { lang: Lang; bot?: boolean }
+const { lang, bot = false } = Astro.props;
+const c = homeWords(lang).contact;
+---
+<p class="clock" data-clock={c.clock} data-lang={lang} hidden></p>
+<dl>
+  <div><dt>{c.telegram}</dt><dd><a href={SITE.owner.url} target="_blank" rel="noopener" dir="ltr">{SITE.owner.handle}</a></dd></div>
+  <div><dt>{c.email}</dt><dd><a href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a></dd></div>
+  {bot && <div><dt>{innerWords(lang).contact.bot}</dt><dd><a href={SITE.support.url} target="_blank" rel="noopener" dir="ltr">{SITE.support.handle}</a></dd></div>}
+</dl>
+
+<script>
+  // the time where I am, so a visitor knows whether an answer can come soon
+  const el = document.querySelector<HTMLElement>('[data-clock]');
+  if (el) {
+    const f = new Intl.DateTimeFormat(el.dataset.lang === 'fa' ? 'fa-IR' : 'en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', hour12: el.dataset.lang !== 'fa' });
+    const set = () => { el.textContent = el.dataset.clock!.replace('{time}', f.format(new Date())); };
+    set();
+    el.hidden = false;
+    setInterval(set, 20000);
+  }
+</script>

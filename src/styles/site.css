@@ -1,5 +1,6 @@
 /* SAMORI, design 6: deep green, paper, and one yellow that always means "a person decides here".
-   This file holds the shared parts (colours, type, buttons, header, footer, form, chat); home.css holds the home page.
+   This file is on every page (colours, type, buttons, header, footer, form, chat). parts.css holds the parts several pages
+   share, home.css the home page, pages.css the inner pages.
    Logical properties everywhere, so the Persian pages mirror by themselves. No inline styles: the server's CSP forbids them. */
 
 :root {
@@ -18,7 +19,7 @@
   --on-green-2: #c3d8cb;
   --bad: #a3271f;
 
-  --font: 'Familjen Grotesk Variable', 'Familjen Grotesk', system-ui, sans-serif;
+  --font: 'Familjen Grotesk Variable', 'Familjen Grotesk', 'Estedad Variable', system-ui, sans-serif;
   --font-fa: 'Estedad Variable', Estedad, Tahoma, sans-serif;
   --pad: clamp(1.25rem, 4.4vw, 4.5rem);
   --gap: clamp(4.5rem, 9vw, 8.5rem);
@@ -76,6 +77,10 @@ html[lang='fa'] h3 { font-size: 1.14rem; line-height: 1.7; }
 [dir='rtl'] .more { background-position: 100% 100%; }
 .more:hover { background-size: 30% 1.5px; }
 
+/* a green button, for yellow and white grounds */
+.btn-green { background: var(--green); color: #fff; }
+.btn-green:hover { background: var(--green-lift); }
+
 /* ---------- header: open on the first screen, then a small floating bar ---------- */
 .top { position: sticky; inset-block-start: 10px; z-index: 30; block-size: 76px; margin-block-end: -76px; padding-inline: var(--pad); color: var(--on-green); font-size: min(1.0625rem, 20px); pointer-events: none; }
 .top-bar {
@@ -101,6 +106,9 @@ html[lang='fa'] h3 { font-size: 1.14rem; line-height: 1.7; }
 .top-lang { display: grid; place-items: center; min-block-size: 46px; padding-inline: .6rem; font-family: var(--face); }
 .top-menu { display: none; position: relative; }
 .top-menu summary { display: grid; place-items: center; min-block-size: 46px; padding-inline: 1.1em; border-radius: 999px; background: rgb(255 255 255 / .12); list-style: none; cursor: pointer; }
+.top.is-ink:not(.is-small) { color: var(--ink); }
+.top.is-ink:not(.is-small) .brand img { filter: brightness(0); }
+.top.is-ink:not(.is-small) .top-menu summary { background: rgb(20 40 31 / .12); }
 .top-menu summary::-webkit-details-marker { display: none; }
 .top-menu nav {
   position: absolute; inset-inline-end: 0; inset-block-start: calc(100% + 12px); display: grid; min-inline-size: 13rem; padding: .6rem;
@@ -132,6 +140,7 @@ html[lang='fa'] h3 { font-size: 1.14rem; line-height: 1.7; }
   .foot-brand { grid-column: 1 / -1; }
   .foot a[dir='ltr'] { overflow-wrap: anywhere; }
 }
+@media (max-width: 360px) { .foot-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
 
 /* ---------- contact form ---------- */
 .contact-form { display: grid; gap: 1.1rem; }

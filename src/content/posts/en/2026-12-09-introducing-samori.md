@@ -6,7 +6,7 @@ tags: ["SAMORI"]
 ---
 SAMORI is where I build, and write about, AI systems that do real work.
 
-Over the past months I have been building systems for my own projects. The first is a content engine that runs a Persian-language tech channel: it reads the news, drafts posts, makes images and asks me before anything is published. The second, a video engine that turns a script into a finished short, is in development.
+Over the past months I have been building systems for my own projects. The first is a content engine that runs a Persian-language tech channel: it reads the news, drafts posts, makes images and asks me before anything is published.
 
 This site is the home for that work, and for the work I do for others.
 

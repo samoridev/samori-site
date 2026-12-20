@@ -1,17 +1,23 @@
 ---
-// One news story: headline, the key points, the article, the original source and the Telegram channel.
+// One news story: headline, the key points, the article, the original source, the Telegram post and more news.
 // SEO: NewsArticle + BreadcrumbList structured data, the picture as the share image, both language versions linked.
 import { render } from 'astro:content';
-import { Image, getImage } from 'astro:assets';
-import Base from '../layouts/Base.astro';
+import { getImage } from 'astro:assets';
+import Site from '../layouts/Site.astro';
+import '../styles/parts.css';
+import '../styles/pages.css';
+import Reading from '../components/Reading.astro';
+import StoryRow from '../components/StoryRow.astro';
+import { innerWords } from '../i18n/inner';
 import { UI, href, other, type Lang } from '../i18n/ui';
-import { formatDate, newsSlug, newsTranslationOf, readingMinutes, type News } from '../lib/content';
-import { backArrow } from '../lib/text';
+import { news, newsSlug, newsTranslationOf, type News } from '../lib/content';
 import { SITE } from '../site.config';
 
 interface Props { lang: Lang; entry: News }
 const { lang, entry } = Astro.props;
 const t = UI[lang];
+const w = innerWords(lang).news;
+const others = (await news(lang)).filter((x) => x.id !== entry.id).slice(0, 4);
 const d = entry.data;
 const { Content } = await render(entry);
 const slug = newsSlug(entry);
@@ -49,49 +55,27 @@ const jsonld = {
   ],
 };
 ---
-<Base lang={lang} title={d.title} description={d.description} path={`/news/${slug}/`} alternates={alternates}
+<Site lang={lang} title={d.title} description={d.description} path={`/news/${slug}/`} alternates={alternates}
       type="article" image={share} jsonld={jsonld} published={d.date}>
-  <article class="post news-post">
-    <header class="page-head post-head">
-      <div class="wrap narrow">
-        <a class="back" href={href(lang, '/news/')}><span aria-hidden="true">{backArrow(lang)}</span> {t.back.news}</a>
-        {d.tags.length > 0 && <p class="news-kicker">{d.tags[0]}</p>}
-        <h1 class="page-title">{d.title}</h1>
-        <p class="lead">{d.description}</p>
-        <p class="post-meta">
-          <time datetime={d.date.toISOString()}>{formatDate(d.date, lang)}</time>
-          <span class="dot-sep" aria-hidden="true">·</span>
-          <span>{t.readTime(readingMinutes(entry.body ?? '', lang))}</span>
-          {tr && (<><span class="dot-sep" aria-hidden="true">·</span><a href={href(other(lang), `/news/${newsSlug(tr)}/`)} hreflang={other(lang)}>{t.translation}</a></>)}
-        </p>
-      </div>
-    </header>
-    {d.image && (
-      <figure class="wrap narrow cover">
-        <Image src={d.image} alt={d.imageAlt ?? ''} widths={[640, 960, 1280]} sizes="(max-width: 800px) 100vw, 760px"
-               loading="eager" fetchpriority="high" decoding="async" />
-      </figure>
+  <Reading lang={lang} back={{ href: href(lang, '/news/'), label: t.back.news }} title={d.title} description={d.description} date={d.date}
+           body={entry.body ?? ''} picture={d.image} alt={d.imageAlt} translation={tr && href(other(lang), `/news/${newsSlug(tr)}/`)}>
+    {d.summary.length > 0 && (
+      <section class="points"><h2>{t.news.keyPoints}</h2><ul>{d.summary.map((x) => <li>{x}</li>)}</ul></section>
     )}
-    <div class="wrap narrow">
-      {d.summary.length > 0 && (
-        <aside class="key-points">
-          <h2 class="label">{t.news.keyPoints}</h2>
-          <ul>{d.summary.map((s) => <li>{s}</li>)}</ul>
-        </aside>
-      )}
-      <div class="prose">
-        <Content />
-      </div>
-      <footer class="post-foot">
-        {d.source && (
-          <p class="news-source">
-            <span>{t.news.source}:</span>
-            <a href={d.source.url} target="_blank" rel="noopener nofollow"><bdi>{d.source.name}</bdi> <span aria-hidden="true">↗</span></a>
-          </p>
-        )}
-        <p><a href={d.telegram ?? SITE.telegram.url} target="_blank" rel="noopener">📡 {t.news.channel} <span aria-hidden="true">↗</span></a></p>
-        {d.tags.length > 0 && <ul class="tags">{d.tags.map((x) => <li><bdi>#{x}</bdi></li>)}</ul>}
-      </footer>
-    </div>
-  </article>
-</Base>
+    <div class="prose"><Content /></div>
+    <Fragment slot="side">
+      <dl>
+        {d.source && <div><dt>{t.news.source}</dt><dd><a href={d.source.url} target="_blank" rel="noopener nofollow"><bdi>{d.source.name}</bdi></a></dd></div>}
+        {d.tags.length > 0 && <div><dt>{w.tags}</dt><dd>{d.tags.map((x, i) => <>{i > 0 && (lang === 'fa' ? '، ' : ', ')}<bdi>{x}</bdi></>)}</dd></div>}
+      </dl>
+      <p><a class="more" href={d.telegram ?? SITE.telegram.url} target="_blank" rel="noopener">{d.telegram ? w.telegram : t.news.channel}</a></p>
+      <p>{w.made}</p>
+    </Fragment>
+  </Reading>
+  {others.length > 0 && (
+    <section class="wrap listing">
+      <div class="head"><h2>{w.more}</h2><a class="more" href={href(lang, '/news/')}>{t.back.news}</a></div>
+      <ul class="stories stories-wide">{others.map((p) => <StoryRow lang={lang} story={p} />)}</ul>
+    </section>
+  )}
+</Site>

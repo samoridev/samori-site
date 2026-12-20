@@ -1,0 +1,42 @@
+// Words of the inner pages of design 6 in both languages. Page headings, intros, steps and questions come from
+// src/content/pages/{en,fa}/*.md; menu, form and chat words are in ui.ts; the home page has its own file (home.ts).
+import type { Lang } from './ui';
+
+export const INNER = {
+  en: {
+    includes: 'What it includes',
+    process: 'How a project goes',
+    faq: 'Questions people ask',
+    work: {
+      posts: 'A few of its latest posts', other: 'The other system',
+      phoneAlt: 'The first screen of samori.tech on a phone', stagesNote: 'Everything runs by itself except the yellow part. That one is me.',
+    },
+    news: {
+      more: 'More news', made: 'My content engine wrote this story. I read it and approved it before it went out.',
+      telegram: 'The same story on Telegram', tags: 'Topics',
+    },
+    about: { facts: 'In short', principles: 'What I hold on to' },
+    contact: { bot: 'Support bot', chat: 'Ask the assistant' },
+    pages: 'Pages',
+    lost: 'Try one of these',
+  },
+  fa: {
+    includes: 'شامل چه چیزهایی است',
+    process: 'یک پروژه چطور پیش می‌رود',
+    faq: 'پرسش‌هایی که پیش می‌آید',
+    work: {
+      posts: 'چند پست تازه‌ی همین موتور', other: 'سیستم دیگر',
+      phoneAlt: 'صفحه‌ی اول samori.tech روی گوشی', stagesNote: 'همه‌چیز خودش پیش می‌رود، جز قسمت زرد. آن یکی کار من است.',
+    },
+    news: {
+      more: 'خبرهای دیگر', made: 'این خبر را موتور محتوای خودم نوشته است. پیش از انتشار خوانده‌ام و تأییدش کرده‌ام.',
+      telegram: 'همین خبر در تلگرام', tags: 'موضوع‌ها',
+    },
+    about: { facts: 'کوتاه', principles: 'چیزهایی که از آن‌ها کوتاه نمی‌آیم' },
+    contact: { bot: 'ربات پشتیبانی', chat: 'پرسیدن از دستیار' },
+    pages: 'صفحه‌ها',
+    lost: 'یکی از این‌ها را ببینید',
+  },
+} as const;
+
+export const innerWords = (lang: Lang) => INNER[lang];

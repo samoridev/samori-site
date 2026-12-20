@@ -1,39 +1,42 @@
 ---
+// About: the story in my own words, the facts beside it, and the principles. The first principle is yellow because it is
+// the one about a person deciding. A photo shows up by itself once src/assets/me.jpg (or .png, .webp) exists.
+import type { ImageMetadata } from 'astro';
 import { render } from 'astro:content';
-import Base from '../layouts/Base.astro';
-import HowSteps from '../components/HowSteps.astro';
-import { UI, href, type Lang } from '../i18n/ui';
+import { Image } from 'astro:assets';
+import Site from '../layouts/Site.astro';
+import '../styles/parts.css';
+import '../styles/pages.css';
+import CallBand from '../components/CallBand.astro';
+import Opening from '../components/Opening.astro';
+import { bare, homeWords } from '../i18n/home';
+import { innerWords } from '../i18n/inner';
+import type { Lang } from '../i18n/ui';
 import { page } from '../lib/content';
-import { emphasize } from '../lib/text';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const t = UI[lang];
+const w = innerWords(lang).about;
+const me = homeWords(lang).me;
 const copy = await page(lang, 'about');
 const { Content } = await render(copy);
-const home = await page(lang, 'home');
+const photo = Object.values(import.meta.glob<{ default: ImageMetadata }>('../assets/me.{jpg,jpeg,png,webp}', { eager: true }))[0]?.default;
 ---
-<Base lang={lang} title={copy.data.title} description={copy.data.description} path="/about/">
-  <section class="page-head">
-    <div class="wrap">
-      <h1 class="page-title" set:html={emphasize(copy.data.heading)} />
-      {copy.data.intro && <p class="lead">{copy.data.intro}</p>}
-    </div>
+<Site lang={lang} title={copy.data.title} description={copy.data.description} path="/about/">
+  <Opening heading={copy.data.heading} intro={copy.data.intro} />
+  <section class="wrap story">
+    <div class="prose"><Content /></div>
+    <aside>
+      {photo && <Image src={photo} alt={me.photoAlt} widths={[480, 800]} sizes="(max-width: 900px) 88vw, 400px" />}
+      <h2 class="visually-hidden">{w.facts}</h2>
+      <dl>{me.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </aside>
   </section>
-  <section class="section section-tight">
-    <div class="wrap section-grid">
-      <span class="label section-side" aria-hidden="true">SAMORI</span>
-      <div class="section-main prose"><Content /></div>
-    </div>
-  </section>
-  <HowSteps lang={lang} steps={copy.data.principles.map((p) => ({ text: p }))} label={t.labels.principles} all />
-  {home.data.cta && (
-    <section class="cta dark">
-      <div class="wrap cta-inner">
-        <h2 class="cta-title" set:html={emphasize(home.data.cta.title)} />
-        {home.data.cta.text && <p>{home.data.cta.text}</p>}
-        <div class="actions"><a class="btn btn-glow" href={href(lang, '/contact/')}>{home.data.cta.button}</a></div>
-      </div>
+  {copy.data.principles.length > 0 && (
+    <section class="wrap creed">
+      <h2>{w.principles}</h2>
+      <ul>{copy.data.principles.map((p) => <li class="rise">{bare(p)}</li>)}</ul>
     </section>
   )}
-</Base>
+  <CallBand lang={lang} />
+</Site>

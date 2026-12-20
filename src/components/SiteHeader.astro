@@ -1,9 +1,10 @@
 ---
 // Header of design 6: lies open on the green first screen, then gathers into a small floating bar while the page scrolls.
+// `ink` turns it dark for a page that opens on yellow.
 import { UI, href, other, type Lang } from '../i18n/ui';
 
-interface Props { lang: Lang; path: string; otherUrl?: string }
-const { lang, path, otherUrl } = Astro.props;
+interface Props { lang: Lang; path: string; otherUrl?: string; ink?: boolean }
+const { lang, path, otherUrl, ink = false } = Astro.props;
 const t = UI[lang];
 const items = [
   { key: 'work', path: '/work/' },
@@ -15,7 +16,7 @@ const items = [
 const current = (p: string) => (path.startsWith(p) ? 'page' : undefined);
 const switchUrl = otherUrl ?? href(other(lang), '/');
 ---
-<header class="top" data-top>
+<header class={ink ? 'top is-ink' : 'top'} data-top>
   <div class="top-bar">
     <a class="brand" href={href(lang, '/')} aria-label={lang === 'fa' ? 'SAMORI، صفحه‌ی اول' : 'SAMORI, home page'}>
       <img src="/brand/mark-white.png" alt="" width="316" height="160" />

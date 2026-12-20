@@ -1,44 +1,34 @@
 ---
+// Contact opens on yellow: here the visitor decides. The form, the direct ways, and what happens after a message.
 import { render } from 'astro:content';
-import Base from '../layouts/Base.astro';
+import Site from '../layouts/Site.astro';
+import '../styles/parts.css';
+import '../styles/pages.css';
 import ContactForm from '../components/ContactForm.astro';
+import Reach from '../components/Reach.astro';
+import { bare } from '../i18n/home';
+import { innerWords } from '../i18n/inner';
 import type { Lang } from '../i18n/ui';
 import { page } from '../lib/content';
-import { emphasize } from '../lib/text';
-import { UI } from '../i18n/ui';
-import { SITE } from '../site.config';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const copy = await page(lang, 'contact');
 const { Content } = await render(copy);
-const r = UI[lang].reach;
 ---
-<Base lang={lang} title={copy.data.title} description={copy.data.description} path="/contact/">
-  <section class="page-head">
-    <div class="wrap">
-      <h1 class="page-title" set:html={emphasize(copy.data.heading)} />
-      {copy.data.intro && <p class="lead">{copy.data.intro}</p>}
+<Site lang={lang} title={copy.data.title} description={copy.data.description} path="/contact/" ink>
+  <section class="turn turn-open">
+    <div class="wrap turn-grid">
+      <div class="turn-words">
+        <h1>{bare(copy.data.heading)}</h1>
+        {copy.data.intro && <p>{copy.data.intro}</p>}
+        <Reach lang={lang} bot />
+      </div>
+      <div class="sheet"><ContactForm lang={lang} /></div>
     </div>
   </section>
-  <section class="section section-tight">
-    <div class="wrap contact-grid">
-      <ContactForm lang={lang} />
-      <aside class="contact-side prose">
-        <Content />
-        <button class="btn btn-outline" type="button" data-open-chat>{lang === 'fa' ? 'گفت‌وگو با دستیار' : 'Chat with the assistant'}</button>
-        <h2 class="label reach-title">{r.title}</h2>
-        <div class="reach">
-          <a class="reach-card" href={`mailto:${SITE.email}`}>
-            <span class="reach-icon" aria-hidden="true">@</span>
-            <span><strong>{r.email}</strong><span class="reach-value" dir="ltr">{SITE.email}</span><small>{r.emailNote}</small></span>
-          </a>
-          <a class="reach-card reach-tg" href={SITE.support.url} rel="noopener" target="_blank">
-            <span class="reach-icon" aria-hidden="true">✈</span>
-            <span><strong>{r.telegram}</strong><span class="reach-value" dir="ltr">{SITE.support.handle}</span><small>{r.telegramNote}</small></span>
-          </a>
-        </div>
-      </aside>
-    </div>
+  <section class="wrap after">
+    <div class="prose"><Content /></div>
+    <button class="btn btn-green" type="button" data-open-chat>{innerWords(lang).contact.chat}</button>
   </section>
-</Base>
+</Site>

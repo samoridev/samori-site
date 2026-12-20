@@ -1,23 +1,15 @@
 ---
-// The five services. Each name opens its own proof: this site's contact form as a flow, the engine's latest posts,
-// the working assistant, pictures the engine made, and this site in two languages. One is always open on a wide screen.
-import { Image } from 'astro:assets';
-import duet from '../../content/news/images/claude-duet-launch-150-countries.jpg';
-import prompts from '../../content/news/images/claude-prompt-tweaks-less-robotic-text.jpg';
-import midjourney from '../../content/news/images/midjourney-v9-text-inside-images.jpg';
-import siteEn from '../../assets/home/site-en.jpg';
-import siteFa from '../../assets/home/site-fa.jpg';
+// The five services. Each name opens its own proof (Proof.astro). One is always open on a wide screen.
+import Proof from '../Proof.astro';
 import { homeWords } from '../../i18n/home';
-import { UI, href, type Lang } from '../../i18n/ui';
-import { fileOf, formatDate, newsSlug, type News, type Service } from '../../lib/content';
+import { href, type Lang } from '../../i18n/ui';
+import { fileOf, type News, type Service } from '../../lib/content';
 
 interface Props { lang: Lang; items: Service[]; latest: News[] }
 const { lang, items, latest } = Astro.props;
 const s = homeWords(lang).services;
-const chat = UI[lang].chat;
 type Key = keyof typeof s.list;
 const shown = items.filter((i) => fileOf(i.id) in s.list).map((i) => ({ title: i.data.title, key: fileOf(i.id) as Key, ...s.list[fileOf(i.id) as Key] }));
-const flow = s.list.automation.flow;
 ---
 <section class="svc">
   <div class="wrap">
@@ -30,32 +22,7 @@ const flow = s.list.automation.flow;
             <div class="svc-in">
               <p class="svc-line">{i.line}</p>
               <p class="svc-cap">{i.cap}</p>
-              {i.key === 'automation' && <ol class="flow">{flow.map((f) => <li>{f}</li>)}</ol>}
-              {i.key === 'content-engines' && (
-                <ul class="feed">
-                  {latest.slice(0, 4).map((p) => (
-                    <li><a href={href(lang, `/news/${newsSlug(p)}/`)}>
-                      {p.data.image && <Image src={p.data.image} alt="" width={160} height={160} loading="lazy" />}
-                      <span><b>{p.data.title}</b><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, lang)}</time></span>
-                    </a></li>
-                  ))}
-                </ul>
-              )}
-              {i.key === 'assistants' && (
-                <div class="talk">
-                  <p>{chat.hello.split('\n').map((l) => <span>{l}</span>)}</p>
-                  {chat.suggestions.map((q) => <button type="button" data-ask>{q}</button>)}
-                </div>
-              )}
-              {i.key === 'visuals' && (
-                <div class="posters">{[duet, midjourney, prompts].map((p) => <Image src={p} alt="" widths={[260, 460]} sizes="(max-width: 900px) 29vw, 210px" loading="lazy" />)}</div>
-              )}
-              {i.key === 'web-design' && (
-                <div class="twins">
-                  <Image src={siteEn} alt={s.siteAlt} widths={[480, 900]} sizes="(max-width: 900px) 70vw, 460px" loading="lazy" />
-                  <Image src={siteFa} alt="" widths={[480, 900]} sizes="(max-width: 900px) 70vw, 460px" loading="lazy" />
-                </div>
-              )}
+              <Proof lang={lang} kind={i.key} latest={latest} />
             </div>
           </div>
         </div>

@@ -1,16 +1,16 @@
 ---
 title: "Services"
 description: "Workflow automation, content engines, AI assistants, AI visuals and website design, built on n8n and current AI models, with approvals, logs and spending caps."
-heading: "What I *build for you* 🛠️"
+heading: "What I build for you"
 intro: "Five kinds of work, one approach: start small, prove it on real tasks, then hand more over to the system, step by step."
 steps:
-  - title: "☕ A short call"
+  - title: "A short call"
     text: "Thirty minutes about the work you want off your plate. No preparation needed."
-  - title: "📝 A written plan"
+  - title: "A written plan"
     text: "What gets automated, what stays with a person, what it costs to build and what it costs to run each month."
-  - title: "🛠️ Built in small steps"
+  - title: "Built in small steps"
     text: "You try each part as soon as it is ready. Everything runs on your own accounts, so you own every workflow and every key."
-  - title: "🎁 Hand-over"
+  - title: "Hand-over"
     text: "Plain-language documentation and a walkthrough. If you like, I keep it running for a monthly fee."
 faq:
   - q: "Do I need to be technical?"

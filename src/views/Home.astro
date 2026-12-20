@@ -4,15 +4,21 @@
 // the two running systems, how a project goes, cost and ownership, notes, contact.
 import { Image } from 'astro:assets';
 import Site from '../layouts/Site.astro';
+import '../styles/parts.css';
 import '../styles/home.css';
 import ApprovalCard from '../components/home/ApprovalCard.astro';
 import Statement from '../components/home/Statement.astro';
 import Journey from '../components/home/Journey.astro';
 import ServiceShow from '../components/home/ServiceShow.astro';
 import ContactForm from '../components/ContactForm.astro';
+import PostRows from '../components/PostRows.astro';
+import ProcessBar from '../components/ProcessBar.astro';
+import Reach from '../components/Reach.astro';
+import Stages from '../components/Stages.astro';
+import StoryRow from '../components/StoryRow.astro';
 import { UI, href, type Lang } from '../i18n/ui';
 import { bare, homeWords } from '../i18n/home';
-import { formatDate, news, newsSlug, page, posts, postSlug, readingMinutes, services } from '../lib/content';
+import { formatDate, news, newsSlug, page, posts, services } from '../lib/content';
 import { SITE } from '../site.config';
 import phoneEn from '../assets/home/phone-en.jpg';
 import phoneFa from '../assets/home/phone-fa.jpg';
@@ -82,20 +88,13 @@ const jsonld = {
       <div class="wrap">
         <div class="head"><div><h2>{w.news.title}</h2><p>{w.news.text}</p></div><a class="more" href={href(lang, '/news/')}>{w.news.more}</a></div>
         <div class="news-grid">
-          <a class="lead" href={href(lang, `/news/${newsSlug(lead)}/`)}>
+          <a class="lead rise" href={href(lang, `/news/${newsSlug(lead)}/`)}>
             {lead.data.image && <Image src={lead.data.image} alt={lead.data.imageAlt ?? ''} widths={[640, 1000, 1400]} sizes="(max-width: 900px) 92vw, 760px" loading="lazy" />}
             <h3>{lead.data.title}</h3>
             <p>{lead.data.description}</p>
             <time datetime={lead.data.date.toISOString()}>{formatDate(lead.data.date, lang)}</time>
           </a>
-          <ul>
-            {rest.map((p) => (
-              <li><a href={href(lang, `/news/${newsSlug(p)}/`)}>
-                {p.data.image && <Image src={p.data.image} alt="" widths={[200, 320]} sizes="140px" loading="lazy" />}
-                <span><b>{p.data.title}</b><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, lang)}</time></span>
-              </a></li>
-            ))}
-          </ul>
+          <ul class="stories">{rest.map((p) => <StoryRow lang={lang} story={p} />)}</ul>
         </div>
       </div>
     </section>
@@ -105,13 +104,13 @@ const jsonld = {
     <div class="wrap">
       <h2>{w.work.title}</h2>
       <div class="work-grid">
-        <article class="engine">
+        <article class="engine rise">
           <h3>{w.work.engine.name}</h3>
           <p>{w.work.engine.text}</p>
-          <ol>{w.work.engine.stages.map((s, i) => <li class={i === w.work.engine.mine ? 'mine' : undefined}>{s}</li>)}</ol>
+          <Stages lang={lang} />
           <p class="links"><a class="more" href={href(lang, '/work/content-engine/')}>{w.work.engine.more}</a><a class="more" href={SITE.telegram.url} target="_blank" rel="noopener">{w.work.engine.link}</a></p>
         </article>
-        <article class="self">
+        <article class="self rise">
           <h3 dir="ltr">{w.work.site.name}</h3>
           <p>{w.work.site.text}</p>
           <p class="links"><a class="more" href={href(lang, '/work/samori-tech/')}>{w.work.site.more}</a></p>
@@ -121,12 +120,7 @@ const jsonld = {
     </div>
   </section>
 
-  <section class="process">
-    <div class="wrap">
-      <h2>{w.process.title}</h2>
-      <ol>{steps.map((s) => <li><h3>{bare(s.title)}</h3><p>{s.text}</p></li>)}</ol>
-    </div>
-  </section>
+  <ProcessBar title={w.process.title} steps={steps} />
 
   <section class="faq">
     <div class="wrap faq-grid">
@@ -145,11 +139,7 @@ const jsonld = {
     <section class="notes">
       <div class="wrap">
         <div class="head"><h2>{w.writing.title}</h2><a class="more" href={href(lang, '/writing/')}>{w.writing.more}</a></div>
-        <ul>
-          {notes.map((p) => (
-            <li><a href={href(lang, `/writing/${postSlug(p)}/`)}><h3>{p.data.title}</h3><p>{p.data.description}</p><span>{t.readTime(readingMinutes(p.body ?? '', lang))}</span></a></li>
-          ))}
-        </ul>
+        <PostRows lang={lang} posts={notes} />
       </div>
     </section>
   )}
@@ -159,25 +149,9 @@ const jsonld = {
       <div class="turn-words">
         <h2>{bare(copy.cta?.title ?? t.start)}</h2>
         <p>{copy.cta?.text}</p>
-        <p class="clock" data-clock={w.contact.clock} data-lang={lang} hidden></p>
-        <dl>
-          <div><dt>{w.contact.telegram}</dt><dd><a href={SITE.owner.url} target="_blank" rel="noopener" dir="ltr">{SITE.owner.handle}</a></dd></div>
-          <div><dt>{w.contact.email}</dt><dd><a href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a></dd></div>
-        </dl>
+        <Reach lang={lang} />
       </div>
       <div class="sheet"><ContactForm lang={lang} /></div>
     </div>
   </section>
 </Site>
-
-<script>
-  // the time where I am, so a visitor knows whether an answer can come soon
-  const el = document.querySelector<HTMLElement>('[data-clock]');
-  if (el) {
-    const f = new Intl.DateTimeFormat(el.dataset.lang === 'fa' ? 'fa-IR' : 'en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', hour12: el.dataset.lang !== 'fa' });
-    const set = () => { el.textContent = el.dataset.clock!.replace('{time}', f.format(new Date())); };
-    set();
-    el.hidden = false;
-    setInterval(set, 20000);
-  }
-</script>

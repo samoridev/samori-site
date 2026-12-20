@@ -1,63 +1,65 @@
 ---
-import Base from '../layouts/Base.astro';
-import ServiceList from '../components/ServiceList.astro';
-import HowSteps from '../components/HowSteps.astro';
+// The five services, each with what it includes and its real proof; then how a project goes and the questions.
+// Two layouts take turns: the proof across the whole width (WIDE), or beside the words.
+import Site from '../layouts/Site.astro';
+import '../styles/parts.css';
+import '../styles/pages.css';
+import CallBand from '../components/CallBand.astro';
+import Opening from '../components/Opening.astro';
+import ProcessBar from '../components/ProcessBar.astro';
+import Proof from '../components/Proof.astro';
+import { bare, homeWords } from '../i18n/home';
+import { innerWords } from '../i18n/inner';
 import { UI, href, type Lang } from '../i18n/ui';
-import { page, services } from '../lib/content';
-import { emphasize } from '../lib/text';
+import { fileOf, news, page, services } from '../lib/content';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const t = UI[lang];
-const copy = await page(lang, 'services');
-const svc = await services(lang);
-const home = await page(lang, 'home');
-const faqLd = copy.data.faq.length
-  ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: copy.data.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
+const w = innerWords(lang);
+const proofs = homeWords(lang).services.list as Record<string, { cap: string }>;
+const copy = (await page(lang, 'services')).data;
+const list = await services(lang);
+const latest = await news(lang);
+const WIDE = ['automation', 'visuals'];
+const faqLd = copy.faq.length
+  ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: copy.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
   : undefined;
 ---
-<Base lang={lang} title={copy.data.title} description={copy.data.description} path="/services/" jsonld={faqLd}>
-  <section class="page-head">
-    <div class="wrap">
-      <h1 class="page-title" set:html={emphasize(copy.data.heading)} />
-      {copy.data.intro && <p class="lead">{copy.data.intro}</p>}
-    </div>
-  </section>
+<Site lang={lang} title={copy.title} description={copy.description} path="/services/" jsonld={faqLd}>
+  <Opening heading={copy.heading} intro={copy.intro}>
+    <nav class="jump" aria-label={UI[lang].nav.services}>{list.map((s) => <a href={`#${fileOf(s.id)}`}>{s.data.title}</a>)}</nav>
+  </Opening>
 
-  <section class="section section-tight">
-    <div class="wrap section-grid">
-      <h2 class="label section-side">{t.labels.services}</h2>
-      <div class="section-main"><ServiceList lang={lang} items={svc} detailed /></div>
-    </div>
-  </section>
+  <div class="wrap offers">
+    {list.map((s) => {
+      const key = fileOf(s.id);
+      return (
+        <section id={key} class:list={['offer', WIDE.includes(key) && 'is-wide']}>
+          <div class="offer-words">
+            <h2>{s.data.title}</h2>
+            <p>{s.data.summary}</p>
+            {s.data.cta && <a class="more" href={href(lang, '/contact/') + (s.data.topic ? `?topic=${encodeURIComponent(s.data.topic)}` : '')}>{bare(s.data.cta)}</a>}
+          </div>
+          {s.data.includes.length > 0 && (
+            <div class="offer-has"><h3>{w.includes}</h3><ul>{s.data.includes.map((x) => <li>{x}</li>)}</ul></div>
+          )}
+          {proofs[key] && (
+            <div class="offer-proof rise"><p>{proofs[key].cap}</p><Proof lang={lang} kind={key} latest={latest} /></div>
+          )}
+        </section>
+      );
+    })}
+  </div>
 
-  <HowSteps lang={lang} steps={copy.data.steps} label={t.labels.process} all />
+  <ProcessBar title={w.process} steps={copy.steps} />
 
-  {copy.data.faq.length > 0 && (
-    <section class="section">
-      <div class="wrap section-grid">
-        <h2 class="label section-side">{t.labels.faq}</h2>
-        <div class="faq section-main">
-          {copy.data.faq.map((f) => (
-            <details>
-              <summary>{f.q}</summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
-        </div>
+  {copy.faq.length > 0 && (
+    <section class="faq">
+      <div class="wrap faq-grid">
+        <h2>{w.faq}</h2>
+        <div class="folds">{copy.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
       </div>
     </section>
   )}
-
-  {home.data.cta && (
-    <section class="cta dark">
-      <div class="wrap cta-inner">
-        <h2 class="cta-title" set:html={emphasize(home.data.cta.title)} />
-        {home.data.cta.text && <p>{home.data.cta.text}</p>}
-        <div class="actions">
-          <a class="btn btn-glow" href={href(lang, '/contact/')}>{home.data.cta.button}</a>
-        </div>
-      </div>
-    </section>
-  )}
-</Base>
+  <CallBand lang={lang} />
+</Site>

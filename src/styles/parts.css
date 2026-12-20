@@ -1,0 +1,165 @@
+/* Parts that more than one page of design 6 uses: section heads, the yellow call, the process bar, questions, notes,
+   story rows, and the proofs of the five services. home.css and pages.css hold what belongs to one page only. */
+
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 3rem; margin-block-end: clamp(2rem, 4vw, 3.4rem); }
+.head p { margin-block-start: .6rem; color: var(--quiet); font-size: 1.125rem; }
+time { color: var(--quiet); font-size: .9688rem; }
+.links { display: flex; flex-wrap: wrap; gap: .4rem 2rem; }
+
+/* ---------- opening band of the inner pages ---------- */
+.open {
+  position: relative; padding-block: clamp(124px, 11.5vw, 172px) clamp(2.2rem, 4.2vw, 3.8rem); color: var(--on-green);
+  border-radius: 0 0 clamp(28px, 3.4vw, 48px) clamp(28px, 3.4vw, 48px);
+  background: radial-gradient(90% 90% at 82% 0%, #1c6149 0%, transparent 70%), var(--green);
+}
+[dir='rtl'] .open { background: radial-gradient(90% 90% at 18% 0%, #1c6149 0%, transparent 70%), var(--green); }
+.open-words { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: end; }
+.open-side { display: grid; justify-items: start; gap: .9rem; }
+.open :is(.open-side p, .open-intro) { color: var(--on-green-2); font-size: clamp(1.0625rem, 1.3vw, 1.2rem); }
+.open time { color: inherit; }
+.back { display: inline-block; margin-block-end: 1.2rem; padding-block: .4rem; color: var(--on-green-2); text-decoration: none; }
+.back:hover { color: #fff; text-decoration: underline; text-underline-offset: .35em; }
+
+/* ---------- the stages of the content engine; the yellow one is mine ---------- */
+.stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+.stages li { display: grid; place-items: center; min-block-size: clamp(56px, 6.4vw, 92px); padding: .5rem; border-radius: 20px; background: rgb(255 255 255 / .1); text-align: center; font-weight: 600; font-size: clamp(1.0625rem, 1.35vw, 1.2rem); }
+.stages .mine { background: var(--yellow); color: var(--ink); }
+
+/* ---------- the proofs of the five services ---------- */
+.flow { display: grid; align-content: center; gap: 1.7rem; }
+.flow li { position: relative; inline-size: 78%; padding: .85rem 1.2rem; border-radius: 16px; background: var(--white); font-weight: 600; }
+.flow li:nth-child(2) { margin-inline-start: 7%; }
+.flow li:nth-child(3) { margin-inline-start: 14%; }
+.flow li:nth-child(4) { margin-inline-start: 21%; }
+.flow li + li::before { content: ''; position: absolute; inset-inline-start: 2rem; inset-block-end: 100%; inline-size: 2px; block-size: 1.7rem; background: var(--green); }
+
+.feed { display: grid; align-content: start; gap: .5rem; }
+.feed a { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 1rem; align-items: center; padding: .5rem; border-radius: 18px; background: var(--white); text-decoration: none; line-height: 1.4; }
+html[lang='fa'] .feed a { line-height: 1.75; }
+.feed img { inline-size: 76px; block-size: 76px; object-fit: cover; border-radius: 12px; }
+.feed b { display: block; font-weight: 600; }
+.feed a:hover b { text-decoration: underline; text-underline-offset: .25em; }
+
+.talk { display: grid; grid-template-rows: 1fr; align-items: start; justify-items: end; gap: .6rem; }
+.talk p { justify-self: start; max-inline-size: 88%; margin-block-end: .8rem; padding: 1rem 1.2rem; border-radius: 20px; border-start-start-radius: 5px; background: var(--white); }
+.talk span { display: block; }
+.talk button { min-block-size: 48px; padding: .5rem 1.25rem; border: 0; border-radius: 20px; border-start-end-radius: 5px; background: var(--green); color: #fff; font-weight: 500; cursor: pointer; transition: background-color .18s; }
+.talk button:hover { background: var(--green-lift); }
+
+.posters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; align-items: start; align-content: center; }
+.posters img { inline-size: 100%; border-radius: 16px; }
+.posters img:nth-child(2) { margin-block-start: 2.6rem; }
+.posters img:nth-child(3) { margin-block-start: 5.2rem; }
+
+.twins { position: relative; }
+.twins img { position: absolute; inline-size: 84%; border-radius: 16px; box-shadow: 0 24px 44px -26px rgb(10 51 38 / .7); }
+.twins img:first-child { inset-block-start: 0; inset-inline-start: 0; }
+.twins img:last-child { inset-block-end: 0; inset-inline-end: 0; }
+
+/* ---------- story rows: a small picture, a title, a date ---------- */
+.stories { display: grid; gap: 1.3rem; }
+.stories a { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 1.3rem; align-items: center; line-height: 1.4; text-decoration: none; }
+html[lang='fa'] .stories a { line-height: 1.8; }
+.stories :is(img, .cover) { inline-size: 140px; block-size: 105px; object-fit: cover; border-radius: 16px; }
+.stories b { display: block; margin-block-end: .3rem; font-weight: 600; font-size: 1.125rem; }
+html[lang='fa'] .stories b { font-size: 1.04rem; }
+.stories a:hover b { text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1.5px; }
+/* a story without a picture of its own */
+.cover { display: grid; place-items: center; padding: .8rem; background: var(--green); color: var(--on-green); font-weight: 600; line-height: 1.4; text-align: center; overflow: hidden; }
+
+/* ---------- 7. how a project goes: the bar fills step by step ---------- */
+.process { padding-block-end: var(--gap); }
+.process ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.4rem, 2.6vw, 2.6rem); margin-block-start: clamp(1.8rem, 3.4vw, 3rem); }
+.process li { display: grid; align-content: start; gap: .5rem; }
+.process li::before { content: ''; block-size: 10px; margin-block-end: .9rem; border-radius: 999px; background: linear-gradient(var(--green), var(--green)) 0 0 / 25% 100% no-repeat var(--mist); }
+.process li:nth-child(2)::before { background-size: 50% 100%; }
+.process li:nth-child(3)::before { background-size: 75% 100%; }
+.process li:nth-child(4)::before { background-size: 100% 100%; }
+[dir='rtl'] .process li::before { background-position: 100% 0; }
+.process h3 { font-size: 1.45rem; }
+html[lang='fa'] .process h3 { font-size: 1.25rem; }
+.process p { color: var(--quiet); }
+
+/* ---------- 8. cost, ownership, control ---------- */
+.faq { padding-block-end: var(--gap); }
+.faq-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: start; }
+.faq h2 { position: sticky; inset-block-start: 110px; }
+.qa { display: grid; gap: .5rem; margin-block-end: clamp(1.8rem, 3vw, 2.8rem); }
+.qa h3 { font-size: clamp(1.4rem, 2vw, 1.8rem); }
+html[lang='fa'] .qa h3 { font-size: clamp(1.2rem, 1.65vw, 1.45rem); }
+.qa p { max-inline-size: 42em; font-size: 1.125rem; color: var(--quiet); }
+html[lang='fa'] .qa p { font-size: 1.0625rem; }
+.ask { display: grid; gap: .8rem; padding: clamp(1.3rem, 2.4vw, 2.1rem); border-radius: var(--r); background: var(--mist); }
+.ask label { font-weight: 600; font-size: 1.1875rem; }
+html[lang='fa'] .ask label { font-size: 1.0938rem; }
+.ask div { display: flex; gap: .4rem; padding: .4rem; border-radius: 999px; background: var(--white); }
+.ask div:focus-within { outline: 3px solid rgb(15 69 52 / .3); }
+.ask input { flex: 1; padding-inline: 1.1rem; border: 0; outline: 0; background: none; font-size: 1rem; }
+.ask ::placeholder { color: #66786d; opacity: 1; }
+.ask .btn { min-block-size: 48px; background: var(--green); color: #fff; }
+.ask .btn:hover { background: var(--green-lift); }
+
+/* ---------- 9. notes ---------- */
+.notes { padding-block-end: var(--gap); }
+.notes ul { display: grid; gap: .6rem; }
+.notes li a {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.3fr) auto; gap: .4rem clamp(1.5rem, 4vw, 4rem); align-items: center;
+  padding: 1.5rem clamp(1.2rem, 2.2vw, 2rem); border-radius: var(--r); background: var(--white); text-decoration: none; transition: background-color .2s;
+}
+.notes li a:hover { background: var(--mist); }
+.notes h3 { font-size: 1.35rem; }
+html[lang='fa'] .notes h3 { font-size: 1.15rem; }
+.notes :is(p, span) { color: var(--quiet); }
+.notes span { white-space: nowrap; }
+
+/* ---------- 10. your turn ---------- */
+.turn { padding-block: var(--gap); border-radius: clamp(28px, 3.4vw, 48px) clamp(28px, 3.4vw, 48px) 0 0; background: var(--yellow); }
+.turn-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: start; }
+.turn h2 { font-size: clamp(2.3rem, 4.5vw, 4.1rem); line-height: 1.05; }
+html[lang='fa'] .turn h2 { font-size: clamp(1.9rem, 3.5vw, 3.2rem); line-height: 1.45; }
+.turn-words { display: grid; gap: 1.1rem; }
+.turn-words > p { max-inline-size: 30em; font-size: 1.1875rem; }
+html[lang='fa'] .turn-words > p { font-size: 1.0938rem; }
+.turn dl { display: grid; gap: .8rem; margin-block-start: .6rem; }
+.turn dt { color: #4a4212; }
+.turn dd a { font-weight: 600; font-size: 1.125rem; text-underline-offset: .25em; overflow-wrap: anywhere; }
+.turn h1 { font-size: clamp(2.3rem, 4.5vw, 4.1rem); line-height: 1.05; }
+.turn-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: center; }
+.turn-row > div { display: grid; justify-items: start; gap: 1.3rem; font-size: 1.1875rem; }
+html[lang='fa'] .turn-row > div { font-size: 1.0938rem; }
+.sheet { padding: clamp(1.2rem, 2.8vw, 2.6rem); border-radius: var(--r); background: var(--white); }
+
+/* blocks below the first screen rise a little as they come in (browsers with scroll timelines; the others just show them) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rise, .stories li, .process li, .qa, .ask, .notes li, .sheet { animation: in both linear; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  }
+}
+@keyframes in { from { opacity: .001; transform: translateY(34px); } }
+@keyframes up { from { opacity: 0; transform: translateY(22px); } }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1080px) {
+  .open-words { grid-template-columns: minmax(0, 1fr); }
+  .process ol { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  .flow li { inline-size: 84%; }
+  .flow li:nth-child(n) { margin-inline-start: 0; }
+  .flow li:nth-child(even) { margin-inline-start: 16%; }
+  .flow li:nth-child(odd)::before { inset-inline-start: calc(19% + 2rem); }
+  .posters img:nth-child(2) { margin-block-start: 1rem; }
+  .posters img:nth-child(3) { margin-block-start: 2rem; }
+  .twins img { position: relative; inline-size: 88%; }
+  .twins img:last-child { margin-block-start: -14%; margin-inline-start: 12%; }
+  .faq-grid, .turn-grid, .turn-row, .notes li a { grid-template-columns: minmax(0, 1fr); }
+  .faq h2 { position: static; }
+}
+@media (max-width: 700px) {
+  .process ol { grid-template-columns: minmax(0, 1fr); }
+  .stories a { grid-template-columns: 104px minmax(0, 1fr); gap: 1rem; }
+  .stories :is(img, .cover) { inline-size: 104px; block-size: 84px; }
+  .ask div { flex-direction: column; border-radius: 24px; }
+  .ask input { min-block-size: 48px; }
+  .stages { grid-template-columns: 1fr 1fr; }
+}
