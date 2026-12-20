@@ -136,7 +136,7 @@ const contact = JSON.stringify({ tg: SITE.owner.url, mail: 'mailto:' + SITE.emai
     }
     function bubble(role: string, text: string, cls = '') {
       const li = document.createElement('li');
-      li.className = `msg ${role === 'user' ? 'msg-user' : 'msg-bot'} ${cls}`.trim();
+      li.className = `${role === 'user' ? 'msg-user' : 'msg-bot'} ${cls}`.trim(); // not plain "msg": that is the approval card of the home page
       li.dir = dirOf(text, pageDir);
       for (const raw of text.split('\n')) {
         const ln = document.createElement('span');
