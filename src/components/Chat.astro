@@ -271,5 +271,18 @@ const contact = JSON.stringify({ tg: SITE.owner.url, mail: 'mailto:' + SITE.emai
     input.addEventListener('focus', () => { if (small.matches) setTimeout(() => { fit(); log.scrollTop = log.scrollHeight; }, 300); });
     document.querySelectorAll<HTMLElement>('[data-open-chat]').forEach((b) =>
       b.addEventListener('click', (e) => { e.preventDefault(); open(true); }));
+    // a question button on the page (its text is the question), or a small form with one field
+    document.querySelectorAll<HTMLElement>('[data-ask]').forEach((b) =>
+      b.addEventListener('click', () => { open(true); ask(b.textContent!.trim()); }));
+    document.querySelectorAll<HTMLFormElement>('[data-ask-form]').forEach((f) =>
+      f.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const field = f.querySelector('input')!;
+        const text = field.value.trim();
+        if (!text) { field.focus(); return; }
+        field.value = '';
+        open(true);
+        ask(text);
+      }));
   }
 </script>

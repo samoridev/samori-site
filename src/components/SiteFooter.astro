@@ -1,0 +1,36 @@
+---
+import { UI, href, other, type Lang } from '../i18n/ui';
+import { SITE } from '../site.config';
+
+interface Props { lang: Lang; otherUrl?: string }
+const { lang, otherUrl } = Astro.props;
+const t = UI[lang];
+const year = new Date().getFullYear();
+---
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="/brand/logo-white.png" alt="SAMORI" width="110" height="60" loading="lazy" />
+      <p>{t.footer.blurb}</p>
+    </div>
+    <nav aria-label={lang === 'fa' ? 'پیوندها' : 'Links'}>
+      <a href={href(lang, '/work/')}>{t.nav.work}</a>
+      <a href={href(lang, '/services/')}>{t.nav.services}</a>
+      <a href={href(lang, '/news/')}>{t.nav.news}</a>
+      <a href={href(lang, '/writing/')}>{t.nav.writing}</a>
+      <a href={href(lang, '/about/')}>{t.nav.about}</a>
+      <a href={href(lang, '/contact/')}>{t.nav.contact}</a>
+    </nav>
+    <div>
+      <a href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a>
+      <a href={SITE.support.url} rel="noopener" target="_blank">{t.footer.support}</a>
+      <a href={SITE.telegram.url} rel="me noopener" target="_blank">{t.footer.channel}</a>
+      <a href={href(lang, '/rss.xml')}>{t.footer.rss}</a>
+      <a href={otherUrl ?? href(other(lang), '/')} hreflang={other(lang)} lang={other(lang)}>{t.switchTo}</a>
+    </div>
+  </div>
+  <p class="wrap foot-end">
+    <span>© {lang === 'fa' ? year.toLocaleString('fa-IR', { useGrouping: false }) : year} SAMORI. {t.footer.rights}</span>
+    <span>{t.footer.based}</span>
+  </p>
+</footer>

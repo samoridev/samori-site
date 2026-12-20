@@ -1,0 +1,50 @@
+---
+// Header of design 6: lies open on the green first screen, then gathers into a small floating bar while the page scrolls.
+import { UI, href, other, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; path: string; otherUrl?: string }
+const { lang, path, otherUrl } = Astro.props;
+const t = UI[lang];
+const items = [
+  { key: 'work', path: '/work/' },
+  { key: 'services', path: '/services/' },
+  { key: 'news', path: '/news/' },
+  { key: 'writing', path: '/writing/' },
+  { key: 'about', path: '/about/' },
+] as const;
+const current = (p: string) => (path.startsWith(p) ? 'page' : undefined);
+const switchUrl = otherUrl ?? href(other(lang), '/');
+---
+<header class="top" data-top>
+  <div class="top-bar">
+    <a class="brand" href={href(lang, '/')} aria-label={lang === 'fa' ? 'SAMORI، صفحه‌ی اول' : 'SAMORI, home page'}>
+      <img src="/brand/mark-white.png" alt="" width="316" height="160" />
+      <img src="/brand/wordmark-white.png" alt="" width="442" height="80" />
+    </a>
+    <nav class="top-nav" aria-label={lang === 'fa' ? 'منوی اصلی' : 'Main'}>
+      {items.map((i) => <a href={href(lang, i.path)} aria-current={current(i.path)}>{t.nav[i.key]}</a>)}
+      <a class="top-contact" href={href(lang, '/contact/')} aria-current={current('/contact/')}>{t.nav.contact}</a>
+    </nav>
+    <a class="top-lang" href={switchUrl} hreflang={other(lang)} lang={other(lang)} title={t.switchLabel}>{t.switchTo}</a>
+    <details class="top-menu">
+      <summary>{t.menu}</summary>
+      <nav aria-label={t.menu}>
+        {items.map((i) => <a href={href(lang, i.path)} aria-current={current(i.path)}>{t.nav[i.key]}</a>)}
+        <a href={href(lang, '/contact/')} aria-current={current('/contact/')}>{t.nav.contact}</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  const top = document.querySelector<HTMLElement>('[data-top]');
+  if (top) {
+    const set = () => top.classList.toggle('is-small', scrollY > 60);
+    addEventListener('scroll', set, { passive: true });
+    set();
+    const menu = top.querySelector('details')!;
+    const close = (focus: boolean) => { if (menu.open) { menu.open = false; if (focus) menu.querySelector('summary')!.focus(); } };
+    document.addEventListener('click', (e) => { if (!menu.contains(e.target as Node)) close(false); });
+    menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(true); });
+  }
+</script>

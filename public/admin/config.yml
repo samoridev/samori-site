@@ -169,15 +169,14 @@ collections:
           - { label: Search description, name: description, widget: text, i18n: true }
           - { label: Heading, name: heading, widget: string, i18n: true }
           - { label: Intro, name: intro, widget: text, required: false, i18n: true }
-          - { label: Now (what you are working on), name: now, widget: string, required: false, i18n: true }
-          - label: Scroll story (the 3D cube on the first screen; best with 3 steps)
-            name: steps
+          - label: Three questions (cost, ownership, control)
+            name: faq
             widget: list
             required: false
             i18n: true
             fields:
-              - { label: Title (wrap words in *stars* to colour them), name: title, widget: string }
-              - { label: Text, name: text, widget: text }
+              - { label: Question, name: q, widget: string }
+              - { label: Answer, name: a, widget: text }
           - label: Closing call to action
             name: cta
             widget: object

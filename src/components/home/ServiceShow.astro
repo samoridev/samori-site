@@ -1,0 +1,86 @@
+---
+// The five services. Each name opens its own proof: this site's contact form as a flow, the engine's latest posts,
+// the working assistant, pictures the engine made, and this site in two languages. One is always open on a wide screen.
+import { Image } from 'astro:assets';
+import duet from '../../content/news/images/claude-duet-launch-150-countries.jpg';
+import prompts from '../../content/news/images/claude-prompt-tweaks-less-robotic-text.jpg';
+import midjourney from '../../content/news/images/midjourney-v9-text-inside-images.jpg';
+import siteEn from '../../assets/home/site-en.jpg';
+import siteFa from '../../assets/home/site-fa.jpg';
+import { homeWords } from '../../i18n/home';
+import { UI, href, type Lang } from '../../i18n/ui';
+import { fileOf, formatDate, newsSlug, type News, type Service } from '../../lib/content';
+
+interface Props { lang: Lang; items: Service[]; latest: News[] }
+const { lang, items, latest } = Astro.props;
+const s = homeWords(lang).services;
+const chat = UI[lang].chat;
+type Key = keyof typeof s.list;
+const shown = items.filter((i) => fileOf(i.id) in s.list).map((i) => ({ title: i.data.title, key: fileOf(i.id) as Key, ...s.list[fileOf(i.id) as Key] }));
+const flow = s.list.automation.flow;
+---
+<section class="svc">
+  <div class="wrap">
+    <div class="head"><h2>{s.title}</h2><a class="more" href={href(lang, '/services/')}>{s.more}</a></div>
+    <div class="svc-list" data-svc>
+      {shown.map((i, n) => (
+        <div class="svc-item" data-open={n === 0 ? '' : undefined}>
+          <h3><button type="button" aria-expanded={n === 0 ? 'true' : 'false'} aria-controls={`svc-${i.key}`}>{i.title}</button></h3>
+          <div class="svc-panel" id={`svc-${i.key}`}>
+            <div class="svc-in">
+              <p class="svc-line">{i.line}</p>
+              <p class="svc-cap">{i.cap}</p>
+              {i.key === 'automation' && <ol class="flow">{flow.map((f) => <li>{f}</li>)}</ol>}
+              {i.key === 'content-engines' && (
+                <ul class="feed">
+                  {latest.slice(0, 4).map((p) => (
+                    <li><a href={href(lang, `/news/${newsSlug(p)}/`)}>
+                      {p.data.image && <Image src={p.data.image} alt="" width={160} height={160} loading="lazy" />}
+                      <span><b>{p.data.title}</b><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, lang)}</time></span>
+                    </a></li>
+                  ))}
+                </ul>
+              )}
+              {i.key === 'assistants' && (
+                <div class="talk">
+                  <p>{chat.hello.split('\n').map((l) => <span>{l}</span>)}</p>
+                  {chat.suggestions.map((q) => <button type="button" data-ask>{q}</button>)}
+                </div>
+              )}
+              {i.key === 'visuals' && (
+                <div class="posters">{[duet, midjourney, prompts].map((p) => <Image src={p} alt="" widths={[260, 460]} sizes="(max-width: 900px) 29vw, 210px" loading="lazy" />)}</div>
+              )}
+              {i.key === 'web-design' && (
+                <div class="twins">
+                  <Image src={siteEn} alt={s.siteAlt} widths={[480, 900]} sizes="(max-width: 900px) 70vw, 460px" loading="lazy" />
+                  <Image src={siteFa} alt="" widths={[480, 900]} sizes="(max-width: 900px) 70vw, 460px" loading="lazy" />
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const list = document.querySelector<HTMLElement>('[data-svc]');
+  if (list) {
+    const items = [...list.querySelectorAll<HTMLElement>('.svc-item')];
+    const wide = matchMedia('(min-width: 901px)');
+    const open = (item: HTMLElement | null) => items.forEach((i) => {
+      i.toggleAttribute('data-open', i === item);
+      i.querySelector('button')!.setAttribute('aria-expanded', String(i === item));
+    });
+    let wait = 0;
+    for (const i of items) {
+      const b = i.querySelector('button')!;
+      b.addEventListener('click', () => { clearTimeout(wait); open(!wide.matches && i.hasAttribute('data-open') ? null : i); });
+      // a mouse resting on a name opens it too
+      b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && wide.matches) { clearTimeout(wait); wait = window.setTimeout(() => open(i), 110); } });
+      b.addEventListener('pointerleave', () => clearTimeout(wait));
+    }
+    wide.addEventListener('change', () => { if (wide.matches && !items.some((i) => i.hasAttribute('data-open'))) open(items[0]); });
+  }
+</script>
