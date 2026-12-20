@@ -23,7 +23,7 @@ A good news channel takes hours a day: reading sources, deciding what matters, w
 
 ## How it is built
 
-Thirteen n8n workflows handle the steps. The state and the decisions live in PostgreSQL, so every job can be traced and retried. Models are called through OpenRouter with fallbacks: free models sort the news, Claude Haiku writes, an image model makes the visuals. A spending cap stops costs before they become a problem, and models can be switched from the bot without touching a workflow.
+Fifteen n8n workflows handle the steps. The state and the decisions live in PostgreSQL, so every job can be traced and retried. Models are called through OpenRouter with fallbacks: free models sort the news, Claude Haiku writes, an image model makes the visuals. A spending cap stops costs before they become a problem, and models can be switched from the bot without touching a workflow.
 
 ## What I learned
 

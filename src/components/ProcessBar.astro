@@ -1,0 +1,12 @@
+---
+// How a project goes, in four steps; the bar fills step by step. The words come from src/content/pages/{en,fa}/services.md.
+import { bare } from '../i18n/home';
+interface Props { title: string; steps: { title: string; text: string }[] }
+const { title, steps } = Astro.props;
+---
+<section class="process">
+  <div class="wrap">
+    <h2>{title}</h2>
+    <ol>{steps.map((s) => <li><h3>{bare(s.title)}</h3><p>{s.text}</p></li>)}</ol>
+  </div>
+</section>

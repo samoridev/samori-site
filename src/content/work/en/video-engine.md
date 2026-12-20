@@ -6,6 +6,7 @@ year: 2026
 role: "Design and build"
 stack: ["n8n", "Veo 3.1", "FFmpeg", "Remotion", "Telegram Bot API"]
 order: 2
+draft: true
 ---
 ## The idea
 

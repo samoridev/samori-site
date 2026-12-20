@@ -1,20 +1,32 @@
 ---
-import Base from '@/layouts/Base.astro';
-import { UI } from '@/i18n/ui';
+// Page not found, in both languages (the server sends this one file for every wrong address).
+import Site from '@/layouts/Site.astro';
+import '@/styles/parts.css';
+import '@/styles/pages.css';
+import { LANGS, UI, href } from '@/i18n/ui';
+import { innerWords } from '@/i18n/inner';
 const en = UI.en.notFound;
-const fa = UI.fa.notFound;
 ---
-<Base lang="en" title={en.title} description={en.text} path="/404/" noindex alternates={{ en: '/' }}>
-  <section class="page-head not-found">
-    <div class="wrap">
-      <p class="label">404</p>
-      <h1 class="page-title">{en.title}</h1>
-      <p class="lead">{en.text}</p>
-      <p><a class="link-arrow" href="/">{en.home} <span aria-hidden="true">→</span></a></p>
-      <div class="nf-fa" lang="fa" dir="rtl">
-        <p class="lead">{fa.title}. {fa.text}</p>
-        <p><a class="link-arrow" href="/fa/">{fa.home} <span aria-hidden="true">←</span></a></p>
-      </div>
+<Site lang="en" title={en.title} description={en.text} path="/404/" noindex alternates={{ en: '/' }}>
+  <section class="open lost">
+    <div class="wrap lost-grid">
+      {LANGS.map((l) => {
+        const t = UI[l];
+        const Title = l === 'en' ? 'h1' : 'h2';
+        return (
+          <div lang={l} dir={l === 'fa' ? 'rtl' : 'ltr'}>
+            <Title>{t.notFound.title}</Title>
+            <p>{t.notFound.text}</p>
+            <p class="lost-try">{innerWords(l).lost}</p>
+            <p class="links">
+              <a class="more" href={href(l, '/')}>{t.notFound.home}</a>
+              <a class="more" href={href(l, '/work/')}>{t.nav.work}</a>
+              <a class="more" href={href(l, '/news/')}>{t.nav.news}</a>
+              <a class="more" href={href(l, '/contact/')}>{t.nav.contact}</a>
+            </p>
+          </div>
+        );
+      })}
     </div>
   </section>
-</Base>
+</Site>

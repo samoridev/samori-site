@@ -1,9 +1,15 @@
 ---
+// One post: the words on green, the text, and its sources.
 import { render } from 'astro:content';
-import Base from '../layouts/Base.astro';
+import Site from '../layouts/Site.astro';
+import '../styles/parts.css';
+import '../styles/pages.css';
+import PostRows from '../components/PostRows.astro';
+import Reading from '../components/Reading.astro';
+import { homeWords } from '../i18n/home';
+import { innerWords } from '../i18n/inner';
 import { UI, href, other, type Lang } from '../i18n/ui';
-import { formatDate, postSlug, readingMinutes, translationOf, type Post } from '../lib/content';
-import { backArrow } from '../lib/text';
+import { posts, postSlug, translationOf, type Post } from '../lib/content';
 import { SITE } from '../site.config';
 
 interface Props { lang: Lang; entry: Post }
@@ -13,6 +19,7 @@ const d = entry.data;
 const { Content } = await render(entry);
 const slug = postSlug(entry);
 const tr = await translationOf(entry);
+const others = (await posts(lang)).filter((x) => x.id !== entry.id).slice(0, 3);
 const own = href(lang, `/writing/${slug}/`);
 const alternates = { [lang]: own, ...(tr ? { [other(lang)]: href(other(lang), `/writing/${postSlug(tr)}/`) } : {}) };
 const jsonld = {
@@ -29,43 +36,25 @@ const jsonld = {
   ...(d.cover ? { image: new URL(d.cover, SITE.url).href } : {}),
 };
 ---
-<Base lang={lang} title={d.title} description={d.description} path={`/writing/${slug}/`} alternates={alternates}
+<Site lang={lang} title={d.title} description={d.description} path={`/writing/${slug}/`} alternates={alternates}
       type="article" image={d.cover} jsonld={jsonld} published={d.date}>
-  <article class="post">
-    <header class="page-head post-head">
-      <div class="wrap narrow">
-        <a class="back" href={href(lang, '/writing/')}><span aria-hidden="true">{backArrow(lang)}</span> {t.back.writing}</a>
-        <h1 class="page-title">{d.title}</h1>
-        <p class="lead">{d.description}</p>
-        <p class="post-meta">
-          <time datetime={d.date.toISOString()}>{formatDate(d.date, lang)}</time>
-          <span class="dot-sep" aria-hidden="true">·</span>
-          <span>{t.readTime(readingMinutes(entry.body ?? '', lang))}</span>
-          {tr && (<><span class="dot-sep" aria-hidden="true">·</span><a href={href(other(lang), `/writing/${postSlug(tr)}/`)} hreflang={other(lang)}>{t.translation}</a></>)}
-        </p>
+  <Reading lang={lang} back={{ href: href(lang, '/writing/'), label: t.back.writing }} title={d.title} description={d.description} date={d.date}
+           body={entry.body ?? ''} cover={d.cover} alt={d.coverAlt} translation={tr && href(other(lang), `/writing/${postSlug(tr)}/`)}>
+    <div class="prose"><Content /></div>
+    <Fragment slot="side">
+      <dl>
+        {d.sources.length > 0 && <div><dt>{t.sources}</dt>{d.sources.map((x) => <dd><a href={x.url} target="_blank" rel="noopener nofollow"><bdi>{x.title}</bdi></a></dd>)}</div>}
+        {d.tags.length > 0 && <div><dt>{innerWords(lang).news.tags}</dt><dd>{d.tags.map((x, i) => <>{i > 0 && (lang === 'fa' ? '، ' : ', ')}<bdi>{x}</bdi></>)}</dd></div>}
+      </dl>
+      {d.telegram && <p><a class="more" href={d.telegram} target="_blank" rel="noopener">{t.onTelegram}</a></p>}
+    </Fragment>
+  </Reading>
+  {others.length > 0 && (
+    <section class="notes">
+      <div class="wrap">
+        <div class="head"><h2>{homeWords(lang).writing.title}</h2><a class="more" href={href(lang, '/writing/')}>{t.back.writing}</a></div>
+        <PostRows lang={lang} posts={others} />
       </div>
-    </header>
-    {d.cover && (
-      <figure class="wrap narrow cover">
-        <img src={d.cover} alt={d.coverAlt ?? ''} loading="eager" decoding="async" />
-      </figure>
-    )}
-    <div class="wrap narrow">
-      <div class="prose">
-        <Content />
-      </div>
-      {(d.sources.length > 0 || d.telegram || d.tags.length > 0) && (
-        <footer class="post-foot">
-          {d.sources.length > 0 && (
-            <div>
-              <h2 class="label">{t.sources}</h2>
-              <ul class="plain-list">{d.sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener nofollow">{s.title}</a></li>)}</ul>
-            </div>
-          )}
-          {d.telegram && <p><a href={d.telegram} target="_blank" rel="noopener">{t.onTelegram} <span aria-hidden="true">↗</span></a></p>}
-          {d.tags.length > 0 && <ul class="tags">{d.tags.map((x) => <li><bdi>#{x}</bdi></li>)}</ul>}
-        </footer>
-      )}
-    </div>
-  </article>
-</Base>
+    </section>
+  )}
+</Site>

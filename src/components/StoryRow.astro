@@ -1,0 +1,15 @@
+---
+// One news story as a row: a small picture (or its first topic on green when it has none), the title and the date.
+import { Image } from 'astro:assets';
+import { UI, href, type Lang } from '../i18n/ui';
+import { formatDate, newsSlug, type News } from '../lib/content';
+
+interface Props { lang: Lang; story: News; text?: boolean }
+const { lang, story: p, text = false } = Astro.props;
+---
+<li><a href={href(lang, `/news/${newsSlug(p)}/`)}>
+  {p.data.image
+    ? <Image src={p.data.image} alt="" widths={[200, 320, 480]} sizes="(max-width: 700px) 104px, 200px" loading="lazy" />
+    : <span class="cover" aria-hidden="true">{p.data.tags[0] ?? UI[lang].nav.news}</span>}
+  <span><b>{p.data.title}</b>{text && <span class="story-text">{p.data.description}</span>}<time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, lang)}</time></span>
+</a></li>

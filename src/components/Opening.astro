@@ -1,0 +1,21 @@
+---
+// The green band every inner page opens with: an optional way back, the heading, and the intro beside it.
+// Whatever is put in the slot comes under the words, still on the green.
+import { bare } from '../i18n/home';
+
+interface Props { heading: string; intro?: string; back?: { href: string; label: string } }
+const { heading, intro, back } = Astro.props;
+---
+<section class="open">
+  <div class="wrap">
+    {back && <a class="back" href={back.href}>{back.label}</a>}
+    <div class="open-words">
+      <h1>{bare(heading)}</h1>
+      <div class="open-side">
+        {intro && <p>{intro}</p>}
+        <slot name="side" />
+      </div>
+    </div>
+    <slot />
+  </div>
+</section>

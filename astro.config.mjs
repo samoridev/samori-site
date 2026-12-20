@@ -1,11 +1,36 @@
 import { defineConfig } from 'astro/config';
+import { satteri } from '@astrojs/markdown-satteri';
 import sitemap from '@astrojs/sitemap';
+
+// Headings and list items on the site carry no emoji. The engine writes some with one at either end (its Telegram habit);
+// they are taken off here, so the files of the engine stay as they are.
+const E = '[\\p{Extended_Pictographic}\\uFE0F\\u200D]+';
+const START = new RegExp(`^\\s*${E}\\s*`, 'u'), END = new RegExp(`\\s*${E}\\s*$`, 'u');
+const trim = (parts, ctx) => {
+  const first = parts?.[0], last = parts?.at(-1);
+  const cut = (node, was, now) => { if (now !== was) ctx.setProperty(node, 'value', now); };
+  if (first && first === last && first.type === 'text') return cut(first, first.value, first.value.replace(START, '').replace(END, ''));
+  if (first?.type === 'text') cut(first, first.value, first.value.replace(START, ''));
+  if (last?.type === 'text') cut(last, last.value, last.value.replace(END, ''));
+};
+const noEmoji = {
+  name: 'no-emoji-in-headings-and-lists',
+  heading: (node, ctx) => trim(node.children, ctx),
+  listItem: (node, ctx) => trim(node.children[0]?.type === 'paragraph' ? node.children[0].children : undefined, ctx),
+};
 
 // samori.tech: a static site. Every page is built ahead of time; the server only hands out files.
 // English lives at /, Persian at /fa/ (routes are plain files under src/pages and src/pages/fa).
 export default defineConfig({
   site: 'https://samori.tech',
   trailingSlash: 'ignore',
+  markdown: { processor: satteri({ mdastPlugins: [noEmoji] }) },
+  // the video engine is not ready, so its page is a hidden draft (src/content/work/*/video-engine.md);
+  // old links go to the project list. Remove these two lines when the page comes back.
+  redirects: {
+    '/work/video-engine': '/work/',
+    '/fa/work/video-engine': '/fa/work/',
+  },
   build: {
     format: 'directory',
     // no inline <style>: the server sends a strict Content-Security-Policy (deploy/nginx.conf)

@@ -1,0 +1,16 @@
+---
+// Newer and older pages of a list (news, writing).
+import { UI, href, type Lang } from '../i18n/ui';
+import { innerWords } from '../i18n/inner';
+
+interface Props { lang: Lang; base: string; n: number; pages: number }
+const { lang, base, n, pages } = Astro.props;
+const t = UI[lang];
+const url = (k: number) => href(lang, k === 1 ? base : `${base}page/${k}/`);
+---
+{pages > 1 && (
+  <nav class="pager" aria-label={innerWords(lang).pages}>
+    {n > 1 && <a class="more" href={url(n - 1)} rel="prev">{t.newer}</a>}
+    {n < pages && <a class="more" href={url(n + 1)} rel="next">{t.older}</a>}
+  </nav>
+)}

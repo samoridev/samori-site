@@ -72,8 +72,7 @@ const services = defineCollection({
     summary: z.string(),
     includes: z.array(z.string()).default([]),
     order: z.number().default(100),
-    emoji: z.string().optional(),            // shown before the title, e.g. "🌐"
-    cta: z.string().optional(),              // a button under the service, e.g. "💬 استعلام قیمت"
+    cta: z.string().optional(),              // a button under the service, e.g. "استعلام قیمت"
     topic: z.string().optional(),            // the contact form topic that button picks (a key of UI.form.topics)
     draft: z.boolean().default(false),
   }),

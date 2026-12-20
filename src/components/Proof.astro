@@ -1,0 +1,45 @@
+---
+// The real proof behind each service, used by the home page (ServiceShow) and the services page:
+// the contact form as a flow, the engine's latest posts, the working assistant, pictures the engine made,
+// and this site in two languages. `kind` is the file name of the service in src/content/services/.
+import { Image } from 'astro:assets';
+import duet from '../content/news/images/claude-duet-launch-150-countries.jpg';
+import prompts from '../content/news/images/claude-prompt-tweaks-less-robotic-text.jpg';
+import midjourney from '../content/news/images/midjourney-v9-text-inside-images.jpg';
+import siteEn from '../assets/home/site-en.jpg';
+import siteFa from '../assets/home/site-fa.jpg';
+import { homeWords } from '../i18n/home';
+import { UI, href, type Lang } from '../i18n/ui';
+import { formatDate, newsSlug, type News } from '../lib/content';
+
+interface Props { lang: Lang; kind: string; latest: News[] }
+const { lang, kind, latest } = Astro.props;
+const s = homeWords(lang).services;
+const chat = UI[lang].chat;
+---
+{kind === 'automation' && <ol class="flow">{s.list.automation.flow.map((f) => <li>{f}</li>)}</ol>}
+{kind === 'content-engines' && (
+  <ul class="feed">
+    {latest.slice(0, 4).map((p) => (
+      <li><a href={href(lang, `/news/${newsSlug(p)}/`)}>
+        {p.data.image && <Image src={p.data.image} alt="" width={160} height={160} loading="lazy" />}
+        <span><b>{p.data.title}</b><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, lang)}</time></span>
+      </a></li>
+    ))}
+  </ul>
+)}
+{kind === 'assistants' && (
+  <div class="talk">
+    <p>{chat.hello.split('\n').map((l) => <span>{l}</span>)}</p>
+    {chat.suggestions.map((q) => <button type="button" data-ask>{q}</button>)}
+  </div>
+)}
+{kind === 'visuals' && (
+  <div class="posters">{[duet, midjourney, prompts].map((p) => <Image src={p} alt="" widths={[260, 460]} sizes="(max-width: 900px) 29vw, 210px" loading="lazy" />)}</div>
+)}
+{kind === 'web-design' && (
+  <div class="twins">
+    <Image src={siteEn} alt={s.siteAlt} widths={[480, 900]} sizes="(max-width: 900px) 70vw, 460px" loading="lazy" />
+    <Image src={siteFa} alt="" widths={[480, 900]} sizes="(max-width: 900px) 70vw, 460px" loading="lazy" />
+  </div>
+)}

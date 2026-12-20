@@ -1,21 +1,56 @@
 ---
-import Base from '../layouts/Base.astro';
-import LiveSystems from '../components/LiveSystems.astro';
-import type { Lang } from '../i18n/ui';
-import { page, work } from '../lib/content';
-import { emphasize } from '../lib/text';
+// The projects. The content engine shows its stages and its latest real posts; samori.tech shows itself.
+// A project added later in the admin panel gets a plain panel with its words.
+import { Image } from 'astro:assets';
+import Site from '../layouts/Site.astro';
+import '../styles/parts.css';
+import '../styles/pages.css';
+import CallBand from '../components/CallBand.astro';
+import Opening from '../components/Opening.astro';
+import Proof from '../components/Proof.astro';
+import Stages from '../components/Stages.astro';
+import { homeWords } from '../i18n/home';
+import { innerWords } from '../i18n/inner';
+import { href, type Lang } from '../i18n/ui';
+import { news, page, work, workSlug } from '../lib/content';
+import phoneEn from '../assets/home/phone-en.jpg';
+import phoneFa from '../assets/home/phone-fa.jpg';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const copy = await page(lang, 'work');
+const w = innerWords(lang).work;
+const home = homeWords(lang).work;
+const copy = (await page(lang, 'work')).data;
 const items = await work(lang);
+const latest = await news(lang);
+const more: Record<string, string> = { 'content-engine': home.engine.more, 'samori-tech': home.site.more };
 ---
-<Base lang={lang} title={copy.data.title} description={copy.data.description} path="/work/">
-  <section class="page-head">
-    <div class="wrap">
-      <h1 class="page-title" set:html={emphasize(copy.data.heading)} />
-      {copy.data.intro && <p class="lead">{copy.data.intro}</p>}
-    </div>
-  </section>
-  <LiveSystems lang={lang} items={items} head={false} />
-</Base>
+<Site lang={lang} title={copy.title} description={copy.description} path="/work/">
+  <Opening heading={copy.heading} intro={copy.intro} />
+  <div class="wrap cases">
+    {items.map((i) => {
+      const key = workSlug(i);
+      return (
+        <article class:list={['case', `case-${key}`, 'rise']}>
+          <div class="case-words">
+            <h2><bdi>{i.data.title}</bdi></h2>
+            <p>{i.data.summary}</p>
+            <p class="links">
+              <a class="more" href={href(lang, `/work/${key}/`)}>{more[key] ?? i.data.title}</a>
+              {i.data.link && <a class="more" href={i.data.link} target="_blank" rel="noopener">{i.data.linkLabel ?? i.data.title}</a>}
+            </p>
+            {key === 'content-engine' && <><Stages lang={lang} /><p class="case-note">{w.stagesNote}</p></>}
+          </div>
+          {key === 'content-engine' && <div class="case-show"><h3>{w.posts}</h3><Proof lang={lang} kind="content-engines" latest={latest} /></div>}
+          {key === 'samori-tech' && (
+            <div class="case-show">
+              <Proof lang={lang} kind="web-design" latest={latest} />
+              <Image class="case-phone" src={lang === 'fa' ? phoneFa : phoneEn} alt={w.phoneAlt} widths={[240, 480]} sizes="220px" loading="lazy" />
+            </div>
+          )}
+        </article>
+      );
+    })}
+  </div>
+  <CallBand lang={lang} />
+</Site>

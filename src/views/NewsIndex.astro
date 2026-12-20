@@ -1,53 +1,50 @@
 ---
-// The news list: cards with the story's picture (or a designed cover when it has none), newest first.
-import Base from '../layouts/Base.astro';
-import NewsCards from '../components/NewsCards.astro';
+// The news list: the latest story large on the green opening, then rows with a picture, a title and one line.
+import { Image } from 'astro:assets';
+import Site from '../layouts/Site.astro';
+import '../styles/parts.css';
+import '../styles/pages.css';
+import Opening from '../components/Opening.astro';
+import Pager from '../components/Pager.astro';
+import StoryRow from '../components/StoryRow.astro';
 import { UI, href, type Lang } from '../i18n/ui';
-import { news, page } from '../lib/content';
-import { arrow, backArrow, emphasize } from '../lib/text';
+import { formatDate, news, newsSlug, page } from '../lib/content';
 import { SITE } from '../site.config';
 
 interface Props { lang: Lang; n?: number }
 const { lang, n = 1 } = Astro.props;
 const t = UI[lang];
-const copy = await page(lang, 'news');
+const copy = (await page(lang, 'news')).data;
 const all = await news(lang);
 const pages = Math.max(1, Math.ceil(all.length / SITE.postsPerPage));
 const list = all.slice((n - 1) * SITE.postsPerPage, n * SITE.postsPerPage);
-const url = (k: number) => href(lang, k === 1 ? '/news/' : `/news/page/${k}/`);
+const lead = n === 1 ? list[0] : undefined;
+const rows = lead ? list.slice(1) : list;
 const path = n === 1 ? '/news/' : `/news/page/${n}/`;
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: copy.data.title,
-  description: copy.data.description,
+  name: copy.title,
+  description: copy.description,
   inLanguage: lang,
   url: new URL(href(lang, path), SITE.url).href,
 };
 ---
-<Base lang={lang} title={n === 1 ? copy.data.title : `${copy.data.title} · ${t.page(n)}`} description={copy.data.description}
+<Site lang={lang} title={n === 1 ? copy.title : `${copy.title} · ${t.page(n)}`} description={copy.description}
       path={path} alternates={n === 1 ? undefined : { [lang]: href(lang, path) }} jsonld={jsonld}>
-  <section class="page-head">
-    <div class="wrap">
-      <h1 class="page-title" set:html={emphasize(copy.data.heading)} />
-      {copy.data.intro && n === 1 && <p class="lead">{copy.data.intro}</p>}
-      {n > 1 && <p class="lead">{t.page(n)}</p>}
-      {n === 1 && (
-        <p class="news-channel">
-          <a href={SITE.telegram.url} target="_blank" rel="noopener">📡 {t.news.channel} <span aria-hidden="true">↗</span></a>
-        </p>
-      )}
-    </div>
+  <Opening heading={copy.heading} intro={n === 1 ? copy.intro : t.page(n)}>
+    {n === 1 && <a slot="side" class="more" href={SITE.telegram.url} target="_blank" rel="noopener">{t.news.channel}</a>}
+    {lead && (
+      <a class="front" href={href(lang, `/news/${newsSlug(lead)}/`)}>
+        {lead.data.image
+          ? <Image src={lead.data.image} alt={lead.data.imageAlt ?? ''} widths={[640, 960, 1400]} sizes="(max-width: 900px) 92vw, 820px" loading="eager" fetchpriority="high" />
+          : <span class="cover" aria-hidden="true">{lead.data.tags[0] ?? t.nav.news}</span>}
+        <span><b>{lead.data.title}</b><span>{lead.data.description}</span><time datetime={lead.data.date.toISOString()}>{formatDate(lead.data.date, lang)}</time></span>
+      </a>
+    )}
+  </Opening>
+  <section class="wrap listing">
+    {rows.length > 0 ? <ul class="stories stories-wide">{rows.map((p) => <StoryRow lang={lang} story={p} text />)}</ul> : !lead && <p>{t.news.empty}</p>}
+    <Pager lang={lang} base="/news/" n={n} pages={pages} />
   </section>
-  <section class="section section-tight">
-    <div class="wrap">
-      <NewsCards lang={lang} items={list} first={n === 1} />
-      {pages > 1 && (
-        <nav class="pager" aria-label={lang === 'fa' ? 'صفحه‌ها' : 'Pages'}>
-          {n > 1 ? <a href={url(n - 1)}><span aria-hidden="true">{backArrow(lang)}</span> {t.newer}</a> : <span />}
-          {n < pages ? <a href={url(n + 1)}>{t.older} <span aria-hidden="true">{arrow(lang)}</span></a> : <span />}
-        </nav>
-      )}
-    </div>
-  </section>
-</Base>
+</Site>
