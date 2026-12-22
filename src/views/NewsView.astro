@@ -1,11 +1,15 @@
 ---
 // One news story: headline, the key points, the article, the original source, the Telegram post and more news.
+// Telegram: a Persian story links its own post in t.me/tech_pulse_fa (`telegram` in the front matter) and then the
+// English edition. An English story links the English channel: its `telegram` field points to the Persian post, and
+// the English post usually goes out hours later, at a US hour.
 // SEO: NewsArticle + BreadcrumbList structured data, the picture as the share image, both language versions linked.
 import { render } from 'astro:content';
 import { getImage } from 'astro:assets';
 import Site from '../layouts/Site.astro';
 import '../styles/parts.css';
 import '../styles/pages.css';
+import Follow from '../components/Follow.astro';
 import Reading from '../components/Reading.astro';
 import StoryRow from '../components/StoryRow.astro';
 import { innerWords } from '../i18n/inner';
@@ -68,7 +72,9 @@ const jsonld = {
         {d.source && <div><dt>{t.news.source}</dt><dd><a href={d.source.url} target="_blank" rel="noopener nofollow"><bdi>{d.source.name}</bdi></a></dd></div>}
         {d.tags.length > 0 && <div><dt>{w.tags}</dt><dd>{d.tags.map((x, i) => <>{i > 0 && (lang === 'fa' ? '، ' : ', ')}<bdi>{x}</bdi></>)}</dd></div>}
       </dl>
-      <p><a class="more" href={d.telegram ?? SITE.telegram.url} target="_blank" rel="noopener">{d.telegram ? w.telegram : t.news.channel}</a></p>
+      {lang === 'fa' && d.telegram
+        ? <><p><a class="more" href={d.telegram} target="_blank" rel="noopener">{w.telegram}</a></p><Follow lang={lang} only="other" /></>
+        : <Follow lang={lang} />}
       <p>{w.made}</p>
     </Fragment>
   </Reading>

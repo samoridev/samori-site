@@ -76,6 +76,9 @@ html[lang='fa'] h3 { font-size: 1.14rem; line-height: 1.7; }
 }
 [dir='rtl'] .more { background-position: 100% 100%; }
 .more:hover { background-size: 30% 1.5px; }
+/* both Telegram channels side by side (components/Follow.astro) */
+.follow { display: flex; flex-wrap: wrap; gap: .2rem 1.6rem; }
+.news > .wrap > .follow { margin-block-start: clamp(1.6rem, 3vw, 2.4rem); }
 
 /* a green button, for yellow and white grounds */
 .btn-green { background: var(--green); color: #fff; }

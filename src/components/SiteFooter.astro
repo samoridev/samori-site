@@ -1,4 +1,5 @@
 ---
+// The footer on every page: brand line, page links, ways to reach me, both Telegram channels (this language first), RSS.
 import { UI, href, other, type Lang } from '../i18n/ui';
 import { SITE } from '../site.config';
 
@@ -6,6 +7,9 @@ interface Props { lang: Lang; otherUrl?: string }
 const { lang, otherUrl } = Astro.props;
 const t = UI[lang];
 const year = new Date().getFullYear();
+const channels = lang === 'en'
+  ? [{ url: SITE.telegramEn.url, label: t.footer.channelEn }, { url: SITE.telegram.url, label: t.footer.channelFa }]
+  : [{ url: SITE.telegram.url, label: t.footer.channelFa }, { url: SITE.telegramEn.url, label: t.footer.channelEn }];
 ---
 <footer class="foot">
   <div class="wrap foot-grid">
@@ -24,7 +28,7 @@ const year = new Date().getFullYear();
     <div>
       <a href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a>
       <a href={SITE.support.url} rel="noopener" target="_blank">{t.footer.support}</a>
-      <a href={SITE.telegram.url} rel="me noopener" target="_blank">{t.footer.channel}</a>
+      {channels.map((c) => <a href={c.url} rel="me noopener" target="_blank">{c.label}</a>)}
       <a href={href(lang, '/rss.xml')}>{t.footer.rss}</a>
       <a href={otherUrl ?? href(other(lang), '/')} hreflang={other(lang)} lang={other(lang)}>{t.switchTo}</a>
     </div>

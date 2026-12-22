@@ -1,0 +1,17 @@
+---
+// The two Telegram channels of the content engine, as two text links: the channel of the page's language first
+// (English pages: t.me/tech_pulse_en, Persian pages: t.me/tech_pulse_fa), then the other edition.
+// Used on the home page (news), the news list and under every news story. Labels: `follow` in i18n/ui.ts.
+import { UI, other, type Lang } from '../i18n/ui';
+import { SITE } from '../site.config';
+
+interface Props { lang: Lang; only?: 'other' }
+const { lang, only } = Astro.props;
+const t = UI[lang];
+const mine = lang === 'en' ? SITE.telegramEn : SITE.telegram;
+const theirs = lang === 'en' ? SITE.telegram : SITE.telegramEn;
+---
+<p class="follow">
+  {only !== 'other' && <a class="more" href={mine.url} target="_blank" rel="noopener">{t.follow.main}</a>}
+  <a class="more" href={theirs.url} target="_blank" rel="noopener" hreflang={other(lang)}>{t.follow.other}</a>
+</p>

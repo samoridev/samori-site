@@ -2,6 +2,8 @@
 // Home page, design 6. The idea of the whole page: yellow means "a person decides here".
 // Order: the offer with the approval card, who is behind it, one post's journey, the services with their proof, the latest news,
 // the two running systems, how a project goes, cost and ownership, notes, contact.
+// Telegram: the news section ends with both channels (components/Follow.astro); the engine card links the channel
+// of the page's language.
 import { Image } from 'astro:assets';
 import Site from '../layouts/Site.astro';
 import '../styles/parts.css';
@@ -11,6 +13,7 @@ import Statement from '../components/home/Statement.astro';
 import Journey from '../components/home/Journey.astro';
 import ServiceShow from '../components/home/ServiceShow.astro';
 import ContactForm from '../components/ContactForm.astro';
+import Follow from '../components/Follow.astro';
 import PostRows from '../components/PostRows.astro';
 import ProcessBar from '../components/ProcessBar.astro';
 import Reach from '../components/Reach.astro';
@@ -33,6 +36,7 @@ const svc = await services(lang);
 const stories = (await news(lang)).slice(0, 5);
 const [lead, ...rest] = stories;
 const notes = (await posts(lang)).slice(0, SITE.homePosts);
+const channel = lang === 'en' ? SITE.telegramEn : SITE.telegram;
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
@@ -43,7 +47,7 @@ const jsonld = {
   description: copy.description,
   address: { '@type': 'PostalAddress', addressLocality: 'New York', addressRegion: 'NY', addressCountry: 'US' },
   knowsLanguage: ['en', 'fa'],
-  sameAs: [SITE.telegram.url],
+  sameAs: [SITE.telegram.url, SITE.telegramEn.url],
 };
 ---
 <Site lang={lang} title={copy.title} description={copy.description} path="/" jsonld={jsonld}>
@@ -96,6 +100,7 @@ const jsonld = {
           </a>
           <ul class="stories">{rest.map((p) => <StoryRow lang={lang} story={p} />)}</ul>
         </div>
+        <Follow lang={lang} />
       </div>
     </section>
   )}
@@ -108,7 +113,7 @@ const jsonld = {
           <h3>{w.work.engine.name}</h3>
           <p>{w.work.engine.text}</p>
           <Stages lang={lang} />
-          <p class="links"><a class="more" href={href(lang, '/work/content-engine/')}>{w.work.engine.more}</a><a class="more" href={SITE.telegram.url} target="_blank" rel="noopener">{w.work.engine.link}</a></p>
+          <p class="links"><a class="more" href={href(lang, '/work/content-engine/')}>{w.work.engine.more}</a><a class="more" href={channel.url} target="_blank" rel="noopener">{w.work.engine.link}</a></p>
         </article>
         <article class="self rise">
           <h3 dir="ltr">{w.work.site.name}</h3>

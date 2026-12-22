@@ -1,12 +1,12 @@
 ---
 title: "Content Engine"
-summary: "An AI pipeline that researches, writes, illustrates and publishes a daily Persian tech channel, with every post approved from my phone."
+summary: "An AI pipeline that researches, writes, illustrates and publishes a daily tech channel in Persian and in English, with every post approved from my phone."
 status: live
 year: 2026
 role: "Design and build"
 stack: ["n8n", "PostgreSQL", "OpenRouter", "Claude Haiku", "Telegram Bot API"]
 order: 1
-link: "https://t.me/tech_pulse_fa"
+link: "https://t.me/tech_pulse_en"
 linkLabel: "See the channel"
 ---
 ## The problem
@@ -20,6 +20,7 @@ A good news channel takes hours a day: reading sources, deciding what matters, w
 - Makes a matching image, or uses the article's own photo, and sends me a card in Telegram.
 - I approve, edit, reject or ask for a new image with one tap. Approved posts go out at the scheduled times.
 - Every rejection reason and every edit is stored, and the engine adjusts its guidance to them.
+- Since December 20, 2026, every post also gets an English version for the English edition. Both are on the same card, so one tap approves both, and the English post goes out at a US hour.
 
 ## How it is built
 
@@ -31,4 +32,4 @@ The model is the easy part. The work is in the details around it. A photo captio
 
 ## Result
 
-The channel, [نبض تکنولوژی](https://t.me/tech_pulse_fa), publishes on schedule. My part is reading a card and tapping a button; the reading, writing and design happen before I see it.
+The channel, [نبض تکنولوژی](https://t.me/tech_pulse_fa), publishes on schedule, and so does its English edition, [Tech Pulse](https://t.me/tech_pulse_en). My part is reading a card and tapping a button; the reading, writing and design happen before I see it.

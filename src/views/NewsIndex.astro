@@ -1,9 +1,11 @@
 ---
 // The news list: the latest story large on the green opening, then rows with a picture, a title and one line.
+// On the first page the opening also links both Telegram channels (components/Follow.astro).
 import { Image } from 'astro:assets';
 import Site from '../layouts/Site.astro';
 import '../styles/parts.css';
 import '../styles/pages.css';
+import Follow from '../components/Follow.astro';
 import Opening from '../components/Opening.astro';
 import Pager from '../components/Pager.astro';
 import StoryRow from '../components/StoryRow.astro';
@@ -33,7 +35,7 @@ const jsonld = {
 <Site lang={lang} title={n === 1 ? copy.title : `${copy.title} · ${t.page(n)}`} description={copy.description}
       path={path} alternates={n === 1 ? undefined : { [lang]: href(lang, path) }} jsonld={jsonld}>
   <Opening heading={copy.heading} intro={n === 1 ? copy.intro : t.page(n)}>
-    {n === 1 && <a slot="side" class="more" href={SITE.telegram.url} target="_blank" rel="noopener">{t.news.channel}</a>}
+    {n === 1 && <Follow slot="side" lang={lang} />}
     {lead && (
       <a class="front" href={href(lang, `/news/${newsSlug(lead)}/`)}>
         {lead.data.image
