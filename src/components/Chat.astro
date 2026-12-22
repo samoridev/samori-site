@@ -5,12 +5,16 @@
 // words, links and addresses inside a Persian line are isolated so the word order never scrambles.
 // When the assistant cannot help, the answer comes with `handoff` and the chat shows my Telegram and email.
 // On a phone the window fills the screen and follows the on-screen keyboard.
+// The 🙂 button beside the text box opens a small tray of emojis (EMOJI below); a tap puts one where the cursor is.
 import { UI, type Lang } from '../i18n/ui';
 import { SITE } from '../site.config';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = UI[lang].chat;
+// the emoji tray: 8 a row
+const EMOJI = ['🙂', '😊', '😂', '😍', '🤔', '😅', '😮', '😢', '👍', '👎', '👏', '🙏', '👋', '🤝', '💪', '👌',
+  '❤️', '🔥', '✨', '🎉', '✅', '❌', '💡', '🚀', '💰', '📱', '💻', '🎨', '📩', '⏰', '⭐', '🤖'];
 const strings = JSON.stringify({ hello: c.hello, typing: c.typing, error: c.error, limit: c.limit, tg: c.handoffTg, mail: c.handoffMail });
 const contact = JSON.stringify({ tg: SITE.owner.url, mail: 'mailto:' + SITE.email });
 ---
@@ -35,6 +39,12 @@ const contact = JSON.stringify({ tg: SITE.owner.url, mail: 'mailto:' + SITE.emai
       {c.suggestions.map((s) => <button type="button">{s}</button>)}
     </div>
     <form class="chat-form">
+      <button type="button" class="chat-emoji-toggle" aria-label={c.emoji} title={c.emoji} aria-expanded="false" aria-controls="chat-emoji">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.2 14.2s1.4 2 3.8 2 3.8-2 3.8-2"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>
+      </button>
+      <div id="chat-emoji" class="chat-emoji" role="group" aria-label={c.emoji} hidden>
+        {EMOJI.map((e) => <button type="button">{e}</button>)}
+      </div>
       <label class="visually-hidden" for="chat-input">{c.placeholder}</label>
       <textarea id="chat-input" rows="1" maxlength="800" placeholder={c.placeholder} autocomplete="off" enterkeyhint="send" dir="auto"></textarea>
       <button type="submit">{c.send}</button>
@@ -81,6 +91,8 @@ const contact = JSON.stringify({ tg: SITE.owner.url, mail: 'mailto:' + SITE.emai
     const input = form.querySelector('textarea')!;
     const sendBtn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
     const suggest = root.querySelector<HTMLElement>('.chat-suggest')!;
+    const emojiBtn = form.querySelector<HTMLButtonElement>('.chat-emoji-toggle')!;
+    const tray = form.querySelector<HTMLElement>('.chat-emoji')!;
     const KEY = 'samori-chat-v2';
     let busy = false;
     let state: State = load();
@@ -90,7 +102,12 @@ const contact = JSON.stringify({ tg: SITE.owner.url, mail: 'mailto:' + SITE.emai
         const v = JSON.parse(sessionStorage.getItem(KEY) || 'null');
         if (v && typeof v.session === 'string' && Array.isArray(v.messages)) return v;
       } catch { /* a broken or blocked storage starts a fresh chat */ }
-      return { session: crypto.randomUUID(), messages: [] };
+      return { session: newId(), messages: [] };
+    }
+    // older phones (iOS before 15.4) have no crypto.randomUUID; without this the whole chat would not start
+    function newId() {
+      return typeof crypto.randomUUID === 'function' ? crypto.randomUUID()
+        : Date.now().toString(36) + '-' + Array.from(crypto.getRandomValues(new Uint32Array(3)), (n) => n.toString(36)).join('');
     }
     function save() {
       state.messages = state.messages.slice(-24);
@@ -184,7 +201,13 @@ const contact = JSON.stringify({ tg: SITE.owner.url, mail: 'mailto:' + SITE.emai
     vv?.addEventListener('resize', fit);
     vv?.addEventListener('scroll', fit);
 
+    function emojis(yes: boolean) {
+      tray.hidden = !yes;
+      emojiBtn.setAttribute('aria-expanded', String(yes));
+    }
+
     function open(yes: boolean) {
+      emojis(false);
       panel.hidden = !yes;
       toggle.setAttribute('aria-expanded', String(yes));
       root.classList.toggle('is-open', yes);
@@ -243,18 +266,38 @@ const contact = JSON.stringify({ tg: SITE.owner.url, mail: 'mailto:' + SITE.emai
     toggle.addEventListener('click', () => open(panel.hidden));
     root.querySelector('.chat-close')!.addEventListener('click', () => { open(false); toggle.focus(); });
     root.querySelector('.chat-clear')!.addEventListener('click', () => {
-      state = { session: crypto.randomUUID(), messages: [] };
+      state = { session: newId(), messages: [] };
       save();
       render();
       input.focus();
     });
-    root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { open(false); toggle.focus(); } });
+    root.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || panel.hidden) return;
+      if (!tray.hidden) { emojis(false); emojiBtn.focus(); return; } // the first Escape only closes the emoji tray
+      open(false); toggle.focus();
+    });
+    // the emoji tray: stays open for several taps, closes on a tap anywhere else or when the message is sent
+    emojiBtn.addEventListener('click', () => emojis(tray.hidden));
+    tray.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button');
+      if (!b) return;
+      const emoji = b.textContent!.trim();
+      if (input.value.length + emoji.length > input.maxLength) return;
+      input.setRangeText(emoji, input.selectionStart, input.selectionEnd, 'end');
+      input.dispatchEvent(new Event('input')); // the box grows if needed
+      if (!small.matches) input.focus(); // on a phone the keyboard would cover the tray
+    });
+    document.addEventListener('click', (e) => {
+      const t = e.target as Node;
+      if (!tray.hidden && !tray.contains(t) && !emojiBtn.contains(t)) emojis(false);
+    });
     suggest.addEventListener('click', (e) => {
       const b = (e.target as HTMLElement).closest('button');
       if (b) ask(b.textContent!.trim());
     });
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      emojis(false);
       const text = input.value.trim();
       input.value = '';
       input.style.height = '';
