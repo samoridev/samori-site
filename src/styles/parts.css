@@ -129,10 +129,12 @@ html[lang='fa'] .turn-words > p { font-size: 1.0938rem; }
 html[lang='fa'] .turn-row > div { font-size: 1.0938rem; }
 .sheet { padding: clamp(1.2rem, 2.8vw, 2.6rem); border-radius: var(--r); background: var(--white); }
 
-/* blocks below the first screen rise a little as they come in (browsers with scroll timelines; the others just show them) */
+/* blocks below the first screen rise a little as they come in (browsers with scroll timelines; the others just show them).
+   Since 2026-12-22 also the service blocks, a project's pictures and next link, and a story's key points. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .rise, .stories li, .process li, .qa, .ask, .notes li, .sheet { animation: in both linear; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    .rise, .stories li, .process li, .qa, .ask, .notes li, .sheet,
+    .offer, .case-shots, .case-next, .points { animation: in both linear; animation-timeline: view(); animation-range: entry 0% entry 55%; }
   }
 }
 @keyframes in { from { opacity: .001; transform: translateY(34px); } }

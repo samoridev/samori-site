@@ -1,6 +1,8 @@
 ---
 // Page frame of design 6 (green and yellow), used by every page: head tags, header, footer and the assistant.
 // `ink` is for a page that opens on yellow (contact): the header is dark there instead of white.
+// Share picture (og:image): the page's own picture when it has one (news photo, writing cover), otherwise its share
+// card made at build time (lib/share.ts), otherwise public/og-default.png.
 import '@fontsource-variable/familjen-grotesk';
 import '@fontsource-variable/estedad';
 import '../styles/site.css';
@@ -8,6 +10,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import Chat from '../components/Chat.astro';
 import { SITE } from '../site.config';
+import { cardFor } from '../lib/share';
 import { LANG_META, href, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -25,12 +28,12 @@ interface Props {
   ink?: boolean;
 }
 
-const { lang, title, description, path, image = '/og-default.png', type = 'website', noindex = false, jsonld, published, ink = false } = Astro.props;
+const { lang, title, description, path, image, type = 'website', noindex = false, jsonld, published, ink = false } = Astro.props;
 const alternates = Astro.props.alternates ?? { en: href('en', path), fa: href('fa', path) };
 const meta = LANG_META[lang];
 const canonical = new URL(href(lang, path), SITE.url).href;
 const fullTitle = title.includes(SITE.name) ? title : `${title} — ${SITE.name}`;
-const ogImage = new URL(image, SITE.url).href;
+const ogImage = new URL(image ?? (await cardFor(lang, path)) ?? '/og-default.png', SITE.url).href;
 const otherUrl = lang === 'en' ? alternates.fa : alternates.en;
 ---
 <!doctype html>
