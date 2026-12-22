@@ -1,0 +1,6 @@
+# How to report a security problem on samori.tech (RFC 9116). Renew "Expires" before it passes (once a year).
+Contact: mailto:samoridev@gmail.com
+Contact: https://samori.tech/contact/
+Expires: 2027-12-22T00:00:00.000Z
+Preferred-Languages: en, fa
+Canonical: https://samori.tech/.well-known/security.txt
