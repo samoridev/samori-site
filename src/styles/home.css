@@ -90,7 +90,8 @@ html[lang='fa'] .me-text { font-weight: 600; font-size: clamp(1.28rem, 2.35vw, 2
 .me-side dl { display: grid; gap: 1rem; }
 .me-side dt { color: var(--quiet); font-size: .9688rem; }
 .me-side dd { font-weight: 600; font-size: 1.125rem; }
-.me-photo { grid-row: 1 / 3; inline-size: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r); }
+/* the face sits low in src/assets/me.jpg (hair at 24%, chin at 87%): 50% 90% puts it in the middle of a 4:5 frame */
+.me-photo { grid-row: 1 / 3; inline-size: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 90%; border-radius: var(--r); }
 .me-grid.has-photo { grid-template-columns: minmax(0, .9fr) minmax(0, 2fr); }
 .has-photo .me-side { grid-column: 2; }
 .has-photo .me-side dl { grid-auto-flow: column; gap: 2.5rem; }
@@ -299,9 +300,9 @@ html[lang='fa'] .self p:not(.links) { font-size: 1.0625rem; }
   .key { flex: 1; padding-inline: .6rem; }
   .key-yes { flex: 1.4; }
   .me-side dl { grid-auto-flow: row; gap: .9rem; }
-  /* with the photo (phone): one column, the photo first (square, full width up to 440px), then the words, then the facts */
+  /* with the photo (phone): one column, the photo first (4:5, centred, up to 320px wide), then the words, then the facts */
   .me-grid.has-photo { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
-  .me-photo { grid-row: auto; justify-self: center; inline-size: 100%; max-inline-size: 440px; aspect-ratio: 1; object-position: 50% 30%; }
+  .me-photo { grid-row: auto; justify-self: center; inline-size: min(100%, 320px); }
   .has-photo .me-side { grid-column: auto; }
   .has-photo .me-side dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1.2rem; }
 }

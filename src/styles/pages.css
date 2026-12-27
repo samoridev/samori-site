@@ -186,7 +186,7 @@ html[lang='fa'] .story .prose { font-size: 1.125rem; line-height: 2.1; }
 .story .prose > p:first-child { font-size: clamp(1.3rem, 1.9vw, 1.65rem); line-height: 1.45; font-weight: 500; }
 html[lang='fa'] .story .prose > p:first-child { font-size: clamp(1.15rem, 1.55vw, 1.35rem); line-height: 2; font-weight: 600; }
 .story aside { display: grid; gap: 1.8rem; }
-.story aside img { inline-size: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r); }
+.story aside img { inline-size: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 90%; border-radius: var(--r); } /* face in the middle, see home.css .me-photo */
 .story dl { display: grid; gap: 1.1rem; padding: clamp(1.4rem, 2.4vw, 2.1rem); border-radius: var(--r); background: var(--mist); }
 .story dt { color: var(--quiet); }
 .story dd { font-weight: 600; font-size: 1.1875rem; }
@@ -207,7 +207,7 @@ html[lang='fa'] .now li::before { inset-block-start: 1.75rem; }
 .tools li { padding: .3rem .75rem; border-radius: 999px; background: var(--white); font-size: .9688rem; }
 @media (max-width: 900px) {
   .story aside { order: -1; }
-  .story aside img { max-inline-size: 420px; }
+  .story aside img { justify-self: center; max-inline-size: 320px; }
   .now { grid-template-columns: minmax(0, 1fr); }
   .tools-grid { grid-template-columns: 1fr 1fr; }
 }
