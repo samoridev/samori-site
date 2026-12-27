@@ -49,9 +49,11 @@ const news = defineCollection({
   }),
 });
 
+// Projects. `repo` is the public GitHub repository (if any). `shots` are real screenshots of the project, kept in
+// work/images/ and shared by both languages; they show on the project page and the first one on the work list.
 const work = defineCollection({
   loader: glob({ pattern: '{en,fa}/**/*.md', base: './src/content/work', generateId: byPath }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     summary: z.string(),
     status: z.enum(['live', 'building', 'planned']),
@@ -61,6 +63,8 @@ const work = defineCollection({
     order: z.number().default(100),
     link: z.string().url().optional(),
     linkLabel: z.string().optional(),
+    repo: z.string().url().optional(),
+    shots: z.array(z.object({ image: image(), alt: z.string() })).default([]),
     draft: z.boolean().default(false),
   }),
 });
@@ -91,6 +95,10 @@ const pages = defineCollection({
     steps: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
     faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     principles: z.array(z.string()).default([]),
+    // about page: what I am working on now (a dated list), and the tools I build with, by group
+    nowDate: z.coerce.date().optional(),
+    nowList: z.array(z.string()).default([]),
+    tools: z.array(z.object({ title: z.string(), items: z.array(z.string()) })).default([]),
   }),
 });
 

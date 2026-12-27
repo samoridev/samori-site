@@ -1,5 +1,6 @@
 ---
-// The footer on every page: brand line, page links, ways to reach me, both Telegram channels (this language first), RSS.
+// The footer on every page: brand line with my name and title, page links, ways to reach me (email, LinkedIn, GitHub,
+// support bot), the English Telegram channel only (the owner's choice, 2026-12-27: no Persian channel here), RSS.
 import { UI, href, other, type Lang } from '../i18n/ui';
 import { SITE } from '../site.config';
 
@@ -7,14 +8,13 @@ interface Props { lang: Lang; otherUrl?: string }
 const { lang, otherUrl } = Astro.props;
 const t = UI[lang];
 const year = new Date().getFullYear();
-const channels = lang === 'en'
-  ? [{ url: SITE.telegramEn.url, label: t.footer.channelEn }, { url: SITE.telegram.url, label: t.footer.channelFa }]
-  : [{ url: SITE.telegram.url, label: t.footer.channelFa }, { url: SITE.telegramEn.url, label: t.footer.channelEn }];
+const person = lang === 'fa' ? `${SITE.person.nameFa}، ${SITE.person.jobTitleFa}` : `${SITE.person.name}, ${SITE.person.jobTitle}`;
 ---
 <footer class="foot">
   <div class="wrap foot-grid">
     <div class="foot-brand">
       <img src="/brand/logo-white.png" alt="SAMORI" width="110" height="60" loading="lazy" />
+      <p class="foot-me">{person}</p>
       <p>{t.footer.blurb}</p>
     </div>
     <nav aria-label={lang === 'fa' ? 'پیوندها' : 'Links'}>
@@ -27,8 +27,10 @@ const channels = lang === 'en'
     </nav>
     <div>
       <a href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a>
+      <a href={SITE.linkedin.url} rel="me noopener" target="_blank">LinkedIn</a>
+      <a href={SITE.github.url} rel="me noopener" target="_blank">GitHub</a>
+      <a href={SITE.telegramEn.url} rel="me noopener" target="_blank" hreflang="en">{t.footer.channelEn}</a>
       <a href={SITE.support.url} rel="noopener" target="_blank">{t.footer.support}</a>
-      {channels.map((c) => <a href={c.url} rel="me noopener" target="_blank">{c.label}</a>)}
       <a href={href(lang, '/rss.xml')}>{t.footer.rss}</a>
       <a href={otherUrl ?? href(other(lang), '/')} hreflang={other(lang)} lang={other(lang)}>{t.switchTo}</a>
     </div>

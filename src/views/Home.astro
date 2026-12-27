@@ -1,7 +1,8 @@
 ---
 // Home page, design 6. The idea of the whole page: yellow means "a person decides here".
 // Order: the offer with the approval card, who is behind it, one post's journey, the services with their proof, the latest news,
-// the two running systems, how a project goes, cost and ownership, notes, contact.
+// the two running systems and the other projects (with GitHub links), how a project goes, cost and ownership, notes, contact.
+// Google data: me (Person, the same @id as on the about page) and SAMORI (ProfessionalService) as one graph.
 // Telegram: the news section ends with both channels (components/Follow.astro); the engine card links the channel
 // of the page's language.
 import { Image } from 'astro:assets';
@@ -21,7 +22,7 @@ import Stages from '../components/Stages.astro';
 import StoryRow from '../components/StoryRow.astro';
 import { UI, href, type Lang } from '../i18n/ui';
 import { bare, homeWords } from '../i18n/home';
-import { formatDate, news, newsSlug, page, posts, services } from '../lib/content';
+import { formatDate, news, newsSlug, page, posts, services, work, workSlug } from '../lib/content';
 import { SITE } from '../site.config';
 import phoneEn from '../assets/home/phone-en.jpg';
 import phoneFa from '../assets/home/phone-fa.jpg';
@@ -37,17 +38,41 @@ const stories = (await news(lang)).slice(0, 5);
 const [lead, ...rest] = stories;
 const notes = (await posts(lang)).slice(0, SITE.homePosts);
 const channel = lang === 'en' ? SITE.telegramEn : SITE.telegram;
+const others = (await work(lang)).filter((x) => !['content-engine', 'samori-tech'].includes(workSlug(x)));
+const where = { '@type': 'PostalAddress', addressLocality: 'New York', addressRegion: 'NY', addressCountry: 'US' };
 const jsonld = {
   '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: SITE.name,
-  url: SITE.url,
-  logo: `${SITE.url}/brand/logo.png`,
-  image: `${SITE.url}/og-default.png`,
-  description: copy.description,
-  address: { '@type': 'PostalAddress', addressLocality: 'New York', addressRegion: 'NY', addressCountry: 'US' },
-  knowsLanguage: ['en', 'fa'],
-  sameAs: [SITE.telegram.url, SITE.telegramEn.url],
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${SITE.url}/#person`,
+      name: SITE.person.name,
+      alternateName: SITE.person.nameFa,
+      jobTitle: SITE.person.jobTitle,
+      url: `${SITE.url}/about/`,
+      email: `mailto:${SITE.email}`,
+      address: where,
+      knowsLanguage: ['en', 'fa'],
+      worksFor: { '@id': `${SITE.url}/#samori` },
+      sameAs: [SITE.linkedin.url, SITE.github.url, SITE.telegramEn.url, SITE.telegram.url],
+    },
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${SITE.url}/#samori`,
+      name: SITE.name,
+      url: SITE.url,
+      logo: `${SITE.url}/brand/logo.png`,
+      image: `${SITE.url}/og-default.png`,
+      description: copy.description,
+      email: SITE.email,
+      address: where,
+      areaServed: 'Worldwide',
+      knowsLanguage: ['en', 'fa'],
+      employee: { '@id': `${SITE.url}/#person` },
+      sameAs: [SITE.telegramEn.url, SITE.telegram.url],
+    },
+    { '@type': 'WebSite', '@id': `${SITE.url}/#site`, url: SITE.url, name: SITE.name, inLanguage: ['en', 'fa'], publisher: { '@id': `${SITE.url}/#person` } },
+  ],
 };
 ---
 <Site lang={lang} title={copy.title} description={copy.description} path="/" jsonld={jsonld}>
@@ -122,6 +147,19 @@ const jsonld = {
           <Image src={lang === 'fa' ? phoneFa : phoneEn} alt={w.work.site.alt} widths={[300, 600]} sizes="300px" loading="lazy" />
         </article>
       </div>
+      {others.length > 0 && (
+        <div class="also">
+          <div class="head"><h3>{w.work.also}</h3><a class="more" href={href(lang, '/work/')}>{w.work.all}</a></div>
+          <ul>
+            {others.map((x) => (
+              <li class="rise">
+                <a href={href(lang, `/work/${workSlug(x)}/`)}><b><bdi>{x.data.title}</bdi></b><span>{w.work.lines[workSlug(x)] ?? x.data.summary}</span></a>
+                {x.data.repo && <a class="more" href={x.data.repo} target="_blank" rel="noopener">GitHub</a>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   </section>
 

@@ -149,6 +149,8 @@ html[lang='fa'] h3 { font-size: 1.14rem; line-height: 1.7; }
 .foot-grid { display: grid; grid-template-columns: 2fr 1fr 1.3fr; gap: 2.5rem; }
 .foot-brand img { inline-size: 104px; }
 .foot-brand p { max-inline-size: 36ch; margin-block-start: 1.2rem; }
+.foot-brand .foot-me { color: var(--on-green); font-weight: 600; }
+.foot-brand .foot-me + p { margin-block-start: .4rem; }
 .foot-grid nav, .foot-grid > div:last-child { display: grid; align-content: start; justify-items: start; gap: .2rem; }
 .foot a { padding-block: .3rem; text-decoration: none; }
 .foot a:hover { color: #fff; text-decoration: underline; text-underline-offset: .35em; }

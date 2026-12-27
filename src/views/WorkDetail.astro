@@ -1,6 +1,9 @@
 ---
-// One project: the facts on green, what it looks like, and the case study with its headings beside the text.
+// One project: the facts on green, what it looks like (real screenshots from `shots`, or the live assistant), and the
+// case study with its headings beside the text. Links: the project itself (`link`) and its GitHub repository (`repo`).
+// Google data: a CreativeWork (SoftwareSourceCode when there is a repository) made by me (SITE.person).
 import { render } from 'astro:content';
+import { Image } from 'astro:assets';
 import Site from '../layouts/Site.astro';
 import '../styles/parts.css';
 import '../styles/pages.css';
@@ -11,6 +14,7 @@ import Stages from '../components/Stages.astro';
 import { innerWords } from '../i18n/inner';
 import { UI, href, other, type Lang } from '../i18n/ui';
 import { num, work, workSlug, workTranslationOf, type Work } from '../lib/content';
+import { SITE } from '../site.config';
 
 interface Props { lang: Lang; entry: Work }
 const { lang, entry } = Astro.props;
@@ -21,12 +25,31 @@ const { Content } = await render(entry);
 const slug = workSlug(entry);
 const tr = await workTranslationOf(entry);
 const alternates = { [lang]: href(lang, `/work/${slug}/`), ...(tr ? { [other(lang)]: href(other(lang), `/work/${slug}/`) } : {}) };
-const next = (await work(lang)).find((x) => x.id !== entry.id);
+const all = await work(lang);
+const next = all[(all.findIndex((x) => x.id === entry.id) + 1) % all.length];
+const own = new URL(href(lang, `/work/${slug}/`), SITE.url).href;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': d.repo ? 'SoftwareSourceCode' : 'CreativeWork',
+  name: d.title,
+  description: d.summary,
+  url: own,
+  inLanguage: lang,
+  dateCreated: d.year,
+  ...(d.repo ? { codeRepository: d.repo } : {}),
+  ...(d.stack.length ? { keywords: d.stack.join(', ') } : {}),
+  author: { '@type': 'Person', '@id': `${SITE.url}/#person`, name: SITE.person.name, url: `${SITE.url}/about/` },
+};
 ---
-<Site lang={lang} title={d.title} description={d.summary} path={`/work/${slug}/`} alternates={alternates}>
+<Site lang={lang} title={d.title} description={d.summary} path={`/work/${slug}/`} alternates={alternates} jsonld={jsonld}>
   <article>
     <Opening heading={d.title} intro={d.summary} back={{ href: href(lang, '/work/'), label: t.back.work }}>
-      {d.link && <a slot="side" class="more" href={d.link} target="_blank" rel="noopener">{d.linkLabel ?? t.visit}</a>}
+      {(d.link || d.repo) && (
+        <p slot="side" class="links">
+          {d.link && <a class="more" href={d.link} target="_blank" rel="noopener">{d.linkLabel ?? t.visit}</a>}
+          {d.repo && <a class="more" href={d.repo} target="_blank" rel="noopener">{w.repo}</a>}
+        </p>
+      )}
       {slug === 'content-engine' && <div class="case-stages"><Stages lang={lang} /><p class="case-note">{w.stagesNote}</p></div>}
       <dl class="facts">
         <div><dt>{t.year}</dt><dd>{num(Number(d.year), lang).replace(/٬/g, '')}</dd></div>
@@ -36,6 +59,13 @@ const next = (await work(lang)).find((x) => x.id !== entry.id);
       </dl>
     </Opening>
     {slug === 'samori-tech' && <div class="wrap case-shots"><Proof lang={lang} kind="web-design" latest={[]} /></div>}
+    {slug === 'site-assistant' && <div class="wrap case-try"><h2>{w.tryIt}</h2><Proof lang={lang} kind="assistants" latest={[]} /></div>}
+    {d.shots.length > 0 && (
+      <div class="wrap case-gallery">
+        <h2 class="visually-hidden">{w.shots}</h2>
+        {d.shots.map((sh) => <figure><Image src={sh.image} alt={sh.alt} widths={[320, 640]} sizes="(max-width: 900px) 70vw, 320px" loading="lazy" /><figcaption>{sh.alt}</figcaption></figure>)}
+      </div>
+    )}
     <div class="wrap prose case-text"><Content /></div>
   </article>
   {next && (

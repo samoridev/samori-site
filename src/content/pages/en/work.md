@@ -1,6 +1,6 @@
 ---
 title: "Work"
-description: "Selected projects by SAMORI: a content engine that runs a daily Persian tech channel, and this site in English and Persian."
-heading: "Two systems you can open and look at."
-intro: "I designed and built both of them, and both run today. Open the channel, use this site, and judge for yourself."
+description: "Projects by Morteza Safaeian (SAMORI): a bilingual AI content engine, this site, a site assistant and support bot, a Persian iPhone planner and Persian voice typing for Windows."
+heading: "Five things I built. All of them run today."
+intro: "I designed and built each one myself. The content engine and this site run my own work in public, the assistant answers visitors, and the planner and Voice Typer are tools I use myself. Open them, try them, read the code."
 ---
