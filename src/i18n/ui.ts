@@ -40,7 +40,7 @@ export const UI = {
       latest: 'Latest news',
       empty: 'The first stories are on their way.',
     },
-    // components/Follow.astro: the channel of the page's language first, then the other one
+    // components/Follow.astro: English pages link only the English channel; `other` is used on Persian pages only
     follow: { main: 'Daily AI news in English on Telegram', other: 'The same news in Persian' },
     sources: 'Sources',
     onTelegram: 'Also on Telegram',
@@ -54,10 +54,9 @@ export const UI = {
     noPosts: 'Nothing here yet.',
     translation: 'Read in Persian',
     footer: {
-      blurb: 'AI automation, content engines and assistants for founders and small teams.',
+      blurb: 'n8n automations, content engines, AI assistants and websites for founders and small teams.',
       based: 'Based in New York',
-      channelEn: 'Telegram channel (English)',
-      channelFa: 'Telegram channel (Persian)',
+      channelEn: 'AI news on Telegram',
       support: 'Telegram support',
       rss: 'RSS',
       rights: 'All rights reserved.',
@@ -130,10 +129,9 @@ export const UI = {
     noPosts: 'هنوز چیزی اینجا نیست.',
     translation: 'نسخه‌ی انگلیسی',
     footer: {
-      blurb: 'اتوماسیون هوش مصنوعی، موتور تولید محتوا و دستیار هوشمند برای کسب‌وکارها و تیم‌های کوچک.',
+      blurb: 'اتوماسیون با n8n، موتور تولید محتوا، دستیار هوشمند و طراحی سایت برای کسب‌وکارها و تیم‌های کوچک.',
       based: 'مستقر در نیویورک',
-      channelFa: 'کانال تلگرام فارسی',
-      channelEn: 'کانال تلگرام انگلیسی',
+      channelEn: 'کانال خبری تلگرام (انگلیسی)',
       support: 'پشتیبانی در تلگرام',
       rss: 'RSS',
       rights: 'همه‌ی حقوق محفوظ است.',

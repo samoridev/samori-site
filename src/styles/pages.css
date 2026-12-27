@@ -85,6 +85,26 @@ html[lang='fa'] .case-words > p:not(.links, .case-note) { font-size: 1.0938rem; 
 .case-samori-tech .case-show { position: relative; }
 .case-samori-tech .twins { min-block-size: clamp(300px, 34vw, 520px); }
 .case-phone { position: absolute; inset-block-end: -1rem; inset-inline-start: 3%; inline-size: clamp(96px, 12.5vw, 176px); border-radius: 22px; box-shadow: 0 0 0 5px var(--ink), 0 24px 40px -18px rgb(10 51 38 / .7); }
+/* projects added 2026-12-27: two real phone screenshots (SAMORI Planner), the live assistant, Voice Typer's four moves */
+.case-has-shots, .case-site-assistant, .case-voice-typer { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; }
+.case-pair { display: flex; justify-content: center; gap: clamp(.8rem, 2vw, 1.6rem); }
+.case-pair img { inline-size: min(44%, 230px); block-size: auto; border-radius: 22px; box-shadow: 0 0 0 5px var(--ink), 0 24px 40px -18px rgb(10 51 38 / .6); }
+.case-pair img:nth-child(2) { margin-block-start: 2.4rem; }
+.case-voice-typer .flow li { background: var(--white); }
+.case-voice-typer .flow li:last-child { background: var(--yellow); }
+.case-site-assistant .talk { justify-items: start; }
+.open-side .links { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
+.case-try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); padding-block-start: clamp(2.5rem, 5vw, 4rem); }
+.case-try h2 { font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 1.3; }
+.case-try .talk { justify-items: start; max-inline-size: 40rem; }
+.case-gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(1rem, 3vw, 2.5rem); padding-block-start: clamp(2.5rem, 5vw, 4rem); }
+.case-gallery figure { display: grid; gap: .8rem; inline-size: min(100%, 300px); margin: 0; }
+.case-gallery img { inline-size: 100%; block-size: auto; border-radius: 26px; box-shadow: 0 0 0 5px var(--ink), 0 24px 40px -18px rgb(10 51 38 / .6); }
+.case-gallery figcaption { color: var(--quiet); font-size: .9375rem; text-align: center; }
+@media (max-width: 900px) {
+  .case-has-shots, .case-site-assistant, .case-voice-typer, .case-try { grid-template-columns: minmax(0, 1fr); }
+  .case-gallery figure { inline-size: min(78%, 300px); }
+}
 .case-stages { margin-block-start: clamp(1.8rem, 3.4vw, 3rem); }
 .case-stages .case-note { margin-block-start: .9rem; }
 @media (min-width: 901px) { .case-stages .stages { grid-template-columns: repeat(8, minmax(0, 1fr)); } .case-stages li { font-size: 1.0625rem; } }
@@ -167,6 +187,28 @@ html[lang='fa'] .story .prose > p:first-child { font-size: clamp(1.15rem, 1.55vw
 .story dl { display: grid; gap: 1.1rem; padding: clamp(1.4rem, 2.4vw, 2.1rem); border-radius: var(--r); background: var(--mist); }
 .story dt { color: var(--quiet); }
 .story dd { font-weight: 600; font-size: 1.1875rem; }
+/* about: profile links in the facts, what I am working on now (dated), and the tools by group */
+.story .me-links { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; }
+.now { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 1.5rem clamp(2.5rem, 7vw, 7rem); padding-block-end: var(--gap); }
+.now-head p { margin-block-start: .6rem; color: var(--quiet); }
+.now ul { display: grid; gap: .7rem; }
+.now li { position: relative; padding: 1.1rem 1.3rem 1.1rem 3rem; border-radius: var(--r); background: var(--white); font-size: 1.125rem; line-height: 1.5; }
+html[lang='fa'] .now li { padding: 1.1rem 3rem 1.1rem 1.3rem; font-size: 1.0625rem; line-height: 1.9; }
+.now li::before { content: ''; position: absolute; inset-inline-start: 1.3rem; inset-block-start: 1.55rem; inline-size: .6rem; block-size: .6rem; border-radius: 50%; background: var(--green-lift); }
+html[lang='fa'] .now li::before { inset-block-start: 1.75rem; }
+.tools { padding-block-end: var(--gap); }
+.tools-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.7rem, 1.1vw, 1rem); margin-block-start: clamp(1.6rem, 3vw, 2.6rem); }
+.tools-grid > div { padding: clamp(1.2rem, 1.9vw, 1.8rem); border-radius: var(--r); background: var(--mist); }
+.tools h3 { margin-block-end: 1rem; font-size: 1.1875rem; }
+.tools ul { display: flex; flex-wrap: wrap; gap: .45rem; }
+.tools li { padding: .3rem .75rem; border-radius: 999px; background: var(--white); font-size: .9688rem; }
+@media (max-width: 900px) {
+  .story aside { order: -1; }
+  .story aside img { max-inline-size: 420px; }
+  .now { grid-template-columns: minmax(0, 1fr); }
+  .tools-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) { .tools-grid { grid-template-columns: minmax(0, 1fr); } }
 .creed { padding-block-end: var(--gap); }
 .creed ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.7rem, 1.1vw, 1rem); margin-block-start: clamp(1.6rem, 3vw, 2.6rem); }
 .creed li { display: grid; align-items: end; min-block-size: clamp(140px, 15vw, 210px); padding: clamp(1.2rem, 1.9vw, 1.8rem); border-radius: var(--r); background: var(--white); font-weight: 600; font-size: 1.25rem; line-height: 1.35; text-wrap: balance; }

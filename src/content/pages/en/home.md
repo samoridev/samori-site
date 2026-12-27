@@ -1,8 +1,8 @@
 ---
-title: "SAMORI — AI automation, content engines, assistants and websites"
-description: "SAMORI designs and builds AI systems for founders and small teams: n8n automations, content engines, support assistants and websites that do real work and keep a person in the loop. Based in New York."
+title: "Morteza Safaeian, AI Automation Engineer | SAMORI"
+description: "AI automation engineer in New York. I build n8n automations, content engines, AI assistants and websites for small teams, and nothing goes out without your yes."
 heading: "AI systems that do the work and ask before they act."
-intro: "I build automations, content engines, assistants and websites for founders and small teams."
+intro: "I'm Morteza Safaeian, an AI automation engineer in New York. I build n8n automations, content engines, AI assistants and websites for founders and small teams."
 faq:
   - q: "What will it cost each month?"
     a: "You see an estimate of the monthly running cost before anything is built. Every live system also has a hard spending cap, so there are no surprise bills."

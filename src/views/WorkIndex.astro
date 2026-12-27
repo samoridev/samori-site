@@ -1,6 +1,8 @@
 ---
-// The projects. The content engine shows its stages and its latest real posts; samori.tech shows itself.
-// A project added later in the admin panel gets a plain panel with its words.
+// The projects. The content engine shows its stages and its latest real posts; samori.tech shows itself;
+// the site assistant can be asked right here; Voice Typer shows its four moves; a project with screenshots
+// (`shots`, e.g. SAMORI Planner) shows the first two. A project added later in the admin panel gets a plain panel.
+// Every project links its case study, and its GitHub repository when it has one.
 import { Image } from 'astro:assets';
 import Site from '../layouts/Site.astro';
 import '../styles/parts.css';
@@ -24,6 +26,7 @@ const copy = (await page(lang, 'work')).data;
 const items = await work(lang);
 const latest = await news(lang);
 const more: Record<string, string> = { 'content-engine': home.engine.more, 'samori-tech': home.site.more };
+const special = ['content-engine', 'samori-tech', 'site-assistant', 'voice-typer'];
 ---
 <Site lang={lang} title={copy.title} description={copy.description} path="/work/">
   <Opening heading={copy.heading} intro={copy.intro} />
@@ -31,17 +34,25 @@ const more: Record<string, string> = { 'content-engine': home.engine.more, 'samo
     {items.map((i) => {
       const key = workSlug(i);
       return (
-        <article class:list={['case', `case-${key}`, 'rise']}>
+        <article class:list={['case', `case-${key}`, i.data.shots.length > 0 && !special.includes(key) && 'case-has-shots', 'rise']}>
           <div class="case-words">
             <h2><bdi>{i.data.title}</bdi></h2>
             <p>{i.data.summary}</p>
             <p class="links">
-              <a class="more" href={href(lang, `/work/${key}/`)}>{more[key] ?? i.data.title}</a>
+              <a class="more" href={href(lang, `/work/${key}/`)}>{more[key] ?? w.read}</a>
               {i.data.link && <a class="more" href={i.data.link} target="_blank" rel="noopener">{i.data.linkLabel ?? i.data.title}</a>}
+              {i.data.repo && <a class="more" href={i.data.repo} target="_blank" rel="noopener">{w.repo}</a>}
             </p>
             {key === 'content-engine' && <><Stages lang={lang} /><p class="case-note">{w.stagesNote}</p></>}
           </div>
           {key === 'content-engine' && <div class="case-show"><h3>{w.posts}</h3><Proof lang={lang} kind="content-engines" latest={latest} /></div>}
+          {key === 'site-assistant' && <div class="case-show"><h3>{w.tryIt}</h3><Proof lang={lang} kind="assistants" latest={[]} /></div>}
+          {key === 'voice-typer' && <div class="case-show"><ol class="flow">{w.voiceFlow.map((f) => <li>{f}</li>)}</ol></div>}
+          {i.data.shots.length > 0 && !special.includes(key) && (
+            <div class="case-show case-pair">
+              {i.data.shots.slice(0, 2).map((sh) => <Image src={sh.image} alt={sh.alt} widths={[240, 480]} sizes="(max-width: 900px) 40vw, 240px" loading="lazy" />)}
+            </div>
+          )}
           {key === 'samori-tech' && (
             <div class="case-show">
               <Proof lang={lang} kind="web-design" latest={latest} />

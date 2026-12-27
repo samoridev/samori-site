@@ -34,9 +34,9 @@ export const HOME = {
       note: 'A sample with a real post, translated from Persian. Try the buttons. Nothing gets published.',
     },
     me: {
-      text: 'There is one person behind SAMORI. I talk to you, I build it, and I answer the messages. I made the first system for my own work: it reads the news, writes the post and makes the picture, but nothing goes out until I approve it on my phone. Now I build the same kind of system for other people.',
-      facts: [['Based in', 'New York'], ['Languages', 'English and Persian'], ['Who replies', 'I do, every time']],
-      more: 'More about me', photoAlt: 'The founder of SAMORI',
+      text: 'I’m Morteza, the one person behind SAMORI. I talk to you, I build it, and I answer the messages. I made the first system for my own work: it reads the news, writes the post and makes the picture, but nothing goes out until I approve it on my phone. Now I build the same kind of system for other people.',
+      facts: [['Role', 'AI Automation Engineer'], ['Based in', 'New York'], ['Languages', 'English and Persian'], ['Who replies', 'I do, every time']],
+      more: 'More about me', photoAlt: 'Morteza Safaeian, AI automation engineer, smiling at the desk',
     },
     journey: {
       title: 'When it turns yellow, a person decides.',
@@ -71,13 +71,19 @@ export const HOME = {
     },
     news: { title: 'The latest news I approved', text: 'The engine wrote these, and I said yes to each one.', more: 'All news' },
     work: {
-      title: 'Two systems that run today',
+      title: 'What I have built, running today',
       engine: {
         name: 'Content engine', text: 'It runs my Persian tech channel every day. My part is one card and one button.',
         stages: ['Research', 'Ideas', 'Writing', 'Review', 'Picture', 'My approval', 'Publishing', 'Learning'], mine: 5,
         more: 'How it was built', link: 'See the channel',
       },
       site: { name: 'samori.tech', text: 'Two languages, an assistant that answers, and no trackers. My engine files the news by itself, after my yes.', more: 'About this site', alt: 'The first screen of samori.tech on a phone' },
+      also: 'Also built and running', all: 'All projects',
+      lines: {
+        'site-assistant': 'Answers visitors here and on Telegram, and hands them to me when it should.',
+        'samori-planner': 'My Persian iPhone planner, with an AI assistant that has an undo button.',
+        'voice-typer': 'Hold a key, speak Persian, and the text is typed into any Windows app.',
+      } as Record<string, string>,
     },
     process: { title: 'How a project goes' },
     faq: { title: 'Cost, ownership and control', ask: 'Ask the site assistant anything else', placeholder: 'For example: can it work with my online shop?', send: 'Ask' },
@@ -111,9 +117,9 @@ export const HOME = {
       note: 'نمونه، با یک پست واقعی. دکمه‌ها را امتحان کنید؛ چیزی منتشر نمی‌شود.',
     },
     me: {
-      text: 'پشت SAMORI یک نفر است. خودم با شما حرف می‌زنم، خودم می‌سازم و خودم جواب پیام‌ها را می‌دهم. اولین سیستم را برای کار خودم ساختم: خبر می‌خواند، پست می‌نویسد و تصویر می‌سازد، ولی تا من روی گوشی تأیید نکنم، چیزی منتشر نمی‌شود. حالا همین نوع سیستم را برای دیگران می‌سازم.',
-      facts: [['محل کار', 'نیویورک'], ['زبان', 'فارسی و انگلیسی'], ['جواب پیام‌ها', 'همیشه خودم']],
-      more: 'بیشتر درباره‌ی من', photoAlt: 'سازنده‌ی SAMORI',
+      text: 'مرتضی هستم و پشت SAMORI فقط یک نفر است: خودم. خودم با شما حرف می‌زنم، خودم می‌سازم و خودم جواب پیام‌ها را می‌دهم. اولین سیستم را برای کار خودم ساختم: خبر می‌خواند، پست می‌نویسد و تصویر می‌سازد، ولی تا من روی گوشی تأیید نکنم، چیزی منتشر نمی‌شود. حالا همین نوع سیستم را برای دیگران می‌سازم.',
+      facts: [['کار', 'مهندس اتوماسیون هوش مصنوعی'], ['محل کار', 'نیویورک'], ['زبان', 'فارسی و انگلیسی'], ['جواب پیام‌ها', 'همیشه خودم']],
+      more: 'بیشتر درباره‌ی من', photoAlt: 'مرتضی صفائیان، مهندس اتوماسیون هوش مصنوعی، پشت میز کارش',
     },
     journey: {
       title: 'هر جا زرد شد، نوبت آدم است.',
@@ -148,13 +154,19 @@ export const HOME = {
     },
     news: { title: 'تازه‌ترین خبرهایی که تأیید کرده‌ام', text: 'موتور نوشته و من به تک‌تکشان «بله» گفته‌ام.', more: 'همه‌ی خبرها' },
     work: {
-      title: 'دو سیستمی که امروز کار می‌کنند',
+      title: 'چیزهایی که ساخته‌ام و امروز کار می‌کنند',
       engine: {
         name: 'موتور تولید محتوا', text: 'هر روز کانال تکنولوژی من را اداره می‌کند. سهم من یک کارت است و یک دکمه.',
         stages: ['پژوهش', 'ایده', 'نوشتن', 'بازبینی', 'تصویر', 'تأیید من', 'انتشار', 'یادگیری'], mine: 5,
         more: 'چطور ساخته شد', link: 'دیدن کانال',
       },
       site: { name: 'samori.tech', text: 'دو زبان، دستیاری که جواب می‌دهد و بدون هیچ ردیابی. خبرها را هم موتور خودم، بعد از «بله»ی من، در آن می‌گذارد.', more: 'درباره‌ی همین سایت', alt: 'صفحه‌ی اول samori.tech روی گوشی' },
+      also: 'ساخته‌های دیگری که کار می‌کنند', all: 'همه‌ی پروژه‌ها',
+      lines: {
+        'site-assistant': 'اینجا و در تلگرام به بازدیدکننده‌ها جواب می‌دهد و هر وقت لازم باشد آن‌ها را به من می‌سپارد.',
+        'samori-planner': 'برنامه‌ریز فارسی آیفون خودم، با دستیار هوشمندی که دکمه‌ی برگرداندن دارد.',
+        'voice-typer': 'یک دکمه را نگه دارید، فارسی حرف بزنید؛ متن در هر برنامه‌ی ویندوز تایپ می‌شود.',
+      } as Record<string, string>,
     },
     process: { title: 'یک پروژه چطور پیش می‌رود' },
     faq: { title: 'هزینه، مالکیت و کنترل', ask: 'سؤال دیگری دارید؟ از دستیار سایت بپرسید', placeholder: 'مثلاً: با فروشگاه اینترنتی من هم کار می‌کند؟', send: 'بپرس' },

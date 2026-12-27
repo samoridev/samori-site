@@ -1,5 +1,6 @@
 ---
-// Where I am now (New York time) and the direct ways to reach me. Used on the home page and the contact page.
+// Where I am now (New York time) and the direct ways to reach me: Telegram, email, LinkedIn (and the support bot on
+// the contact page). Used on the home page and the contact page.
 import { homeWords } from '../i18n/home';
 import { innerWords } from '../i18n/inner';
 import type { Lang } from '../i18n/ui';
@@ -13,6 +14,7 @@ const c = homeWords(lang).contact;
 <dl>
   <div><dt>{c.telegram}</dt><dd><a href={SITE.owner.url} target="_blank" rel="noopener" dir="ltr">{SITE.owner.handle}</a></dd></div>
   <div><dt>{c.email}</dt><dd><a href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a></dd></div>
+  <div><dt>LinkedIn</dt><dd><a href={SITE.linkedin.url} target="_blank" rel="me noopener" dir="ltr">{SITE.linkedin.handle}</a></dd></div>
   {bot && <div><dt>{innerWords(lang).contact.bot}</dt><dd><a href={SITE.support.url} target="_blank" rel="noopener" dir="ltr">{SITE.support.handle}</a></dd></div>}
 </dl>
 

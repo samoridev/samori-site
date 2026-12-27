@@ -31,7 +31,7 @@ const jsonld = {
   dateModified: (d.updated ?? d.date).toISOString(),
   inLanguage: lang,
   mainEntityOfPage: new URL(own, SITE.url).href,
-  author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', '@id': `${SITE.url}/#person`, name: SITE.person.name, url: `${SITE.url}/about/`, sameAs: [SITE.linkedin.url, SITE.github.url] },
   publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: `${SITE.url}/brand/logo.png` } },
   ...(d.cover ? { image: new URL(d.cover, SITE.url).href } : {}),
 };

@@ -43,6 +43,7 @@ const otherUrl = lang === 'en' ? alternates.fa : alternates.en;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={SITE.person.name} />
     <link rel="canonical" href={canonical} />
     {alternates.en && <link rel="alternate" hreflang="en" href={new URL(alternates.en, SITE.url).href} />}
     {alternates.fa && <link rel="alternate" hreflang="fa" href={new URL(alternates.fa, SITE.url).href} />}

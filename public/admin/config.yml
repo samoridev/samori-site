@@ -112,6 +112,8 @@ collections:
     label: Work
     label_singular: Project
     folder: src/content/work
+    media_folder: images
+    public_folder: ../images
     create: true
     i18n: true
     format: frontmatter
@@ -133,6 +135,16 @@ collections:
       - { label: Order (small numbers first), name: order, widget: number, value_type: int, default: 10, i18n: duplicate }
       - { label: Link, name: link, widget: string, required: false, i18n: duplicate }
       - { label: Link label, name: linkLabel, widget: string, required: false, i18n: true }
+      - { label: GitHub repository, name: repo, widget: string, required: false, i18n: duplicate, hint: "The public repository, e.g. https://github.com/samoridev/voice-typer" }
+      - label: Screenshots
+        name: shots
+        widget: list
+        required: false
+        i18n: true
+        hint: "Real screenshots of the project only. The pictures are shared by both languages; write the description in each."
+        fields:
+          - { label: Picture, name: image, widget: image }
+          - { label: Description, name: alt, widget: string }
       - { label: Draft (hidden from the site), name: draft, widget: boolean, default: false, required: false, i18n: duplicate }
       - { label: Case study, name: body, widget: markdown, i18n: true }
 
@@ -246,6 +258,16 @@ collections:
           - { label: Heading, name: heading, widget: string, i18n: true }
           - { label: Intro, name: intro, widget: text, required: false, i18n: true }
           - { label: Principles, name: principles, widget: list, required: false, i18n: true }
+          - { label: "Now: date of the list", name: nowDate, widget: datetime, required: false, i18n: duplicate, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+          - { label: "Now: what I am working on", name: nowList, widget: list, required: false, i18n: true }
+          - label: Tools I build with
+            name: tools
+            widget: list
+            required: false
+            i18n: true
+            fields:
+              - { label: Group, name: title, widget: string }
+              - { label: Tools, name: items, widget: list }
           - { label: Story, name: body, widget: markdown, i18n: true }
       - name: contact
         label: Contact page

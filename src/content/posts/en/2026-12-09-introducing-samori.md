@@ -2,6 +2,7 @@
 title: "Introducing SAMORI"
 description: "Why this site exists, what I build, and what you will find here."
 date: 2026-12-09T16:00:00Z
+updated: 2026-12-27T12:00:00Z
 tags: ["SAMORI"]
 ---
 SAMORI is where I build, and write about, AI systems that do real work.
@@ -19,7 +20,7 @@ This site is the home for that work, and for the work I do for others.
 
 ## What you will find here
 
-Case studies of the systems I build, notes on what works and what breaks, and real numbers where I have them. The site is in English and Persian. Soon the content engine will publish here as well, with my approval, of course.
+Case studies of the systems I build, notes on what works and what breaks, and real numbers where I have them. The site is in English and Persian. The content engine publishes here too: the [news section](/news/) fills itself, one story at a time, after my approval.
 
 ## Say hello
 
