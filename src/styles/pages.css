@@ -103,7 +103,10 @@ html[lang='fa'] .case-words > p:not(.links, .case-note) { font-size: 1.0938rem; 
 .case-gallery figcaption { color: var(--quiet); font-size: .9375rem; text-align: center; }
 @media (max-width: 900px) {
   .case-has-shots, .case-site-assistant, .case-voice-typer, .case-try { grid-template-columns: minmax(0, 1fr); }
-  .case-gallery figure { inline-size: min(78%, 300px); }
+  /* phones and tablets: the screenshots become one row to swipe through, instead of a long column */
+  .case-gallery { flex-wrap: nowrap; justify-content: start; overflow-x: auto; scroll-snap-type: x mandatory; padding-block-end: 1rem; scrollbar-width: none; }
+  .case-gallery::-webkit-scrollbar { display: none; }
+  .case-gallery figure { flex: 0 0 min(64%, 260px); scroll-snap-align: center; }
 }
 .case-stages { margin-block-start: clamp(1.8rem, 3.4vw, 3rem); }
 .case-stages .case-note { margin-block-start: .9rem; }

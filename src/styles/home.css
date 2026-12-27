@@ -239,6 +239,10 @@ html[lang='fa'] .self p:not(.links) { font-size: 1.0625rem; }
   .desk-raw { grid-template-columns: 1fr 1fr; grid-template-rows: auto; padding: 0; }
   .me-side { grid-template-columns: 1fr auto; align-items: end; inline-size: 100%; }
   .me-side dl { grid-auto-flow: column; justify-content: start; gap: 2.5rem; }
+  /* with the photo (tablet): photo beside the words, the facts below the words in two columns */
+  .me-grid.has-photo { grid-template-columns: minmax(0, .8fr) minmax(0, 2fr); align-items: start; }
+  .has-photo .me-side { grid-template-columns: minmax(0, 1fr); }
+  .has-photo .me-side dl { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.6rem; }
 }
 @media (max-width: 900px) {
   .stage-in { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; gap: 1.2rem; padding-block-start: 5.6rem; }
@@ -295,6 +299,11 @@ html[lang='fa'] .self p:not(.links) { font-size: 1.0625rem; }
   .key { flex: 1; padding-inline: .6rem; }
   .key-yes { flex: 1.4; }
   .me-side dl { grid-auto-flow: row; gap: .9rem; }
+  /* with the photo (phone): one column, the photo first and not too tall, then the words, then the facts */
+  .me-grid.has-photo { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .me-photo { grid-row: auto; inline-size: min(100%, 300px); aspect-ratio: 1; object-position: 50% 30%; }
+  .has-photo .me-side { grid-column: auto; }
+  .has-photo .me-side dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1.2rem; }
 }
 /* without script every service shows its proof */
 @media (scripting: none) {
