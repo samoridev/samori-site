@@ -299,9 +299,9 @@ html[lang='fa'] .self p:not(.links) { font-size: 1.0625rem; }
   .key { flex: 1; padding-inline: .6rem; }
   .key-yes { flex: 1.4; }
   .me-side dl { grid-auto-flow: row; gap: .9rem; }
-  /* with the photo (phone): one column, the photo first and not too tall, then the words, then the facts */
+  /* with the photo (phone): one column, the photo first (square, full width up to 440px), then the words, then the facts */
   .me-grid.has-photo { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
-  .me-photo { grid-row: auto; inline-size: min(100%, 300px); aspect-ratio: 1; object-position: 50% 30%; }
+  .me-photo { grid-row: auto; justify-self: center; inline-size: 100%; max-inline-size: 440px; aspect-ratio: 1; object-position: 50% 30%; }
   .has-photo .me-side { grid-column: auto; }
   .has-photo .me-side dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1.2rem; }
 }

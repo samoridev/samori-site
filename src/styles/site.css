@@ -125,7 +125,15 @@ html[lang='fa'] h3 { font-size: 1.14rem; line-height: 1.7; }
   [dir='rtl'] .brand { margin-right: 0; margin-left: auto; }
   .top-menu { display: block; }
   .top-bar { gap: .4rem; }
-  .top.is-small .top-bar { padding-inline: 1.2rem .55rem; }
+  /* phones and tablets: once the page scrolls, the bar sits flush on the top edge, edge to edge and solid, so no
+     text shows above it or through it (a floating see-through pill looked like text lying on the logo, 2026-12-27) */
+  .top { inset-block-start: 0; padding-block-start: 10px; transition: padding-block-start .3s var(--ease); }
+  .top.is-small { padding-block-start: 0; }
+  .top.is-small .top-bar {
+    max-inline-size: none; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad) calc(var(--pad) - .45rem);
+    border-radius: 0 0 22px 22px; background: rgb(10 51 38); box-shadow: 0 14px 30px -20px rgb(4 22 16 / .8);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
 }
 
 /* ---------- moving between pages ----------
