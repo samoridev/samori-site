@@ -1,4 +1,4 @@
-/* Parts that more than one page of design 6 uses: section heads, the yellow call, the process bar, questions, notes,
+/* Parts that more than one page uses (design 6, turned into tiles for design 8 on 2026-12-31): section heads, the lime call, the process bar, questions, notes,
    story rows, and the proofs of the five services. home.css and pages.css hold what belongs to one page only. */
 
 .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 3rem; margin-block-end: clamp(2rem, 4vw, 3.4rem); }
@@ -6,24 +6,31 @@
 time { color: var(--quiet); font-size: .9688rem; }
 .links { display: flex; flex-wrap: wrap; gap: .4rem 2rem; }
 
-/* ---------- opening band of the inner pages ---------- */
-.open {
-  position: relative; padding-block: clamp(124px, 11.5vw, 172px) clamp(2.2rem, 4.2vw, 3.8rem); color: var(--on-green);
-  border-radius: 0 0 clamp(28px, 3.4vw, 48px) clamp(28px, 3.4vw, 48px);
-  background: radial-gradient(90% 90% at 82% 0%, #1c6149 0%, transparent 70%), var(--green);
+/* ---------- design 8: blocks that are tiles of the page width, with the same edges as the home page's tiles ---------- */
+:is(.open, .turn-call, .turn-open, .process, .case-text) {
+  inline-size: min(calc(100% - 2 * var(--pad)), calc(1440px - 2 * var(--pad))); margin-inline: auto; border-radius: 22px;
 }
-[dir='rtl'] .open { background: radial-gradient(90% 90% at 18% 0%, #1c6149 0%, transparent 70%), var(--green); }
+:is(.open, .turn-call, .turn-open, .process) > .wrap, .case-text { padding-inline: clamp(1.3rem, 3.2vw, 3.2rem); }
+
+/* ---------- opening tile of the inner pages (design 8: a black tile under the header, as on the home page) ---------- */
+.open {
+  position: relative; margin-block-start: 92px; padding-block: clamp(1.8rem, 3.6vw, 3.6rem); color: var(--on-brand);
+  background: radial-gradient(70% 90% at 100% 0%, var(--glow-a), transparent 70%), radial-gradient(60% 60% at 0% 100%, var(--glow-b), transparent 70%), var(--brand);
+}
+[dir='rtl'] .open { background: radial-gradient(70% 90% at 0% 0%, var(--glow-a), transparent 70%), radial-gradient(60% 60% at 100% 100%, var(--glow-b), transparent 70%), var(--brand); }
+.open .more { color: var(--human); }
+.open a:not([class]) { color: inherit; } /* site.css paints plain links in the accent, which is black here */
 .open-words { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: end; }
 .open-side { display: grid; justify-items: start; gap: .9rem; }
-.open :is(.open-side p, .open-intro) { color: var(--on-green-2); font-size: clamp(1.0625rem, 1.3vw, 1.2rem); }
+.open :is(.open-side p, .open-intro) { color: var(--on-brand-2); font-size: clamp(1.0625rem, 1.3vw, 1.2rem); }
 .open time { color: inherit; }
-.back { display: inline-block; margin-block-end: 1.2rem; padding-block: .4rem; color: var(--on-green-2); text-decoration: none; }
+.back { display: inline-block; margin-block-end: 1.2rem; padding-block: .4rem; color: var(--on-brand-2); text-decoration: none; }
 .back:hover { color: #fff; text-decoration: underline; text-underline-offset: .35em; }
 
-/* ---------- the stages of the content engine; the yellow one is mine ---------- */
+/* ---------- the stages of the content engine; the lime one is mine ---------- */
 .stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
 .stages li { display: grid; place-items: center; min-block-size: clamp(56px, 6.4vw, 92px); padding: .5rem; border-radius: 20px; background: rgb(255 255 255 / .1); text-align: center; font-weight: 600; font-size: clamp(1.0625rem, 1.35vw, 1.2rem); }
-.stages .mine { background: var(--yellow); color: var(--ink); }
+.stages .mine { background: var(--human); color: var(--on-human); }
 
 /* ---------- the proofs of the five services ---------- */
 .flow { display: grid; align-content: center; gap: 1.7rem; }
@@ -31,7 +38,7 @@ time { color: var(--quiet); font-size: .9688rem; }
 .flow li:nth-child(2) { margin-inline-start: 7%; }
 .flow li:nth-child(3) { margin-inline-start: 14%; }
 .flow li:nth-child(4) { margin-inline-start: 21%; }
-.flow li + li::before { content: ''; position: absolute; inset-inline-start: 2rem; inset-block-end: 100%; inline-size: 2px; block-size: 1.7rem; background: var(--green); }
+.flow li + li::before { content: ''; position: absolute; inset-inline-start: 2rem; inset-block-end: 100%; inline-size: 2px; block-size: 1.7rem; background: var(--brand); }
 
 .feed { display: grid; align-content: start; gap: .5rem; }
 .feed a { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 1rem; align-items: center; padding: .5rem; border-radius: 18px; background: var(--white); text-decoration: none; line-height: 1.4; }
@@ -43,8 +50,8 @@ html[lang='fa'] .feed a { line-height: 1.75; }
 .talk { display: grid; grid-template-rows: 1fr; align-items: start; justify-items: end; gap: .6rem; }
 .talk p { justify-self: start; max-inline-size: 88%; margin-block-end: .8rem; padding: 1rem 1.2rem; border-radius: 20px; border-start-start-radius: 5px; background: var(--white); }
 .talk span { display: block; }
-.talk button { min-block-size: 48px; padding: .5rem 1.25rem; border: 0; border-radius: 20px; border-start-end-radius: 5px; background: var(--green); color: #fff; font-weight: 500; cursor: pointer; transition: background-color .18s; }
-.talk button:hover { background: var(--green-lift); }
+.talk button { min-block-size: 48px; padding: .5rem 1.25rem; border: 0; border-radius: 20px; border-start-end-radius: 5px; background: var(--brand); color: var(--on-brand); font-weight: 500; cursor: pointer; transition: background-color .18s; }
+.talk button:hover { background: var(--brand-lift); }
 
 .posters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; align-items: start; align-content: center; }
 .posters img { inline-size: 100%; border-radius: 16px; }
@@ -52,7 +59,7 @@ html[lang='fa'] .feed a { line-height: 1.75; }
 .posters img:nth-child(3) { margin-block-start: 5.2rem; }
 
 .twins { position: relative; }
-.twins img { position: absolute; inline-size: 84%; border-radius: 16px; box-shadow: 0 24px 44px -26px rgb(10 51 38 / .7); }
+.twins img { position: absolute; inline-size: 84%; border-radius: 16px; box-shadow: 0 24px 44px -26px rgb(23 19 58 / .7); }
 .twins img:first-child { inset-block-start: 0; inset-inline-start: 0; }
 .twins img:last-child { inset-block-end: 0; inset-inline-end: 0; }
 
@@ -65,13 +72,13 @@ html[lang='fa'] .stories a { line-height: 1.8; }
 html[lang='fa'] .stories b { font-size: 1.04rem; }
 .stories a:hover b { text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1.5px; }
 /* a story without a picture of its own */
-.cover { display: grid; place-items: center; padding: .8rem; background: var(--green); color: var(--on-green); font-weight: 600; line-height: 1.4; text-align: center; overflow: hidden; }
+.cover { display: grid; place-items: center; padding: .8rem; background: var(--brand); color: var(--on-brand); font-weight: 600; line-height: 1.4; text-align: center; overflow: hidden; }
 
 /* ---------- 7. how a project goes: the bar fills step by step ---------- */
-.process { padding-block-end: var(--gap); }
+.process { margin-block: 16px; padding-block: clamp(1.8rem, 3.4vw, 3.2rem); background: var(--white); box-shadow: var(--shadow); }
 .process ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.4rem, 2.6vw, 2.6rem); margin-block-start: clamp(1.8rem, 3.4vw, 3rem); }
 .process li { display: grid; align-content: start; gap: .5rem; }
-.process li::before { content: ''; block-size: 10px; margin-block-end: .9rem; border-radius: 999px; background: linear-gradient(var(--green), var(--green)) 0 0 / 25% 100% no-repeat var(--mist); }
+.process li::before { content: ''; block-size: 10px; margin-block-end: .9rem; border-radius: 999px; background: linear-gradient(var(--brand), var(--brand)) 0 0 / 25% 100% no-repeat var(--mist); }
 .process li:nth-child(2)::before { background-size: 50% 100%; }
 .process li:nth-child(3)::before { background-size: 75% 100%; }
 .process li:nth-child(4)::before { background-size: 100% 100%; }
@@ -93,11 +100,11 @@ html[lang='fa'] .qa p { font-size: 1.0625rem; }
 .ask label { font-weight: 600; font-size: 1.1875rem; }
 html[lang='fa'] .ask label { font-size: 1.0938rem; }
 .ask div { display: flex; gap: .4rem; padding: .4rem; border-radius: 999px; background: var(--white); }
-.ask div:focus-within { outline: 3px solid rgb(15 69 52 / .3); }
+.ask div:focus-within { outline: 3px solid rgb(35 29 82 / .3); }
 .ask input { flex: 1; padding-inline: 1.1rem; border: 0; outline: 0; background: none; font-size: 1rem; }
-.ask ::placeholder { color: #66786d; opacity: 1; }
-.ask .btn { min-block-size: 48px; background: var(--green); color: #fff; }
-.ask .btn:hover { background: var(--green-lift); }
+.ask ::placeholder { color: #6c6890; opacity: 1; }
+.ask .btn { min-block-size: 48px; background: var(--brand); color: var(--on-brand); }
+.ask .btn:hover { background: var(--brand-lift); }
 
 /* ---------- 9. notes ---------- */
 .notes { padding-block-end: var(--gap); }
@@ -113,7 +120,9 @@ html[lang='fa'] .notes h3 { font-size: 1.15rem; }
 .notes span { white-space: nowrap; }
 
 /* ---------- 10. your turn ---------- */
-.turn { padding-block: var(--gap); border-radius: clamp(28px, 3.4vw, 48px) clamp(28px, 3.4vw, 48px) 0 0; background: var(--yellow); }
+.turn { padding-block: var(--gap); border-radius: clamp(28px, 3.4vw, 48px) clamp(28px, 3.4vw, 48px) 0 0; background: var(--human); color: var(--on-human); }
+/* the end of an inner page: a decide-colour tile above the footer */
+.turn-call { margin-block: 16px clamp(3rem, 6vw, 5rem); padding-block: clamp(2rem, 4vw, 3.6rem); border-radius: 22px; }
 .turn-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: start; }
 .turn h2 { font-size: clamp(2.3rem, 4.5vw, 4.1rem); line-height: 1.05; }
 html[lang='fa'] .turn h2 { font-size: clamp(1.9rem, 3.5vw, 3.2rem); line-height: 1.45; }
@@ -121,7 +130,7 @@ html[lang='fa'] .turn h2 { font-size: clamp(1.9rem, 3.5vw, 3.2rem); line-height:
 .turn-words > p { max-inline-size: 30em; font-size: 1.1875rem; }
 html[lang='fa'] .turn-words > p { font-size: 1.0938rem; }
 .turn dl { display: grid; gap: .8rem; margin-block-start: .6rem; }
-.turn dt { color: #4a4212; }
+.turn dt { color: inherit; opacity: .78; }
 .turn dd a { font-weight: 600; font-size: 1.125rem; text-underline-offset: .25em; overflow-wrap: anywhere; }
 .turn h1 { font-size: clamp(2.3rem, 4.5vw, 4.1rem); line-height: 1.05; }
 .turn-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: center; }
@@ -165,3 +174,7 @@ html[lang='fa'] .turn-row > div { font-size: 1.0938rem; }
   .ask input { min-block-size: 48px; }
   .stages { grid-template-columns: 1fr 1fr; }
 }
+
+/* design 7: questions and answers as context cards */
+.qa { padding: clamp(1rem, 1.8vw, 1.5rem); border: 1px solid var(--line); border-inline-start: 3px solid var(--accent); border-radius: var(--r); background: var(--white); }
+.qa p { font-size: 1.0625rem; }
