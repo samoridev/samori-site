@@ -1,4 +1,4 @@
-// Words of the home page (design 6, "green and yellow") in both languages.
+// Words of the home page (design 6, "green and yellow"; the design 8 bento samples use the same words) in both languages.
 // The headline, the short intro, the three questions and the closing call come from src/content/pages/{en,fa}/home.md;
 // the four steps come from services.md. Everything shown here is real: the two posts are posts 36 and 50 of
 // t.me/tech_pulse_fa (the English texts are translations), with their real sources and times.
@@ -88,6 +88,7 @@ export const HOME = {
     process: { title: 'How a project goes' },
     faq: { title: 'Cost, ownership and control', ask: 'Ask the site assistant anything else', placeholder: 'For example: can it work with my online shop?', send: 'Ask' },
     writing: { title: 'Notes from building these', more: 'All writing' },
+    channels: 'Where the engine publishes',
     contact: {
       clock: 'It is now {time} in New York, where I am.', telegram: 'Telegram', email: 'Email',
     },
@@ -171,6 +172,7 @@ export const HOME = {
     process: { title: 'یک پروژه چطور پیش می‌رود' },
     faq: { title: 'هزینه، مالکیت و کنترل', ask: 'سؤال دیگری دارید؟ از دستیار سایت بپرسید', placeholder: 'مثلاً: با فروشگاه اینترنتی من هم کار می‌کند؟', send: 'بپرس' },
     writing: { title: 'یادداشت‌هایی از ساختن همین‌ها', more: 'همه‌ی نوشته‌ها' },
+    channels: 'جایی که موتور منتشر می‌کند',
     contact: {
       clock: 'الان در نیویورک، جایی که من هستم، ساعت {time} است.', telegram: 'تلگرام', email: 'ایمیل',
     },

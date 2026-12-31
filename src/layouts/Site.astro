@@ -1,6 +1,7 @@
 ---
-// Page frame of design 7 (indigo, warm paper and the yellow of a person's decision), used by every page: head tags, header, footer and the assistant.
+// Page frame of design 7 and the design 8 samples (bento tiles; colours by PUBLIC_LOOK, the yellow of a person's decision), used by every page: head tags, header, footer and the assistant.
 // `ink` is for a page that opens on yellow (contact): the header is dark there instead of white.
+// `paper` (the bento home page) only makes the header dark, because that page opens on paper, not on a coloured band.
 // Share picture (og:image): the page's own picture when it has one (news photo, writing cover), otherwise its share
 // card made at build time (lib/share.ts), otherwise public/og-default.png.
 import '@fontsource-variable/space-grotesk';
@@ -27,18 +28,23 @@ interface Props {
   jsonld?: Record<string, unknown>;
   published?: Date;
   ink?: boolean;
+  paper?: boolean;
 }
 
-const { lang, title, description, path, image, type = 'website', noindex = false, jsonld, published, ink = false } = Astro.props;
+const { lang, title, description, path, image, type = 'website', noindex = false, jsonld, published, ink = false, paper = false } = Astro.props;
 const alternates = Astro.props.alternates ?? { en: href('en', path), fa: href('fa', path) };
 const meta = LANG_META[lang];
 const canonical = new URL(href(lang, path), SITE.url).href;
 const fullTitle = title.includes(SITE.name) ? title : `${title} — ${SITE.name}`;
 const ogImage = new URL(image ?? (await cardFor(lang, path)) ?? '/og-default.png', SITE.url).href;
 const otherUrl = lang === 'en' ? alternates.fa : alternates.en;
+// Design 8 samples: the colour set of the build (styles/site.css, [data-look]). Set PUBLIC_LOOK=clay|night|violet before
+// `npm run build`; without it the build uses clay. The bar colour of a phone browser follows it.
+const LOOKS = { clay: '#8a2f10', night: '#1e1b4b', violet: '#231d52' } as const;
+const look = (import.meta.env.PUBLIC_LOOK in LOOKS ? import.meta.env.PUBLIC_LOOK : 'clay') as keyof typeof LOOKS;
 ---
 <!doctype html>
-<html lang={lang} dir={meta.dir}>
+<html lang={lang} dir={meta.dir} data-look={look}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
@@ -50,7 +56,7 @@ const otherUrl = lang === 'en' ? alternates.fa : alternates.en;
     {alternates.fa && <link rel="alternate" hreflang="fa" href={new URL(alternates.fa, SITE.url).href} />}
     {alternates.en && <link rel="alternate" hreflang="x-default" href={new URL(alternates.en, SITE.url).href} />}
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content={ink ? '#f6c344' : '#0f4534'} />
+    <meta name="theme-color" content={ink ? '#f6c344' : LOOKS[look]} />
     <meta name="color-scheme" content="light" />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={SITE.name} />
@@ -69,7 +75,7 @@ const otherUrl = lang === 'en' ? alternates.fa : alternates.en;
   </head>
   <body>
     <a class="skip" href="#main">{lang === 'fa' ? 'رفتن به محتوا' : 'Skip to content'}</a>
-    <SiteHeader lang={lang} path={path} otherUrl={otherUrl} ink={ink} />
+    <SiteHeader lang={lang} path={path} otherUrl={otherUrl} ink={ink || paper} />
     <main id="main">
       <slot />
     </main>

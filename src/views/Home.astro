@@ -1,29 +1,29 @@
 ---
-// Home page, design 6. The idea of the whole page: yellow means "a person decides here".
-// Order: the offer with the approval card, who is behind it, one post's journey, the services with their proof, the latest news,
-// the two running systems and the other projects (with GitHub links), how a project goes, cost and ownership, notes, contact.
+// Home page, design 8 sample (bento tiles, 2026-12-31; planned with the ui-ux-pro-max skill, style "Bento Box Grid").
+// The whole page is one grid of tiles of different sizes (styles/bento.css): 4 columns on a computer, 2 on a tablet,
+// 1 on a phone, in this order. Yellow still means "a person decides here": only the approval card tile is yellow.
+// Order: the offer and the original story, the approval card, my photo, who I am and the facts, what I have built
+// (engine, this site, the other projects), the five services and how a project goes, the latest news and the channel,
+// cost and ownership with the assistant, notes, contact.
+// The colours come from the build (PUBLIC_LOOK, see layouts/Site.astro). Design 6's home (Statement, Journey, ServiceShow,
+// home.css) is not used here but stays in the repo until the owner picks a sample.
 // Google data: me (Person, the same @id as on the about page) and SAMORI (ProfessionalService) as one graph.
-// Telegram: the news section ends with both channels (components/Follow.astro); the engine card links the channel
-// of the page's language.
 import { Image } from 'astro:assets';
 import Site from '../layouts/Site.astro';
 import '../styles/parts.css';
-import '../styles/home.css';
+import '../styles/bento.css';
 import ApprovalCard from '../components/home/ApprovalCard.astro';
-import Statement from '../components/home/Statement.astro';
-import Journey from '../components/home/Journey.astro';
-import ServiceShow from '../components/home/ServiceShow.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Follow from '../components/Follow.astro';
 import PostRows from '../components/PostRows.astro';
-import ProcessBar from '../components/ProcessBar.astro';
 import Reach from '../components/Reach.astro';
 import Stages from '../components/Stages.astro';
 import StoryRow from '../components/StoryRow.astro';
 import { UI, href, type Lang } from '../i18n/ui';
 import { bare, homeWords } from '../i18n/home';
-import { formatDate, news, newsSlug, page, posts, services, work, workSlug } from '../lib/content';
+import { fileOf, formatDate, news, newsSlug, page, posts, services, work, workSlug } from '../lib/content';
 import { SITE } from '../site.config';
+import me from '../assets/me.jpg';
 import phoneEn from '../assets/home/phone-en.jpg';
 import phoneFa from '../assets/home/phone-fa.jpg';
 
@@ -33,12 +33,15 @@ const t = UI[lang];
 const w = homeWords(lang);
 const copy = (await page(lang, 'home')).data;
 const steps = (await page(lang, 'services')).data.steps;
-const svc = await services(lang);
-const stories = (await news(lang)).slice(0, 5);
+const list = w.services.list;
+type Key = keyof typeof list;
+const svc = (await services(lang)).filter((i) => fileOf(i.id) in list).map((i) => ({ title: i.data.title, ...list[fileOf(i.id) as Key] }));
+const stories = (await news(lang)).slice(0, 4);
 const [lead, ...rest] = stories;
 const notes = (await posts(lang)).slice(0, SITE.homePosts);
 const channel = lang === 'en' ? SITE.telegramEn : SITE.telegram;
 const others = (await work(lang)).filter((x) => !['content-engine', 'samori-tech'].includes(workSlug(x)));
+const num = (n: number) => n.toLocaleString(lang === 'fa' ? 'fa-IR' : 'en-US', { minimumIntegerDigits: 2 });
 const where = { '@type': 'PostalAddress', addressLocality: 'New York', addressRegion: 'NY', addressCountry: 'US' };
 const jsonld = {
   '@context': 'https://schema.org',
@@ -75,126 +78,133 @@ const jsonld = {
   ],
 };
 ---
-<Site lang={lang} title={copy.title} description={copy.description} path="/" jsonld={jsonld}>
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-words">
-        <h1>{bare(copy.heading)}</h1>
-        <div class="hero-side">
-          <p>{copy.intro}</p>
-          <a class="btn" href="#contact">{bare(copy.cta?.button ?? t.start)}</a>
-        </div>
+<Site lang={lang} title={copy.title} description={copy.description} path="/" jsonld={jsonld} paper>
+  <div class="wrap bento">
+    <!-- the offer, and the story the engine started from -->
+    <section class="tile t-hero" aria-labelledby="hero-h">
+      <div class="hero-in">
+        <p class="kicker">{lang === 'fa' ? SITE.person.nameFa : SITE.person.name} · <bdi>{w.me.facts[0][1]}</bdi></p>
+        <h1 id="hero-h">{bare(copy.heading)}</h1>
+        <p class="hero-intro">{copy.intro}</p>
+        <a class="btn" href="#contact">{bare(copy.cta?.button ?? t.start)}</a>
       </div>
-      <div class="desk">
-        <div class="desk-raw">
-          <div class="raw">
-            <h2>{w.raw.label}</h2>
-            <a href={w.raw.url} target="_blank" rel="noopener" lang="en" dir="ltr">{w.raw.title}</a>
-            <p>{w.raw.from}</p>
-          </div>
-          {lead && (
-            <a class="fresh" href={href(lang, `/news/${newsSlug(lead)}/`)}>
-              {lead.data.image && <Image src={lead.data.image} alt="" width={144} height={144} loading="eager" />}
-              <span><span>{w.latest}</span><b>{lead.data.title}</b><time datetime={lead.data.date.toISOString()}>{formatDate(lead.data.date, lang)}</time></span>
-            </a>
-          )}
-        </div>
-        <div class="desk-out" data-turn="draft">
-          <h2>{w.card.heading}<span class="typing" aria-hidden="true"><i></i><i></i><i></i></span></h2>
-          <ApprovalCard lang={lang} />
-        </div>
-      </div>
-      <p class="desk-note">{w.card.note}</p>
-    </div>
-  </section>
-
-  <Statement lang={lang} />
-  <Journey lang={lang} />
-  <ServiceShow lang={lang} items={svc} latest={stories} />
-
-  {lead && (
-    <section class="news">
-      <div class="wrap">
-        <div class="head"><div><h2>{w.news.title}</h2><p>{w.news.text}</p></div><a class="more" href={href(lang, '/news/')}>{w.news.more}</a></div>
-        <div class="news-grid">
-          <a class="lead rise" href={href(lang, `/news/${newsSlug(lead)}/`)}>
-            {lead.data.image && <Image src={lead.data.image} alt={lead.data.imageAlt ?? ''} widths={[640, 1000, 1400]} sizes="(max-width: 900px) 92vw, 760px" loading="lazy" />}
-            <h3>{lead.data.title}</h3>
-            <p>{lead.data.description}</p>
-            <time datetime={lead.data.date.toISOString()}>{formatDate(lead.data.date, lang)}</time>
-          </a>
-          <ul class="stories">{rest.map((p) => <StoryRow lang={lang} story={p} />)}</ul>
-        </div>
-        <Follow lang={lang} />
+      <div class="raw">
+        <span>{w.raw.label}</span>
+        <a href={w.raw.url} target="_blank" rel="noopener" lang="en" dir="ltr">{w.raw.title}</a>
+        <small>{w.raw.from}</small>
+        <span class="raw-arrow" aria-hidden="true">→</span>
       </div>
     </section>
-  )}
 
-  <section class="work">
-    <div class="wrap">
-      <h2>{w.work.title}</h2>
-      <div class="work-grid">
-        <article class="engine rise">
-          <h3>{w.work.engine.name}</h3>
-          <p>{w.work.engine.text}</p>
-          <Stages lang={lang} />
-          <p class="links"><a class="more" href={href(lang, '/work/content-engine/')}>{w.work.engine.more}</a><a class="more" href={channel.url} target="_blank" rel="noopener">{w.work.engine.link}</a></p>
-        </article>
-        <article class="self rise">
-          <h3 dir="ltr">{w.work.site.name}</h3>
-          <p>{w.work.site.text}</p>
-          <p class="links"><a class="more" href={href(lang, '/work/samori-tech/')}>{w.work.site.more}</a></p>
-          <Image src={lang === 'fa' ? phoneFa : phoneEn} alt={w.work.site.alt} widths={[300, 600]} sizes="300px" loading="lazy" />
-        </article>
-      </div>
-      {others.length > 0 && (
-        <div class="also">
-          <div class="head"><h3>{w.work.also}</h3><a class="more" href={href(lang, '/work/')}>{w.work.all}</a></div>
-          <ul>
-            {others.map((x) => (
-              <li class="rise">
-                <a href={href(lang, `/work/${workSlug(x)}/`)}><b><bdi>{x.data.title}</bdi></b><span>{w.work.lines[workSlug(x)] ?? x.data.summary}</span></a>
-                {x.data.repo && <a class="more" href={x.data.repo} target="_blank" rel="noopener">GitHub</a>}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </div>
-  </section>
+    <!-- the post it wrote: yellow while a person has to decide -->
+    <section class="tile t-turn" data-turn="draft" aria-labelledby="card-h">
+      <h2 id="card-h">{w.card.heading}<span class="typing" aria-hidden="true"><i></i><i></i><i></i></span></h2>
+      <ApprovalCard lang={lang} />
+      <p class="turn-note">{w.card.note}</p>
+    </section>
 
-  <ProcessBar title={w.process.title} steps={steps} />
+    <figure class="tile t-photo"><Image src={me} alt={w.me.photoAlt} widths={[360, 640]} sizes="(max-width: 700px) 92vw, 330px" loading="eager" /></figure>
 
-  <section class="faq">
-    <div class="wrap faq-grid">
-      <h2>{w.faq.title}</h2>
+    <section class="tile t-me" aria-label={w.me.more}><p>{w.me.text}</p></section>
+    <section class="tile t-facts" aria-label={w.me.more}>
+      <dl>{w.me.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <a class="more" href={href(lang, '/about/')}>{w.me.more}</a>
+    </section>
+
+    <!-- what I have built -->
+    <article class="tile t-engine">
+      <h2 class="kicker">{w.work.title}</h2>
+      <h3>{w.work.engine.name}</h3>
+      <p>{w.work.engine.text}</p>
+      <Stages lang={lang} />
+      <p class="links"><a class="more" href={href(lang, '/work/content-engine/')}>{w.work.engine.more}</a><a class="more" href={channel.url} target="_blank" rel="noopener">{w.work.engine.link}</a></p>
+    </article>
+    <article class="tile t-site">
       <div>
-        {copy.faq.map((f) => <div class="qa"><h3>{f.q}</h3><p>{f.a}</p></div>)}
-        <form class="ask" data-ask-form>
-          <label for="ask-home">{w.faq.ask}</label>
-          <div><input id="ask-home" type="text" maxlength="400" autocomplete="off" enterkeyhint="send" placeholder={w.faq.placeholder} /><button class="btn" type="submit">{w.faq.send}</button></div>
-        </form>
+        <h3 dir="ltr">{w.work.site.name}</h3>
+        <p>{w.work.site.text}</p>
+        <a class="more" href={href(lang, '/work/samori-tech/')}>{w.work.site.more}</a>
       </div>
+      <Image src={lang === 'fa' ? phoneFa : phoneEn} alt={w.work.site.alt} widths={[260, 520]} sizes="220px" loading="lazy" />
+    </article>
+    {others.length > 0 && (
+      <div class="tile t-also">
+        <h3>{w.work.also}</h3>
+        <a class="more" href={href(lang, '/work/')}>{w.work.all}</a>
+      </div>
+    )}
+    {others.slice(0, 3).map((x) => (
+      <article class="tile t-proj">
+        <a href={href(lang, `/work/${workSlug(x)}/`)}><b><bdi>{x.data.title}</bdi></b><span>{w.work.lines[workSlug(x)] ?? x.data.summary}</span></a>
+        {x.data.repo && <a class="more" href={x.data.repo} target="_blank" rel="noopener">GitHub</a>}
+      </article>
+    ))}
+
+    <!-- what I build for others, and how a project goes -->
+    <div class="tile t-svc-head">
+      <h2>{w.services.title}</h2>
+      <a class="more" href={href(lang, '/services/')}>{w.services.more}</a>
     </div>
-  </section>
-
-  {notes.length > 0 && (
-    <section class="notes">
-      <div class="wrap">
-        <div class="head"><h2>{w.writing.title}</h2><a class="more" href={href(lang, '/writing/')}>{w.writing.more}</a></div>
-        <PostRows lang={lang} posts={notes} />
-      </div>
+    {svc.map((s, n) => (
+      <article class="tile t-svc">
+        <span class="num" aria-hidden="true">{num(n + 1)}</span>
+        <h3>{s.title}</h3>
+        <p>{s.line}</p>
+      </article>
+    ))}
+    <section class="tile t-process" aria-labelledby="process-h">
+      <h2 id="process-h">{w.process.title}</h2>
+      <ol>{steps.map((s, n) => <li><span class="num" aria-hidden="true">{num(n + 1)}</span><h3>{bare(s.title)}</h3><p>{s.text}</p></li>)}</ol>
     </section>
-  )}
 
-  <section class="turn" id="contact">
-    <div class="wrap turn-grid">
+    <!-- the latest news I approved -->
+    {lead && (
+      <section class="tile t-lead" aria-labelledby="news-h">
+        <div class="tile-head"><h2 id="news-h" class="kicker">{w.news.title}</h2></div>
+        <a href={href(lang, `/news/${newsSlug(lead)}/`)}>
+          {lead.data.image && <Image src={lead.data.image} alt={lead.data.imageAlt ?? ''} widths={[640, 1000]} sizes="(max-width: 1000px) 92vw, 680px" loading="lazy" />}
+          <h3>{lead.data.title}</h3>
+          <p>{lead.data.description}</p>
+          <time datetime={lead.data.date.toISOString()}>{formatDate(lead.data.date, lang)}</time>
+        </a>
+      </section>
+    )}
+    {rest.length > 0 && (
+      <section class="tile t-stories" aria-label={w.news.title}>
+        <p class="stories-note">{w.news.text}</p>
+        <ul class="stories">{rest.map((p) => <StoryRow lang={lang} story={p} />)}</ul>
+        <a class="more" href={href(lang, '/news/')}>{w.news.more}</a>
+      </section>
+    )}
+    <section class="tile t-follow" aria-labelledby="follow-h">
+      <h2 id="follow-h" class="kicker">{w.channels}</h2>
+      <Follow lang={lang} />
+    </section>
+
+    <!-- cost, ownership and control, then notes -->
+    <section class="tile t-faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">{w.faq.title}</h2>
+      {copy.faq.map((f) => <div class="qa"><h3>{f.q}</h3><p>{f.a}</p></div>)}
+      <form class="ask" data-ask-form>
+        <label for="ask-home">{w.faq.ask}</label>
+        <div><input id="ask-home" type="text" maxlength="400" autocomplete="off" enterkeyhint="send" placeholder={w.faq.placeholder} /><button class="btn" type="submit">{w.faq.send}</button></div>
+      </form>
+    </section>
+    {notes.length > 0 && (
+      <section class="tile t-notes notes" aria-labelledby="notes-h">
+        <div class="tile-head"><h2 id="notes-h">{w.writing.title}</h2><a class="more" href={href(lang, '/writing/')}>{w.writing.more}</a></div>
+        <PostRows lang={lang} posts={notes} />
+      </section>
+    )}
+
+    <!-- contact -->
+    <section class="tile t-contact turn" id="contact" aria-labelledby="contact-h">
       <div class="turn-words">
-        <h2>{bare(copy.cta?.title ?? t.start)}</h2>
+        <h2 id="contact-h">{bare(copy.cta?.title ?? t.start)}</h2>
         <p>{copy.cta?.text}</p>
         <Reach lang={lang} />
       </div>
       <div class="sheet"><ContactForm lang={lang} /></div>
-    </div>
-  </section>
+    </section>
+  </div>
 </Site>

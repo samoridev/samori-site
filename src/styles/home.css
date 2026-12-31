@@ -324,5 +324,5 @@ html[lang='fa'] .self p:not(.links) { font-size: 1.0625rem; }
 :is([data-turn='published'], [data-turn='rejected']) .typing { display: none; }
 @media (prefers-reduced-motion: reduce) { .typing i { animation: none; opacity: .6; } }
 /* context cards: the work and news blocks on light ground get a violet edge on their start side */
-.lead, .self, .also li { border-inline-start: 3px solid var(--violet); padding-inline-start: clamp(1rem, 1.6vw, 1.4rem); }
+.lead, .self, .also li { border-inline-start: 3px solid var(--accent); padding-inline-start: clamp(1rem, 1.6vw, 1.4rem); }
 .self { box-shadow: var(--shadow); }

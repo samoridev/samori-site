@@ -167,5 +167,5 @@ html[lang='fa'] .turn-row > div { font-size: 1.0938rem; }
 }
 
 /* design 7: questions and answers as context cards */
-.qa { padding: clamp(1rem, 1.8vw, 1.5rem); border: 1px solid var(--line); border-inline-start: 3px solid var(--violet); border-radius: var(--r); background: var(--white); }
+.qa { padding: clamp(1rem, 1.8vw, 1.5rem); border: 1px solid var(--line); border-inline-start: 3px solid var(--accent); border-radius: var(--r); background: var(--white); }
 .qa p { font-size: 1.0625rem; }
