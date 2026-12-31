@@ -1,0 +1,363 @@
+---
+// Design 9, sample D ("Attio"), branch redesign-9 only: the home page laid out the way attio.com is, at the owner's
+// request (2026-12-31: "take Attio, its layout and colours"). Only the layout ideas, the black-white-grey palette and
+// open fonts are borrowed: every word, picture, date and link is SAMORI's own and real.
+// Order, like Attio: centred offer + the engine's real card in an app window, a strip of the tools it runs on, a
+// sticky step list that walks one real post from story to channel as you scroll, the engine's stages as a node
+// diagram, a dark band (one rule, five services, what is running), a quote that fills in as you read, me, cost and
+// control, the latest posts, the channels, and a dark closing band with the contact form.
+// Blue (--human) only marks where a person decides: step 4, my approval node, the Publish key.
+// Motion: CSS for reveals; one small script marks the step in view, moves the phone tab strip and fills the quote.
+// With "reduce motion" everything shows at once. Styles: styles/home9.css. Ticks and the clock are small SVGs: the
+// characters ✓ and ⏱ would make the browser fetch Inter's 156 KB symbol file.
+import { Image } from 'astro:assets';
+import '@fontsource-variable/inter/opsz.css';
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/markazi-text';
+import Site from '../layouts/Site.astro';
+import '../styles/home9.css';
+import ContactForm from '../components/ContactForm.astro';
+import Reach from '../components/Reach.astro';
+import { href, type Lang } from '../i18n/ui';
+import { bare, homeWords } from '../i18n/home';
+import { fileOf, formatDate, news, newsSlug, page, services, work, workSlug } from '../lib/content';
+import { SITE } from '../site.config';
+import me from '../assets/me.jpg';
+import made from '../content/news/images/claude-prompt-tweaks-less-robotic-text.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const w = homeWords(lang);
+const j = w.journey;
+const copy = (await page(lang, 'home')).data;
+const list = w.services.list;
+type Key = keyof typeof list;
+const svc = (await services(lang)).filter((i) => fileOf(i.id) in list).map((i) => ({ key: fileOf(i.id) as Key, title: i.data.title, ...list[fileOf(i.id) as Key] }));
+const stories = (await news(lang)).slice(0, 3);
+const latest = stories[0];
+const others = (await work(lang)).filter((x) => !['content-engine', 'samori-tech'].includes(workSlug(x))).slice(0, 3);
+const name = lang === 'fa' ? SITE.person.nameFa : SITE.person.name;
+const job = lang === 'fa' ? SITE.person.jobTitleFa : SITE.person.jobTitle;
+
+const L = {
+  en: {
+    title: 'Sample D', latest: 'New on the channel', see: 'See how it works',
+    tools: 'What it runs on',
+    app: 'Engine bot', chats: [['Engine bot', 'A post is waiting for you'], ['Tech Pulse', 'Persian channel'], ['Tech Pulse EN', 'English channel']],
+    ready: 'A new post is ready. Nothing goes out without your yes.', today: 'Today',
+    example: 'Example: the card my engine sent me for post 50 of the channel.',
+    howPill: 'How it works', howH: 'One real post, from the story to the channel.', howG: 'It finds, writes and draws by itself. Then it stops and asks me.',
+    nav: ['Finds a story', 'Writes the post', 'Makes the picture', 'Asks me', 'Publishes'],
+    found: 'New story found', translated: 'Translated from Persian', reviewed: 'Read its own draft again', made: 'Picture ready',
+    waiting: 'Waiting for me', posted: 'Published · 7 p.m. Tehran', views: 'Tech Pulse',
+    flowPill: 'Under the hood', flowH: 'Eight stages, one button.', flowG: 'Everything runs by itself, except the one step that is mine.', trigger: 'On a schedule',
+    ruleSmall: 'One rule in everything I build', rule: 'A person decides.',
+    workH: 'What I have built,', workG: 'running today.',
+    quote: 'It reads the news, writes the post and makes the picture, but nothing goes out until I approve it on my phone.',
+    who: 'Who builds it', faqPill: 'Cost and control',
+    newsPill: 'From the channel', followH: 'Daily AI news on Telegram.', followG: 'In Persian and in English.', fa: 'Persian channel', en: 'English channel',
+    talk: 'Message me on Telegram',
+  },
+  fa: {
+    title: 'نمونه D', latest: 'تازه در کانال', see: 'ببینید چطور کار می‌کند',
+    tools: 'روی این‌ها کار می‌کند',
+    app: 'ربات موتور', chats: [['ربات موتور', 'یک پست منتظر شماست'], ['نبض تکنولوژی', 'کانال فارسی'], ['Tech Pulse EN', 'کانال انگلیسی']],
+    ready: 'یک پست تازه آماده است. بدون «بله»ی شما چیزی منتشر نمی‌شود.', today: 'امروز',
+    example: 'نمونه: کارتی که موتورم برای پست ۵۰ کانال برایم فرستاد.',
+    howPill: 'چطور کار می‌کند', howH: 'یک پست واقعی، از خبر تا کانال.', howG: 'خودش پیدا می‌کند، می‌نویسد و تصویر می‌سازد. بعد می‌ایستد و از من می‌پرسد.',
+    nav: ['خبر را پیدا می‌کند', 'پست را می‌نویسد', 'تصویر را می‌سازد', 'از من می‌پرسد', 'منتشر می‌کند'],
+    found: 'خبر تازه پیدا شد', translated: '', reviewed: 'پیش‌نویس خودش را دوباره خواند', made: 'تصویر آماده شد',
+    waiting: 'منتظر من', posted: 'منتشر شد · ۷ عصر به وقت تهران', views: 'نبض تکنولوژی',
+    flowPill: 'پشت صحنه', flowH: 'هشت مرحله، یک دکمه.', flowG: 'همه‌چیز خودکار است، جز همان یک مرحله که مال من است.', trigger: 'طبق برنامه',
+    ruleSmall: 'یک قانون در هر چیزی که می‌سازم', rule: 'تصمیم با آدم است.',
+    workH: 'چیزهایی که ساخته‌ام', workG: 'و امروز کار می‌کنند.',
+    quote: 'خبر می‌خواند، پست می‌نویسد و تصویر می‌سازد، ولی تا من روی گوشی تأیید نکنم، چیزی منتشر نمی‌شود.',
+    who: 'چه کسی می‌سازد', faqPill: 'هزینه و کنترل',
+    newsPill: 'از کانال', followH: 'خبرهای روز هوش مصنوعی در تلگرام.', followG: 'به فارسی و انگلیسی.', fa: 'کانال فارسی', en: 'کانال انگلیسی',
+    talk: 'پیام در تلگرام',
+  },
+}[lang];
+
+const tools = ['n8n', 'PostgreSQL', 'OpenRouter', 'Telegram', 'Astro', 'Supabase', 'GitHub Actions', 'Coolify'];
+const words = L.quote.split(' ');
+const stages = w.work.engine.stages;
+const mine = w.work.engine.mine;
+// one-colour line icons for the five services, drawn here (24 x 24, stroke only)
+const icons: Record<string, string> = {
+  automation: 'M4 7h11l-3-3M20 17H9l3 3',
+  'content-engines': 'M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5',
+  assistants: 'M4 5h16v11H9l-5 4z M8 10h8',
+  visuals: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5M15 9.5a1 1 0 1 0 .01 0',
+  'web-design': 'M3 4h18v16H3zM3 8h18M6 6h.01M8.5 6h.01',
+};
+---
+<Site lang={lang} title={`${L.title} · ${copy.title}`} description={copy.description} path="/lab/d/" noindex paper>
+  <div class="d9">
+
+    <!-- 1 · the offer, and the engine's real card in an app window -->
+    <section class="d9-hero" aria-labelledby="d9-h1">
+      <div class="d9-hero-in">
+        {latest && <a class="d9-tag" href={href(lang, `/news/${newsSlug(latest)}/`)}><span>{L.latest}</span><bdi>{latest.data.title}</bdi><span aria-hidden="true" class="d9-arrow">›</span></a>}
+        <h1 id="d9-h1">{bare(copy.heading)}</h1>
+        <p class="d9-lede">{copy.intro}</p>
+        <p class="d9-acts">
+          <a class="d9-btn d9-btn-light" href="#how">{L.see}</a>
+          <a class="d9-btn" href="#contact">{bare(copy.cta?.button ?? '')}</a>
+        </p>
+      </div>
+      <div class="d9-app-wrap">
+        <p class="d9-note">{L.example}</p>
+        <div class="d9-app" role="img" aria-label={L.example}>
+          <div class="d9-app-bar"><i></i><i></i><i></i><span>{L.app}</span></div>
+          <div class="d9-app-body">
+            <aside class="d9-app-side" aria-hidden="true">
+              {L.chats.map(([n, s], k) => <div class:list={['d9-chat', k === 0 && 'is-on']}><b>{n}</b><span>{s}</span></div>)}
+            </aside>
+            <div class="d9-app-main" aria-hidden="true">
+              <p class="d9-day">{L.today}</p>
+              <p class="d9-msg">{L.ready}</p>
+              <div class="d9-card">
+                <Image src={made} alt="" widths={[480, 760]} sizes="(max-width: 900px) 80vw, 420px" loading="eager" />
+                <div class="d9-card-text">
+                  <p class="d9-card-who"><b>{w.card.channel}</b><span>{w.card.draft}</span></p>
+                  <p class="d9-card-title">{j.title2}</p>
+                  <p class="d9-card-body">{j.body}</p>
+                </div>
+                <div class="d9-keys"><span class="d9-k d9-k-yes">{w.card.publish}</span><span class="d9-k">{w.card.edit}</span><span class="d9-k">{w.card.reject}</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · what it runs on -->
+    <section class="d9-tools" aria-label={L.tools}>
+      <p class="d9-tools-cap">{L.tools}</p>
+      <ul class="d9-frame d9-tools-grid" dir="ltr">{tools.map((x) => <li>{x}</li>)}</ul>
+    </section>
+
+    <!-- 3 · one real post, step by step: the list on the side follows the scroll -->
+    <section class="d9-how" id="how" aria-labelledby="d9-how-h">
+      <div class="d9-frame">
+        <header class="d9-head">
+          <span class="d9-pill">{L.howPill}</span>
+          <h2 id="d9-how-h">{L.howH} <span>{L.howG}</span></h2>
+        </header>
+        <div class="d9-how-grid">
+          <nav class="d9-how-nav" aria-label={L.howPill} data-steps-nav>
+            <ol>{L.nav.map((n, k) => <li><a href={`#step-${k + 1}`} data-nav={k + 1} class:list={[k === 0 && 'is-on', k === 3 && 'is-human']}>{n}</a></li>)}</ol>
+          </nav>
+          <ol class="d9-steps">
+            {j.steps.map(([h, p], k) => (
+              <li class:list={['d9-step', k === 3 && 'is-human']} id={`step-${k + 1}`} data-step={k + 1}>
+                <div class="d9-canvas">
+                  {k === 0 && (
+                    <div class="d9-piece d9-src">
+                      <span class="d9-mini">{L.found}</span>
+                      <a href={j.rawUrl} lang="en" dir="ltr">{j.rawTitle}</a>
+                      <span class="d9-mini">{j.rawFrom}</span>
+                    </div>
+                  )}
+                  {k === 1 && (
+                    <div class="d9-piece d9-draft">
+                      <p class="d9-card-who"><b>{w.card.channel}</b><span>{w.card.draft}</span></p>
+                      <p class="d9-card-title">{j.title2}</p>
+                      <p class="d9-card-body">{j.body}</p>
+                      {L.translated && <p class="d9-mini">{L.translated}</p>}
+                      <p class="d9-check"><svg class="d9-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" /></svg>{L.reviewed}</p>
+                    </div>
+                  )}
+                  {k === 2 && (
+                    <div class="d9-piece d9-pic">
+                      <Image src={made} alt={j.alt} widths={[480, 760]} sizes="(max-width: 900px) 80vw, 440px" loading="lazy" />
+                      <p class="d9-mini"><svg class="d9-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" /></svg>{L.made}</p>
+                    </div>
+                  )}
+                  {k === 3 && (
+                    <div class="d9-piece d9-ask">
+                      <span class="d9-wait">{L.waiting}</span>
+                      <p class="d9-card-title">{j.title2}</p>
+                      <div class="d9-keys"><span class="d9-k d9-k-yes">{w.card.publish}</span><span class="d9-k">{w.card.edit}</span><span class="d9-k">{w.card.reject}</span></div>
+                    </div>
+                  )}
+                  {k === 4 && (
+                    <div class="d9-piece d9-post">
+                      <p class="d9-card-who"><b>{L.views}</b><span>{j.done}</span></p>
+                      <Image src={made} alt="" widths={[480, 760]} sizes="(max-width: 900px) 80vw, 420px" loading="lazy" />
+                      <p class="d9-card-title">{j.title2}</p>
+                      <a class="d9-link" href={j.postUrl}>{j.see} <span aria-hidden="true" class="d9-arrow">›</span></a>
+                    </div>
+                  )}
+                </div>
+                <h3 class="d9-step-text"><b>{h}.</b> <span>{p}</span></h3>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · the engine's stages as a node diagram -->
+    <section class="d9-flow" aria-labelledby="d9-flow-h">
+      <div class="d9-frame">
+        <header class="d9-head">
+          <span class="d9-pill">{L.flowPill}</span>
+          <h2 id="d9-flow-h">{L.flowH} <span>{L.flowG}</span></h2>
+        </header>
+        <ol class="d9-nodes d9-rise">
+          <li class="d9-node is-trigger"><svg class="d9-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 0 .01 0M8 5v3.2l2 1.3" /></svg>{L.trigger}</li>
+          {stages.map((s, k) => <li class:list={['d9-node', k === mine && 'is-human']}><span class="d9-mini">{(k + 1).toLocaleString(lang === 'fa' ? 'fa-IR' : 'en-US')}</span>{s}</li>)}
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5 · the dark band: one rule, five services, what is running -->
+    <section class="d9-dark" aria-labelledby="d9-rule">
+      <div class="d9-rule-wrap">
+        <p class="d9-rule-small">{L.ruleSmall}</p>
+        <h2 id="d9-rule" class="d9-rule">{L.rule}</h2>
+        <div class="d9-arc" aria-hidden="true"></div>
+      </div>
+      <div class="d9-frame d9-dark-frame">
+        <ul class="d9-svc">
+          {svc.map((s) => (
+            <li class="d9-rise">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[s.key]} /></svg>
+              <h3>{s.title}</h3>
+              <p>{s.line}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="d9-more"><a class="d9-link" href={href(lang, '/services/')}>{w.services.more} <span aria-hidden="true" class="d9-arrow">›</span></a></p>
+        <header class="d9-head d9-head-dark">
+          <h2>{L.workH} <span>{L.workG}</span></h2>
+        </header>
+        <div class="d9-work">
+          <a class="d9-work-big d9-rise" href={href(lang, '/work/content-engine/')}><b>{w.work.engine.name}</b><span>{w.work.engine.text}</span><em>{w.work.engine.more} <span aria-hidden="true" class="d9-arrow">›</span></em></a>
+          <a class="d9-work-big d9-rise" href={href(lang, '/work/samori-tech/')}><b>{w.work.site.name}</b><span>{w.work.site.text}</span><em>{w.work.site.more} <span aria-hidden="true" class="d9-arrow">›</span></em></a>
+          {others.map((x) => <a class="d9-work-small d9-rise" href={href(lang, `/work/${workSlug(x)}/`)}><b><bdi>{x.data.title}</bdi></b><span>{w.work.lines[workSlug(x)] ?? x.data.summary}</span></a>)}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · a quote that fills in as you read it -->
+    <section class="d9-quote" aria-label={name}>
+      <blockquote data-quote>
+        <p>{lang === 'fa' ? '«' : '“'}{words.map((x, k) => <span class="d9-w">{x}{k < words.length - 1 ? ' ' : ''}</span>)}{lang === 'fa' ? '»' : '”'}</p>
+        <footer><b>{name}</b><span>{job}</span></footer>
+      </blockquote>
+    </section>
+
+    <!-- 7 · me -->
+    <section class="d9-me" aria-labelledby="d9-me-h">
+      <div class="d9-frame d9-me-in">
+        <figure class="d9-photo d9-rise"><Image src={me} alt={w.me.photoAlt} widths={[400, 720]} sizes="(max-width: 900px) 80vw, 420px" loading="lazy" /></figure>
+        <div class="d9-me-text">
+          <h2 id="d9-me-h">{L.who}</h2>
+          <p>{w.me.text}</p>
+          <dl class="d9-facts">{w.me.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          <a class="d9-btn d9-btn-light" href={href(lang, '/about/')}>{w.me.more}</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 · cost, ownership and control -->
+    <section class="d9-faq" aria-labelledby="d9-faq-h">
+      <div class="d9-frame">
+        <header class="d9-head">
+          <span class="d9-pill">{L.faqPill}</span>
+          <h2 id="d9-faq-h">{w.faq.title}</h2>
+        </header>
+        <ul class="d9-cells">{(copy.faq ?? []).slice(0, 3).map((f: { q: string; a: string }) => <li class="d9-rise"><b>{f.q}</b> <span>{f.a}</span></li>)}</ul>
+      </div>
+    </section>
+
+    <!-- 9 · the latest posts, like a changelog -->
+    <section class="d9-news" aria-labelledby="d9-news-h">
+      <div class="d9-frame">
+        <header class="d9-head d9-head-row">
+          <div>
+            <span class="d9-pill">{L.newsPill}</span>
+            <h2 id="d9-news-h">{w.news.title} <span>{w.news.text}</span></h2>
+          </div>
+          <a class="d9-btn d9-btn-light" href={href(lang, '/news/')}>{w.news.more}</a>
+        </header>
+        <ul class="d9-news-list">
+          {stories.map((s) => (
+            <li class="d9-rise"><a href={href(lang, `/news/${newsSlug(s)}/`)}>
+              <time datetime={s.data.date.toISOString()}>{formatDate(s.data.date, lang)}</time>
+              <b>{s.data.title}</b>
+              {s.data.image && <Image src={s.data.image} alt={s.data.imageAlt ?? ''} widths={[400, 700]} sizes="(max-width: 900px) 90vw, 380px" loading="lazy" />}
+            </a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- 10 · the channels -->
+    <section class="d9-follow" aria-labelledby="d9-follow-h">
+      <div class="d9-frame d9-follow-in">
+        <h2 id="d9-follow-h">{L.followH} <span>{L.followG}</span></h2>
+        <p class="d9-acts">
+          <a class="d9-btn d9-btn-light" href={SITE.telegram.url} hreflang="fa">{L.fa}</a>
+          <a class="d9-btn" href={SITE.telegramEn.url} hreflang="en">{L.en}</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- 11 · the dark closing band, with the form -->
+    <section class="d9-end" id="contact" aria-labelledby="d9-end-h">
+      <div class="d9-end-in">
+        <h2 id="d9-end-h">{copy.cta?.title}</h2>
+        <p>{copy.cta?.text}</p>
+        <p class="d9-acts"><a class="d9-btn d9-btn-light" href={SITE.owner.url}>{L.talk}</a></p>
+      </div>
+      <div class="d9-end-grid">
+        <div class="d9-end-reach"><Reach lang={lang} /></div>
+        <div class="d9-sheet"><ContactForm lang={lang} /></div>
+      </div>
+    </section>
+  </div>
+</Site>
+
+<script>
+  // The step in the middle of the screen lights its name in the list (on a phone, a strip of tabs under the header,
+  // scrolled sideways to keep it in view). The quote's words darken one by one as it crosses the screen.
+  // With "reduce motion" none of this runs and the page shows everything at once.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const steps = [...document.querySelectorAll<HTMLElement>('[data-step]')];
+  const links = [...document.querySelectorAll<HTMLElement>('[data-nav]')];
+  const nav = document.querySelector<HTMLElement>('[data-steps-nav]');
+  if (!still && steps.length && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('d9-js');
+    const io = new IntersectionObserver((list) => {
+      for (const e of list) {
+        if (!e.isIntersecting) continue;
+        const n = (e.target as HTMLElement).dataset.step;
+        for (const s of steps) s.classList.toggle('is-on', s.dataset.step === n);
+        for (const a of links) {
+          const on = a.dataset.nav === n;
+          a.classList.toggle('is-on', on);
+          if (on && nav && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+        }
+      }
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    for (const s of steps) io.observe(s);
+  }
+  const quote = document.querySelector<HTMLElement>('[data-quote]');
+  if (!still && quote) {
+    const ws = [...quote.querySelectorAll<HTMLElement>('.d9-w')];
+    document.documentElement.classList.add('d9-js');
+    let busy = false;
+    const fill = () => {
+      busy = false;
+      const r = quote.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (innerHeight * 0.5)));
+      const n = Math.round(p * ws.length);
+      ws.forEach((x, k) => x.classList.toggle('is-on', k < n));
+    };
+    addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(fill); } }, { passive: true });
+    fill();
+  }
+</script>
