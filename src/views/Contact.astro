@@ -1,5 +1,6 @@
 ---
-// Contact opens on a lime tile: here the visitor decides. The form, the direct ways, and what happens after a message.
+// Contact opens on a dark band (design 9): the heading, the direct ways and the form on a white sheet; then what
+// happens after a message.
 import { render } from 'astro:content';
 import Site from '../layouts/Site.astro';
 import '../styles/parts.css';
@@ -17,7 +18,7 @@ const copy = await page(lang, 'contact');
 const { Content } = await render(copy);
 ---
 <Site lang={lang} title={copy.data.title} description={copy.data.description} path="/contact/" ink>
-  <section class="turn turn-open">
+  <section class="turn turn-open dark">
     <div class="wrap turn-grid">
       <div class="turn-words">
         <h1>{bare(copy.data.heading)}</h1>

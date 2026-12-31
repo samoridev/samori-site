@@ -1,6 +1,7 @@
 ---
-// Header: dark words on the paper above the first tile, then gathers into a small floating black bar while the page
-// scrolls. `ink` gives the dark words; since design 8 every page passes it (layouts/Site.astro).
+// Header (design 9): a plain white bar, 64px, that stays at the top with a thin line under it (styles in site.css).
+// The script still marks it .is-small after 60px of scrolling (nothing uses it now) and closes the phone menu.
+// `ink` is still passed by layouts/Site.astro and changes nothing.
 import { UI, href, other, type Lang } from '../i18n/ui';
 
 interface Props { lang: Lang; path: string; otherUrl?: string; ink?: boolean }

@@ -9,7 +9,7 @@ export const INNER = {
     faq: 'Questions people ask',
     work: {
       posts: 'A few of its latest posts', other: 'Next project',
-      phoneAlt: 'The first screen of samori.tech on a phone', stagesNote: 'Everything runs by itself except the lime part. That one is me.',
+      phoneAlt: 'The first screen of samori.tech on a phone', stagesNote: 'Everything runs by itself except the blue part. That one is me.',
       read: 'How it was built', repo: 'Code on GitHub', tryIt: 'It is running on this page. Ask it something:',
       voiceFlow: ['Hold Caps Lock', 'Speak in Persian', 'Let go', 'The text appears where the cursor is, about 1–2 seconds later'],
       shots: 'Screenshots',
@@ -32,7 +32,7 @@ export const INNER = {
     faq: 'پرسش‌هایی که پیش می‌آید',
     work: {
       posts: 'چند پست تازه‌ی همین موتور', other: 'پروژه‌ی بعدی',
-      phoneAlt: 'صفحه‌ی اول samori.tech روی گوشی', stagesNote: 'همه‌چیز خودش پیش می‌رود، جز قسمت لیمویی. آن یکی کار من است.',
+      phoneAlt: 'صفحه‌ی اول samori.tech روی گوشی', stagesNote: 'همه‌چیز خودش پیش می‌رود، جز قسمت آبی. آن یکی کار من است.',
       read: 'ماجرای ساختش', repo: 'کد در GitHub', tryIt: 'همین حالا روی همین صفحه کار می‌کند. از او بپرسید:',
       voiceFlow: ['کلید Caps Lock را نگه دارید', 'فارسی حرف بزنید', 'رها کنید', 'متن حدود ۱ تا ۲ ثانیه بعد همان جایی که مکان‌نما است تایپ می‌شود'],
       shots: 'تصویرهای برنامه',
