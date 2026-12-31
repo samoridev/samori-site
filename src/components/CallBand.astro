@@ -1,5 +1,5 @@
 ---
-// The lime tile at the end of an inner page: lime always means "a person decides here", and here it is the visitor.
+// The dark band at the end of an inner page (design 9, like the closing band of attio.com): one heading and one button.
 // The words are the closing call of the home page (src/content/pages/{en,fa}/home.md, field `cta`).
 import { bare } from '../i18n/home';
 import { UI, href, type Lang } from '../i18n/ui';
@@ -9,7 +9,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const cta = (await page(lang, 'home')).data.cta;
 ---
-<section class="turn turn-call">
+<section class="turn turn-call dark">
   <div class="wrap turn-row">
     <h2>{bare(cta?.title ?? UI[lang].start)}</h2>
     <div>

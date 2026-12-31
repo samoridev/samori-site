@@ -1,11 +1,11 @@
 ---
-// Page frame of design 8 (bento tiles, black and lime; the lime marks where a person decides), used by every page: head tags, header, footer and the assistant.
-// `ink` (contact) and `paper` (home) are still accepted; since design 8 every page opens on paper and the header is
-// always the dark one.
+// Page frame of design 9 ("Attio": white, near-black ink, cool greys, thin frame lines; blue marks where a person
+// decides), used by every page: head tags, header, footer and the assistant. Fonts: Inter (with its optical sizes)
+// for English, Estedad for Persian, both served from this site.
+// `ink` and `paper` are still accepted from older pages and change nothing.
 // Share picture (og:image): the page's own picture when it has one (news photo, writing cover), otherwise its share
 // card made at build time (lib/share.ts), otherwise public/og-default.png.
-import '@fontsource-variable/space-grotesk';
-import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/inter/opsz.css';
 import '@fontsource-variable/estedad';
 import '../styles/site.css';
 import SiteHeader from '../components/SiteHeader.astro';
@@ -52,7 +52,7 @@ const otherUrl = lang === 'en' ? alternates.fa : alternates.en;
     {alternates.fa && <link rel="alternate" hreflang="fa" href={new URL(alternates.fa, SITE.url).href} />}
     {alternates.en && <link rel="alternate" hreflang="x-default" href={new URL(alternates.en, SITE.url).href} />}
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#111111" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="color-scheme" content="light" />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={SITE.name} />

@@ -29,4 +29,4 @@ Every change, from me, the admin panel or the content engine, lands on GitHub. G
 
 ## The design
 
-Black, white and lime, laid out as tiles of different sizes. Lime only ever means one thing: a person decides here. You will find it on the approval card, on the step where the engine stops and asks, and on the contact section. Everything shown is real: real posts, real dates, real links. Demos say "Example".
+White, near-black and cool greys, with thin lines that frame every section, and one blue. Blue only ever means one thing: a person decides here. You will find it on the step where the engine stops and asks me, and on the Publish key of its card. Everything shown is real: real posts, real dates, real links. Demos say "Example".

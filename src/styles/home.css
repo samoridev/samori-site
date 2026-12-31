@@ -1,23 +1,12 @@
-/* Design 9, sample D ("Attio"): views/Home9.astro, branch redesign-9 only.
+/* Home page, design 9 ("Attio"): views/Home.astro. It began as sample D on branch redesign-9 (2026-12-31).
    The look of attio.com, rebuilt from scratch: white paper, near-black ink, cool greys, thin rule lines that frame
-   every section, Inter (its display cut for headings), a dotted canvas behind the working pieces, and a dark band in
-   the middle and at the end. Headings are two-tone: the claim in ink, the explanation in grey.
+   every section, Inter, a dotted canvas behind the working pieces, and a dark band in the middle and at the end.
+   Headings are two-tone: the claim in ink, the explanation in grey. The colours, the header and the footer are in
+   site.css (shared with every page); this file holds only the home page's own parts (classes d9-*).
    Blue (--human) only marks where a person decides. Persian keeps Estedad (and Markazi Text for the quote).
    Motion: sections rise in with a CSS scroll timeline where the browser has one; html.d9-js (set by the page script)
    dims the steps that are not in view and greys the quote until it is read. Reduced motion shows everything. */
 
-html:has(.d9) {
-  --paper: #ffffff; --white: #ffffff; --mist: #f4f5f7; --ink: #1c1d1f; --quiet: #646d7a; --line: #e8e9ec;
-  --brand: #1c1d1f; --brand-deep: #101010; --brand-lift: #2e3238; --on-brand: #ffffff; --on-brand-2: #b5bdc9;
-  --accent: #1c1d1f; --accent-soft: #eef3ff; --human: #2563eb; --human-2: #1d4ed8; --on-human: #ffffff;
-  --logo-filter: brightness(0);
-  --font: 'Inter Variable', Inter, system-ui, sans-serif; --font-head: 'Inter Variable', Inter, system-ui, sans-serif;
-  --shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 4px 12px -1px rgb(0 22 62 / .06), 0 1px 3px -1px rgb(0 22 62 / .16);
-  --grey2: #858e9b;           /* the second half of two-tone headings (large text only, 3.3:1) */
-  --frame: 1200px;
-}
-html:has(.d9) body { letter-spacing: -.011em; }
-html[lang='fa']:has(.d9) body { letter-spacing: 0; }
 .d9 { font-weight: 450; }
 .d9 :is(h1, h2, h3) { font-family: var(--font-head); color: var(--ink); }
 html[lang='fa'] .d9 :is(h1, h2, h3) { font-family: var(--font-fa); }
@@ -28,25 +17,6 @@ html[lang='fa'] .d9 :is(h1, h2, h3) { font-family: var(--font-fa); }
 a:hover > .d9-arrow, a:hover .d9-arrow { transform: translateX(3px); }
 [dir='rtl'] .d9-arrow { transform: scaleX(-1); }
 [dir='rtl'] a:hover .d9-arrow { transform: scaleX(-1) translateX(3px); }
-
-/* ---------- header: a plain white bar with a rule under it ---------- */
-html:has(.d9) .top { inset-block-start: 0; block-size: 64px; margin-block-end: 0; padding-inline: var(--pad); color: var(--ink); pointer-events: auto;
-  background: rgb(255 255 255 / .88); border-block-end: 1px solid var(--line); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font-size: .9375rem; }
-html:has(.d9) .top .top-bar, html:has(.d9) .top.is-small .top-bar { max-inline-size: var(--frame); block-size: 63px; padding: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; margin-inline: auto; }
-html:has(.d9) .top .brand img { filter: brightness(0); }
-html:has(.d9) .top-nav { flex: 1; gap: 1.6rem; margin-inline-start: 1.6rem; font-weight: 500; }
-html:has(.d9) .top-nav a:not(.top-contact) { color: #3a3f47; }
-html:has(.d9) .top-nav a:not(.top-contact):is(:hover, [aria-current]) { color: var(--ink); text-decoration: none; }
-html:has(.d9) .top .top-contact, html:has(.d9) .top.is-small .top-contact { margin-inline-start: auto; padding: .5rem .9rem; border-radius: 10px; background: var(--brand); color: #fff; font-weight: 500; font-size: .875rem; }
-html:has(.d9) .top .top-contact:hover { background: var(--brand-lift); }
-html:has(.d9) .top-lang { min-block-size: 36px; padding-inline: .8rem; border-radius: 10px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .1); font-size: .875rem; font-weight: 500; }
-html:has(.d9) .top-lang:hover { background: var(--mist); text-decoration: none; }
-html:has(.d9) .top .top-menu summary { min-block-size: 40px; border-radius: 10px; background: none; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .1); font-weight: 500; }
-html:has(.d9) .top-menu nav { border-radius: 14px; box-shadow: var(--shadow), 0 24px 48px -20px rgb(0 22 62 / .3); }
-@media (max-width: 940px) {
-  html:has(.d9) .top, html:has(.d9) .top.is-small { padding-block-start: 0; }
-  html:has(.d9) .top.is-small .top-bar { margin-inline: auto; padding: 0; background: none; box-shadow: none; }
-}
 
 /* ---------- shared pieces ---------- */
 .d9-pill { display: inline-block; padding: .15rem .55rem; border-radius: 6px; background: #f1f2f4; color: #3f4650; font-size: .8125rem; font-weight: 500; }
@@ -243,7 +213,6 @@ html[lang='fa'] .d9 .d9-end h2 { font-weight: 800; line-height: 1.35; letter-spa
 .d9 .d9-end-reach dd a { color: #fff; font-weight: 500; }  /* beats main a:not([class]) */
 .d9-end-reach .clock { margin-block-end: 1.2rem; color: #b5bdc9; }
 .d9-sheet { padding: clamp(1.2rem, 3vw, 2rem); border-radius: 14px; background: #fff; color: var(--ink); }
-html:has(.d9) .foot { border-block-start: 1px solid rgb(255 255 255 / .08); }
 
 /* ---------- rising in as you scroll (browsers with scroll timelines; others show it at once) ---------- */
 @supports (animation-timeline: view()) {
