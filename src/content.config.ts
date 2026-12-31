@@ -6,6 +6,9 @@ import { z } from 'astro/zod';
 // the other folder (this is also how the admin panel at /admin/ stores them). Entry id = "en/<file name>".
 const byPath = ({ entry }: { entry: string }) => entry.replace(/\.mdx?$/, '');
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'lowercase latin letters, digits and dashes');
+// Every link field: an absolute http(s) address. z.string().url() alone also takes javascript: and data:,
+// which would run script on samori.tech when clicked (security review 2026-12-31): the build stops instead.
+const link = z.string().url().refine((u) => /^https?:\/\//i.test(u), 'an absolute http(s) address');
 
 const posts = defineCollection({
   loader: glob({ pattern: '{en,fa}/**/*.md', base: './src/content/posts', generateId: byPath }),
@@ -23,8 +26,8 @@ const posts = defineCollection({
     cover: z.string().optional(),
     coverAlt: z.string().optional(),
     source: z.enum(['manual', 'engine']).default('manual'),
-    telegram: z.string().url().optional(),
-    sources: z.array(z.object({ title: z.string(), url: z.string().url() })).default([]),
+    telegram: link.optional(),
+    sources: z.array(z.object({ title: z.string(), url: link })).default([]),
     draft: z.boolean().default(false),
   }),
 });
@@ -45,8 +48,8 @@ const news = defineCollection({
     // only our own pictures (AI-made or the owner's), never a news-agency photo
     image: image().optional(),
     imageAlt: z.string().optional(),
-    source: z.object({ name: z.string(), url: z.string().url() }).optional(),
-    telegram: z.string().url().optional(),
+    source: z.object({ name: z.string(), url: link }).optional(),
+    telegram: link.optional(),
     draft: z.boolean().default(false),
   }),
 });
@@ -65,9 +68,9 @@ const work = defineCollection({
     role: z.string().optional(),
     stack: z.array(z.string()).default([]),
     order: z.number().default(100),
-    link: z.string().url().optional(),
+    link: link.optional(),
     linkLabel: z.string().optional(),
-    repo: z.string().url().optional(),
+    repo: link.optional(),
     shots: z.array(z.object({ image: image(), alt: z.string() })).default([]),
     draft: z.boolean().default(false),
   }),
