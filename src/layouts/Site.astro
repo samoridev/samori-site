@@ -5,6 +5,7 @@
 // `ink` and `paper` are still accepted from older pages and change nothing.
 // Share picture (og:image): the page's own picture when it has one (news photo, writing cover), otherwise its share
 // card made at build time (lib/share.ts), otherwise public/og-default.png.
+// The JSON-LD block writes every "<" as \u003c, so a news title with "</script>" in it cannot end the block early.
 import '@fontsource-variable/inter/opsz.css';
 import '@fontsource-variable/estedad';
 import '../styles/site.css';
@@ -67,7 +68,7 @@ const otherUrl = lang === 'en' ? alternates.fa : alternates.en;
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} (${meta.name})`} href={href(lang, '/rss.xml')} />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+    {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld).replace(/</g, '\\u003c')} />}
   </head>
   <body>
     <a class="skip" href="#main">{lang === 'fa' ? 'رفتن به محتوا' : 'Skip to content'}</a>
