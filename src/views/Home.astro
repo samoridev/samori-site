@@ -1,12 +1,10 @@
 ---
-// Home page, design 8 sample (bento tiles, 2026-12-31; planned with the ui-ux-pro-max skill, style "Bento Box Grid").
+// Home page, design 8 (bento tiles, live 2026-12-31; planned with the ui-ux-pro-max skill, style "Bento Box Grid").
 // The whole page is one grid of tiles of different sizes (styles/bento.css): 4 columns on a computer, 2 on a tablet,
-// 1 on a phone, in this order. Yellow still means "a person decides here": only the approval card tile is yellow.
+// 1 on a phone, in this order. Lime means "a person decides here": the approval card tile and the contact tile.
 // Order: the offer and the original story, the approval card, my photo, who I am and the facts, what I have built
 // (engine, this site, the other projects), the five services and how a project goes, the latest news and the channel,
 // cost and ownership with the assistant, notes, contact.
-// The colours come from the build (PUBLIC_LOOK, see layouts/Site.astro). Design 6's home (Statement, Journey, ServiceShow,
-// home.css) is not used here but stays in the repo until the owner picks a sample.
 // Google data: me (Person, the same @id as on the about page) and SAMORI (ProfessionalService) as one graph.
 import { Image } from 'astro:assets';
 import Site from '../layouts/Site.astro';
@@ -96,7 +94,7 @@ const jsonld = {
       </div>
     </section>
 
-    <!-- the post it wrote: yellow while a person has to decide -->
+    <!-- the post it wrote: lime while a person has to decide -->
     <section class="tile t-turn" data-turn="draft" aria-labelledby="card-h">
       <h2 id="card-h">{w.card.heading}<span class="typing" aria-hidden="true"><i></i><i></i><i></i></span></h2>
       <ApprovalCard lang={lang} />

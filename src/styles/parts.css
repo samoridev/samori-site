@@ -1,4 +1,4 @@
-/* Parts that more than one page uses (design 6, turned into tiles for design 8 on 2026-12-31): section heads, the yellow call, the process bar, questions, notes,
+/* Parts that more than one page uses (design 6, turned into tiles for design 8 on 2026-12-31): section heads, the lime call, the process bar, questions, notes,
    story rows, and the proofs of the five services. home.css and pages.css hold what belongs to one page only. */
 
 .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 3rem; margin-block-end: clamp(2rem, 4vw, 3.4rem); }
@@ -27,7 +27,7 @@ time { color: var(--quiet); font-size: .9688rem; }
 .back { display: inline-block; margin-block-end: 1.2rem; padding-block: .4rem; color: var(--on-brand-2); text-decoration: none; }
 .back:hover { color: #fff; text-decoration: underline; text-underline-offset: .35em; }
 
-/* ---------- the stages of the content engine; the yellow one is mine ---------- */
+/* ---------- the stages of the content engine; the lime one is mine ---------- */
 .stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
 .stages li { display: grid; place-items: center; min-block-size: clamp(56px, 6.4vw, 92px); padding: .5rem; border-radius: 20px; background: rgb(255 255 255 / .1); text-align: center; font-weight: 600; font-size: clamp(1.0625rem, 1.35vw, 1.2rem); }
 .stages .mine { background: var(--human); color: var(--on-human); }

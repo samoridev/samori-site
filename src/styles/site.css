@@ -1,28 +1,33 @@
-/* SAMORI, design 7 (2026-12-31, planned with the ui-ux-pro-max skill: "AI-Native UI" on a "product demo" page).
-   Deep indigo and warm paper, a violet for links and buttons, and the one yellow that still always means
-   "a person decides here" (from design 6). Space Grotesk for English headings, DM Sans for English text, Estedad for Persian.
-   Context cards carry a coloured edge on their start side; the hero card is "being written" (three dots).
+/* SAMORI, design 8 (live 2026-12-31; planned with the ui-ux-pro-max skill, "Bento Box Grid").
+   Light paper, black tiles and one lime that only ever means "a person decides here" (approval card, the engine's
+   approval step, contact, the call at the end of a page, the main buttons). Space Grotesk for English headings,
+   DM Sans for English text, Estedad for Persian, all served from this site.
+   The colour round of 2026-12-31 tried 15 colour sets on branch redesign-8; the owner chose this one (m-light).
    This file is on every page (colours, type, buttons, header, footer, form, chat). parts.css holds the parts several pages
-   share, home.css the home page, pages.css the inner pages.
+   share, bento.css the home page, pages.css the inner pages.
    Logical properties everywhere, so the Persian pages mirror by themselves. No inline styles: the server's CSP forbids them. */
 
 :root {
-  --brand: #231d52;
-  --brand-deep: #17133a;
-  --brand-lift: #332a72;
-  --accent: #6d3fe0;
-  --accent-soft: #ece6fd;
-  --human: #f6c344;
-  --human-2: #ffd76a;
-  --paper: #faf8f4;
-  --mist: #efebf7;
-  --white: #fff;
-  --ink: #1b1838;
-  --quiet: #4d4a68;
-  --line: #e0dbec;
-  --on-brand: #f6f4ff;
-  --on-brand-2: #c9c1f2;
+  --paper: #efefea;      /* the page */
+  --white: #fff;         /* white tiles, cards, form fields */
+  --mist: #e4e4dc;       /* quiet panels inside tiles */
+  --ink: #0d0d0c;
+  --quiet: #50504a;
+  --line: #d8d8cf;
+  --brand: #111;         /* the black tiles, footer and dark buttons */
+  --brand-deep: #000;
+  --brand-lift: #2a2a2a;
+  --on-brand: #fff;
+  --on-brand-2: #c9c9c0;
+  --accent: #0d0d0c;     /* links on light ground */
+  --accent-soft: #ecf8c8;
+  --human: #c6f432;      /* lime: only where a person decides */
+  --human-2: #d6ff52;
+  --on-human: #141a02;
   --bad: #a3271f;
+  --glow-a: rgb(198 244 50 / .4);   /* the light in the corner of the black opening tiles */
+  --glow-b: rgb(198 244 50 / .12);
+  --logo-filter: brightness(0);     /* the white logo made black in the header */
 
   --font: 'DM Sans Variable', 'DM Sans', 'Estedad Variable', system-ui, sans-serif;
   --font-head: 'Space Grotesk Variable', 'Space Grotesk', 'Estedad Variable', system-ui, sans-serif;
@@ -32,103 +37,6 @@
   --r: clamp(16px, 1.6vw, 22px);
   --ease: cubic-bezier(.2, .7, .2, 1);
   --shadow: 0 1px 2px rgb(27 24 56 / .06), 0 12px 32px -12px rgb(27 24 56 / .18);
-  --glow-a: rgb(109 63 224 / .55);
-  --glow-b: rgb(8 145 178 / .22);
-  --on-human: #1b1838;   /* text on the decide colour */
-  --logo-filter: brightness(0);   /* the white logo made black on a light page; none on a dark one */
-}
-
-/* Design 8 samples (2026-12-31, bento tiles): one colour set per sample, chosen at build time with PUBLIC_LOOK
-   (layouts/Site.astro puts it on <html data-look>). "violet" is design 7 as it was. The yellow (--human) is the same
-   in all three: it still only means "a person decides here". --accent is for links and small marks, never a fill
-   behind long text. Each pair was checked for 4.5:1 contrast on its paper. */
-[data-look='clay'] {
-  --brand: #8a2f10; --brand-deep: #5f200b; --brand-lift: #a84319;
-  --accent: #9a3412; --accent-soft: #f6e3d6;
-  --paper: #fbf6ef; --mist: #f3e8dc; --white: #fffdf9;
-  --ink: #2a1a12; --quiet: #6b4f3f; --line: #eadbcb;
-  --on-brand: #fff7f0; --on-brand-2: #f3d3bf;
-  --glow-a: rgb(234 128 66 / .5); --glow-b: rgb(64 20 6 / .55);
-  --shadow: 0 1px 2px rgb(42 26 18 / .06), 0 12px 32px -12px rgb(90 40 10 / .22);
-}
-[data-look='night'] {
-  --brand: #1e1b4b; --brand-deep: #14123a; --brand-lift: #2e2a6e;
-  --accent: #c2410c; --accent-soft: #f6e4da;
-  --paper: #faf6f0; --mist: #f1ebe3; --white: #fffdfa;
-  --ink: #1c1a33; --quiet: #555069; --line: #e6ded3;
-  --on-brand: #fff8f1; --on-brand-2: #d6d2f0;
-  --glow-a: rgb(249 115 22 / .42); --glow-b: rgb(99 102 241 / .3);
-  --shadow: 0 1px 2px rgb(28 26 51 / .06), 0 12px 32px -12px rgb(40 30 60 / .2);
-}
-
-/* Round 2 of the design 8 samples (2026-12-31): the owner asked for bold and energetic, light and dark side by side,
-   and freed the colour of "a person decides here" (--human, with --on-human for its text); its meaning stays. */
-[data-look='electric'] {
-  --paper: #f4f5fb; --white: #fff; --mist: #e8ebfa; --ink: #0b1030; --quiet: #4a5075; --line: #dde1f2;
-  --brand: #2340ff; --brand-deep: #1027b8; --brand-lift: #4a63ff; --on-brand: #fff; --on-brand-2: #d5dcff;
-  --accent: #2340ff; --accent-soft: #e3e8ff; --human: #ff7a3d; --human-2: #ff9563; --on-human: #1a0d05;
-  --glow-a: rgb(0 212 255 / .55); --glow-b: rgb(150 70 255 / .5);
-}
-[data-look='tomato'] {
-  --paper: #fff8f2; --white: #fff; --mist: #fdeee3; --ink: #22140e; --quiet: #6a4a3c; --line: #f1dccd;
-  --brand: #d9321a; --brand-deep: #a8230f; --brand-lift: #f0502f; --on-brand: #fff; --on-brand-2: #ffe1d6;
-  --accent: #c22d14; --accent-soft: #ffe4d9; --human: #2ee6b6; --human-2: #5cf0c9; --on-human: #062a20;
-  --glow-a: rgb(255 176 60 / .6); --glow-b: rgb(120 10 0 / .45);
-}
-[data-look='fuchsia'] {
-  --paper: #fdf6fa; --white: #fff; --mist: #f8e6f0; --ink: #250b1a; --quiet: #6b4a5d; --line: #f0d9e6;
-  --brand: #c2187a; --brand-deep: #8a0f56; --brand-lift: #dd2f92; --on-brand: #fff; --on-brand-2: #ffd3ea;
-  --accent: #b0146e; --accent-soft: #fbe0ef; --human: #c8f031; --human-2: #d6ff52; --on-human: #1d2504;
-  --glow-a: rgb(255 120 200 / .6); --glow-b: rgb(90 20 160 / .5);
-}
-[data-look='mono'] {
-  --paper: #f2f2ee; --white: #fff; --mist: #e6e6df; --ink: #0d0d0c; --quiet: #50504a; --line: #dadad2;
-  --brand: #111; --brand-deep: #000; --brand-lift: #2a2a2a; --on-brand: #fff; --on-brand-2: #c9c9c0;
-  --accent: #0d0d0c; --accent-soft: #ecf8c8; --human: #c6f432; --human-2: #d6ff52; --on-human: #141a02;
-  --glow-a: rgb(198 244 50 / .38); --glow-b: rgb(198 244 50 / .12);
-}
-/* Round 3 (2026-12-31): the owner liked sample 4 (black and white with lime), most of all its black tiles and the lime.
-   Four takes on it; bento.css adds what changes besides colour ([data-look^='m-']). The lime stays the decide colour. */
-[data-look='m-light'] {
-  --paper: #efefea; --white: #fff; --mist: #e4e4dc; --ink: #0d0d0c; --quiet: #50504a; --line: #d8d8cf;
-  --brand: #111; --brand-deep: #000; --brand-lift: #2a2a2a; --on-brand: #fff; --on-brand-2: #c9c9c0;
-  --accent: #0d0d0c; --accent-soft: #ecf8c8; --human: #c6f432; --human-2: #d6ff52; --on-human: #141a02;
-  --glow-a: rgb(198 244 50 / .4); --glow-b: rgb(198 244 50 / .12);
-}
-:is([data-look='m-black'], [data-look='m-big'], [data-look='m-wire']) {
-  --paper: #0a0a0a; --white: #151515; --mist: #1d1d1d; --ink: #f2f2ee; --quiet: #a3a39a; --line: #2c2c2c;
-  --brand: #1b1b1b; --brand-deep: #111; --brand-lift: #2c2c2c; --on-brand: #fff; --on-brand-2: #bdbdb5;
-  --accent: #c6f432; --accent-soft: #171c08; --human: #c6f432; --human-2: #d6ff52; --on-human: #141a02;
-  --glow-a: rgb(198 244 50 / .42); --glow-b: rgb(198 244 50 / .1); --logo-filter: none;
-  --shadow: 0 0 0 1px rgb(255 255 255 / .06);
-}
-[data-look='lime'] {
-  --paper: #0c0d0a; --white: #181a14; --mist: #20231b; --ink: #f1f3ea; --quiet: #a7ab9c; --line: #2d3026;
-  --brand: #232f0a; --brand-deep: #161e05; --brand-lift: #33450f; --on-brand: #f4f9e6; --on-brand-2: #c8d6a0;
-  --accent: #c6f432; --accent-soft: #1f2610; --human: #ff5ca8; --human-2: #ff7dba; --on-human: #2a0716;
-  --glow-a: rgb(198 244 50 / .4); --glow-b: rgb(255 92 168 / .22); --logo-filter: none;
-  --shadow: 0 0 0 1px rgb(255 255 255 / .05);
-}
-[data-look='navy'] {
-  --paper: #070b1f; --white: #0f1533; --mist: #151d44; --ink: #eef1ff; --quiet: #a3aad0; --line: #232c5a;
-  --brand: #1a2a8f; --brand-deep: #0b1250; --brand-lift: #2a3fd6; --on-brand: #fff; --on-brand-2: #c9d1ff;
-  --accent: #5ce1ff; --accent-soft: #13224d; --human: #ff8a3d; --human-2: #ffa263; --on-human: #1f0d02;
-  --glow-a: rgb(60 110 255 / .65); --glow-b: rgb(0 220 255 / .35); --logo-filter: none;
-  --shadow: 0 0 0 1px rgb(255 255 255 / .05);
-}
-[data-look='ember'] {
-  --paper: #120c0a; --white: #1d1512; --mist: #271c18; --ink: #fbefe9; --quiet: #c0a79b; --line: #3a2b25;
-  --brand: #b8300f; --brand-deep: #5e1806; --brand-lift: #d9441c; --on-brand: #fff; --on-brand-2: #ffd5c5;
-  --accent: #ff7a45; --accent-soft: #2f1a12; --human: #ffd23f; --human-2: #ffdd66; --on-human: #1f1600;
-  --glow-a: rgb(255 140 40 / .65); --glow-b: rgb(255 210 63 / .2); --logo-filter: none;
-  --shadow: 0 0 0 1px rgb(255 255 255 / .05);
-}
-[data-look='neon'] {
-  --paper: #0d0918; --white: #171127; --mist: #201836; --ink: #f3efff; --quiet: #b0a7cf; --line: #2e2548;
-  --brand: #4a1fb8; --brand-deep: #24105e; --brand-lift: #6a3cf0; --on-brand: #fff; --on-brand-2: #dcd0ff;
-  --accent: #b69cff; --accent-soft: #221a3d; --human: #3dffb5; --human-2: #6dffc8; --on-human: #032a1c;
-  --glow-a: rgb(170 100 255 / .65); --glow-b: rgb(61 255 181 / .28); --logo-filter: none;
-  --shadow: 0 0 0 1px rgb(255 255 255 / .05);
 }
 
 *, *::before, *::after { box-sizing: border-box; min-inline-size: 0; }
@@ -186,7 +94,7 @@ html[lang='fa'] h3 { font-size: 1.14rem; line-height: 1.7; }
 .follow { display: flex; flex-wrap: wrap; gap: .2rem 1.6rem; }
 .news > .wrap > .follow { margin-block-start: clamp(1.6rem, 3vw, 2.4rem); }
 
-/* a green button, for yellow and white grounds */
+/* a dark button, for lime and white grounds (the class name is from design 6) */
 .btn-green { background: var(--brand); color: var(--on-brand); }
 .btn-green:hover { background: var(--brand-lift); }
 
@@ -237,7 +145,7 @@ html[lang='fa'] h3 { font-size: 1.14rem; line-height: 1.7; }
   .top.is-small { padding-block-start: 0; }
   .top.is-small .top-bar {
     max-inline-size: none; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad) calc(var(--pad) - .45rem);
-    border-radius: 0 0 22px 22px; background: rgb(10 51 38); box-shadow: 0 14px 30px -20px rgb(12 10 32 / .8);
+    border-radius: 0 0 22px 22px; background: var(--brand); box-shadow: 0 14px 30px -20px rgb(12 10 32 / .8);
     -webkit-backdrop-filter: none; backdrop-filter: none;
   }
 }

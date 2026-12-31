@@ -1,6 +1,6 @@
 ---
-// Header of design 6: lies open on the green first screen, then gathers into a small floating bar while the page scrolls.
-// `ink` turns it dark for a page that opens on yellow.
+// Header: dark words on the paper above the first tile, then gathers into a small floating black bar while the page
+// scrolls. `ink` gives the dark words; since design 8 every page passes it (layouts/Site.astro).
 import { UI, href, other, type Lang } from '../i18n/ui';
 
 interface Props { lang: Lang; path: string; otherUrl?: string; ink?: boolean }

@@ -1,12 +1,13 @@
 // Share cards: the picture a link shows when it is sent on Telegram, LinkedIn, X or WhatsApp (og:image, 1200×630).
-// They are made at build time with sharp (it comes with Astro), from the page's own words, in the brand's green and
-// fonts: the logo, the page heading, the section name and samori.tech. No yellow: on this site yellow only means
-// "a person decides here".
+// They are made at build time with sharp (it comes with Astro), from the page's own words, in design 8's black with a
+// faint lime light in the corner: the logo, the page heading, the section name and samori.tech. No lime words or
+// buttons: on this site lime only means "a person decides here".
 // - Which pages get one: shareCards(). Every page without a picture of its own; news with a photo keep the photo,
 //   and a writing post keeps its cover. Paged lists (/news/page/2/) and the 404 page use public/og-default.png.
 // - Address: src/pages/og/[...card].png.ts makes /og/en/home.png, /og/fa/work/content-engine.png and so on;
 //   layouts/Site.astro asks cardFor(lang, path) for the og:image of each page.
-// - Fonts: the TTF files in src/assets/share-fonts (Estedad for Persian, Familjen Grotesk for English; both OFL).
+// - Fonts: the TTF files in src/assets/share-fonts (Estedad for Persian, Familjen Grotesk for English; both OFL; the
+//   site's headings use Space Grotesk since design 8, close enough at this size).
 //   The site itself uses the woff2 files of @fontsource, which sharp cannot read.
 import path from 'node:path';
 import sharp from 'sharp';
@@ -19,7 +20,7 @@ export interface Card { lang: Lang; path: string; title: string; kicker: string 
 const W = 1200;
 const H = 630;
 const PAD = 80;
-const COLOR = { text: '#f4f8f1', soft: '#c3d8cb' };
+const COLOR = { text: '#ffffff', soft: '#c9c9c0' };
 const FONT = {
   en: { file: 'FamiljenGrotesk-wght.ttf', title: 'Familjen Grotesk SemiBold', small: 'Familjen Grotesk Medium', sizes: [78, 68, 60, 52, 46] },
   fa: { file: 'Estedad-wght.ttf', title: 'Estedad Bold', small: 'Estedad Medium', sizes: [64, 56, 50, 44, 40] },
@@ -71,8 +72,8 @@ function ground(lang: Lang) {
   const glow = lang === 'fa' ? 0.15 : 0.85;
   return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a5c46"/><stop offset=".55" stop-color="#0f4534"/><stop offset="1" stop-color="#0a3326"/></linearGradient>
-    <radialGradient id="r" cx="${glow}" cy=".08" r=".65"><stop offset="0" stop-color="#3a8a6b" stop-opacity=".42"/><stop offset="1" stop-color="#3a8a6b" stop-opacity="0"/></radialGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1c1c"/><stop offset=".55" stop-color="#111111"/><stop offset="1" stop-color="#050505"/></linearGradient>
+    <radialGradient id="r" cx="${glow}" cy=".08" r=".65"><stop offset="0" stop-color="#c6f432" stop-opacity=".3"/><stop offset="1" stop-color="#c6f432" stop-opacity="0"/></radialGradient>
   </defs>
   <rect width="${W}" height="${H}" fill="url(#g)"/>
   <rect width="${W}" height="${H}" fill="url(#r)"/>
