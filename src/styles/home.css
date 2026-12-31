@@ -195,6 +195,8 @@ html[lang='fa'] .d9-quote p { font-family: 'Markazi Text Variable', serif; font-
 .d9-news-list a:hover { background: #fafafb; }
 .d9-news-list time { font-size: .8125rem; color: var(--quiet); }
 .d9-news-list b { font-weight: 600; line-height: 1.4; }
+.d9-kicker { font-size: .8125rem; color: var(--quiet); font-weight: 500; }
+.d9-learn { border-block-start: 1px solid var(--line); }
 .d9-news-list img { inline-size: 100%; aspect-ratio: 16 / 9.5; object-fit: cover; border-radius: 10px; margin-block-start: .4rem; box-shadow: 0 0 0 1px rgb(0 0 0 / .05); }
 .d9-follow-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; padding: clamp(2.5rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 3rem); }
 .d9-follow h2 { font-size: clamp(1.3rem, 2.2vw, 1.6rem); font-weight: 500; line-height: 1.25; letter-spacing: -.01em; }

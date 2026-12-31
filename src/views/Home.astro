@@ -5,7 +5,8 @@
 // Order, like Attio: centred offer + the engine's real card in an app window, a strip of the tools it runs on, a
 // sticky step list that walks one real post from story to channel as you scroll, the engine's stages as a node
 // diagram, a dark band (one rule, five services, what is running), a quote that fills in as you read, me, cost and
-// control, the latest posts, the channels, and a dark closing band with the contact form.
+// control, the latest posts, the newest guides and free templates (since 2026-12-31), the channels, and a dark closing
+// band with the contact form.
 // Blue (--human) only marks where a person decides: step 4, my approval node, the Publish key.
 // Motion: CSS for reveals; one small script marks the step in view, moves the phone tab strip and fills the quote.
 // With "reduce motion" everything shows at once. Styles: styles/home.css (classes d9-*), on top of site.css. Ticks and the clock are small SVGs: the
@@ -19,7 +20,7 @@ import ContactForm from '../components/ContactForm.astro';
 import Reach from '../components/Reach.astro';
 import { href, type Lang } from '../i18n/ui';
 import { bare, homeWords } from '../i18n/home';
-import { fileOf, formatDate, news, newsSlug, page, services, work, workSlug } from '../lib/content';
+import { fileOf, formatDate, guides, guideSlug, news, newsSlug, page, services, templates, templateSlug, work, workSlug } from '../lib/content';
 import { SITE } from '../site.config';
 import me from '../assets/me.jpg';
 import made from '../content/news/images/claude-prompt-tweaks-less-robotic-text.jpg';
@@ -33,6 +34,11 @@ const list = w.services.list;
 type Key = keyof typeof list;
 const svc = (await services(lang)).filter((i) => fileOf(i.id) in list).map((i) => ({ key: fileOf(i.id) as Key, title: i.data.title, ...list[fileOf(i.id) as Key] }));
 const stories = (await news(lang)).slice(0, 3);
+// the learn row: the newest guides first, the free templates fill the rest (three cells)
+const learn = [
+  ...(await guides(lang)).slice(0, 3).map((g) => ({ href: href(lang, `/guides/${guideSlug(g)}/`), top: formatDate(g.data.date, lang), date: g.data.date.toISOString(), title: g.data.title })),
+  ...(await templates(lang)).map((t) => ({ href: href(lang, `/templates/${templateSlug(t)}/`), top: lang === 'fa' ? 'قالب رایگان' : 'Free template', date: undefined, title: t.data.title })),
+].slice(0, 3);
 const latest = stories[0];
 const others = (await work(lang)).filter((x) => !['content-engine', 'samori-tech'].includes(workSlug(x))).slice(0, 3);
 const name = lang === 'fa' ? SITE.person.nameFa : SITE.person.name;
@@ -54,7 +60,7 @@ const L = {
     workH: 'What I have built,', workG: 'running today.',
     quote: 'It reads the news, writes the post and makes the picture, but nothing goes out until I approve it on my phone.',
     who: 'Who builds it', faqPill: 'Cost and control',
-    newsPill: 'From the channel', followH: 'Daily AI news on Telegram.', followG: 'In Persian and in English.', fa: 'Persian channel', en: 'English channel',
+    newsPill: 'From the channel', learnPill: 'Guides', followH: 'Daily AI news on Telegram.', followG: 'In Persian and in English.', fa: 'Persian channel', en: 'English channel',
     talk: 'Message me on Telegram',
   },
   fa: {
@@ -72,7 +78,7 @@ const L = {
     workH: 'چیزهایی که ساخته‌ام', workG: 'و امروز کار می‌کنند.',
     quote: 'خبر می‌خواند، پست می‌نویسد و تصویر می‌سازد، ولی تا من روی گوشی تأیید نکنم، چیزی منتشر نمی‌شود.',
     who: 'چه کسی می‌سازد', faqPill: 'هزینه و کنترل',
-    newsPill: 'از کانال', followH: 'خبرهای روز هوش مصنوعی در تلگرام.', followG: 'به فارسی و انگلیسی.', fa: 'کانال فارسی', en: 'کانال انگلیسی',
+    newsPill: 'از کانال', learnPill: 'آموزش', followH: 'خبرهای روز هوش مصنوعی در تلگرام.', followG: 'به فارسی و انگلیسی.', fa: 'کانال فارسی', en: 'کانال انگلیسی',
     talk: 'پیام در تلگرام',
   },
 }[lang];
@@ -328,6 +334,29 @@ const jsonld = {
         </ul>
       </div>
     </section>
+
+    <!-- 9b · guides and free templates -->
+    {learn.length > 0 && (
+      <section class="d9-news d9-learn" aria-labelledby="d9-learn-h">
+        <div class="d9-frame">
+          <header class="d9-head d9-head-row">
+            <div>
+              <span class="d9-pill">{L.learnPill}</span>
+              <h2 id="d9-learn-h">{w.learn.title} <span>{w.learn.text}</span></h2>
+            </div>
+            <a class="d9-btn d9-btn-light" href={href(lang, '/guides/')}>{w.learn.more}</a>
+          </header>
+          <ul class="d9-news-list">
+            {learn.map((x) => (
+              <li class="d9-rise"><a href={x.href}>
+                {x.date ? <time datetime={x.date}>{x.top}</time> : <span class="d9-kicker">{x.top}</span>}
+                <b>{x.title}</b>
+              </a></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
 
     <!-- 10 · the channels -->
     <section class="d9-follow" aria-labelledby="d9-follow-h">

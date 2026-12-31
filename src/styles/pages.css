@@ -1,4 +1,4 @@
-/* Inner pages: services, work, news, writing, about, contact, 404, in the look of design 9 ("Attio", 2026-12-31).
+/* Inner pages: services, work, news, writing, guides, free templates (with the download form and the engine chart), about, contact, 404, in the look of design 9 ("Attio", 2026-12-31).
    Shared parts are in parts.css, the frame lines and the colours in site.css.
    Patterns borrowed from attio.com: cells that share one thin line (a grid with 1px gaps over the line colour),
    dotted canvases behind the working pieces, rows with a line between them, and dark bands for the big moments. */
@@ -282,10 +282,59 @@ html[lang] .after .prose ol {
 .lost .lost-try { margin-block-start: 1.8rem; }
 
 /* ---------- smaller screens ---------- */
+/* ---------- guides and free templates (2026-12-31) ---------- */
+.tpl-kicker { margin-block-end: .35rem; color: var(--quiet); font-size: .8125rem; font-weight: 500; }
+.tpl-box { display: grid; gap: .6rem; justify-items: start; margin-block: clamp(2rem, 4vw, 2.8rem) 0; padding: clamp(1.2rem, 2.2vw, 1.7rem); border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.tpl-box h2, .tpl-box h3 { font-size: 1.25rem; font-weight: 600; }
+.tpl-box p { color: var(--quiet); }
+.tpl-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; border: 1px solid var(--line); border-radius: var(--r); background: var(--line); overflow: hidden; }
+.tpl-list > li { display: grid; gap: .65rem; align-content: start; justify-items: start; padding: clamp(1.3rem, 2.4vw, 2rem); background: #fff; }
+.tpl-list h2, .tpl-list h3 { font-size: clamp(1.2rem, 1.6vw, 1.4rem); font-weight: 600; line-height: 1.3; }
+.tpl-list p { color: var(--quiet); }
+.tpl-list .btn { margin-block-start: .4rem; }
+.tpl-foot { margin-block-start: 1.4rem; }
+.tpl-page { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 4.5rem); padding-block: clamp(2rem, 4vw, 3rem) var(--gap); align-items: start; }
+.tpl-main { display: grid; gap: clamp(1.6rem, 3vw, 2.2rem); }
+.tpl-main .prose { max-inline-size: 44em; font-size: 1.0625rem; line-height: 1.7; }
+.tpl-main .points { margin-block-end: 0; }
+.tpl-main .points h2 { margin-block-end: .7rem; font-size: 1.0625rem; font-weight: 600; }
+.tpl-shot img { inline-size: 100%; block-size: auto; border-radius: var(--r); box-shadow: 0 0 0 1px rgb(0 0 0 / .08), var(--shadow); }
+.tpl-side { position: sticky; inset-block-start: 96px; display: grid; gap: .8rem; padding: clamp(1.3rem, 2.4vw, 1.8rem); border: 1px solid var(--line); border-radius: var(--r); background: var(--soft); }
+.tpl-side h2 { font-size: 1.35rem; font-weight: 600; }
+.tpl-side > p { color: var(--quiet); font-size: .9375rem; line-height: 1.6; }
+.download-form .consent { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .6rem; align-items: start; font-size: .875rem; line-height: 1.55; cursor: pointer; }
+.download-form .consent input { inline-size: 18px; block-size: 18px; margin-block-start: .15rem; accent-color: var(--brand); }
+.download-form .form-note { flex-basis: 100%; }
+.download-ready { display: grid; gap: .7rem; justify-items: start; padding: 1rem 1.1rem; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-weight: 500; }
+.download-ready[hidden] { display: none; }
+
+/* the engine chart: thin bars, one series each, the last one labelled; numbers in the table below */
+.chart { display: grid; gap: 1rem; margin-inline: 0; margin-block: clamp(2rem, 4vw, 2.8rem) 0; padding: clamp(1.1rem, 2vw, 1.6rem); border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.chart figcaption b { font-weight: 600; }
+.chart-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem clamp(1.4rem, 3vw, 2.4rem); }
+.chart-one { display: grid; gap: .5rem; }
+.chart-name { color: var(--quiet); font-size: .875rem; }
+.chart-one svg { inline-size: 100%; block-size: auto; overflow: visible; }
+.chart-base { stroke: #c9cdd4; stroke-width: 1; }
+.chart-bar { fill: #9aa1ac; }
+.chart-bar.is-last { fill: var(--ink); }
+.chart-bar:hover { fill: var(--quiet); }
+.chart-bar.is-last:hover { fill: var(--brand-lift); }
+.chart-value { fill: var(--ink); font-size: 12px; font-weight: 600; }
+.chart-tick { fill: var(--quiet); font-size: 11px; }
+.chart-table summary { color: var(--quiet); font-size: .875rem; cursor: pointer; }
+.chart-table table { inline-size: 100%; margin-block-start: .7rem; border-collapse: collapse; font-size: .875rem; }
+.chart-table :is(th, td) { padding: .4rem .6rem; border-block-end: 1px solid var(--line); text-align: start; }
+.chart-table th { color: var(--quiet); font-weight: 500; }
+.chart-note { color: var(--quiet); font-size: .8125rem; }
+.case-chart { padding-block-end: var(--gap); }
+.case-chart .chart { max-inline-size: 60rem; margin-block-start: 0; }
+
 @media (max-width: 1080px) {
   .case-content-engine { grid-template-columns: minmax(0, 1fr); }
   .stories-wide { grid-template-columns: minmax(0, 1fr); }
   .stories-wide li:last-child:nth-child(odd) { grid-column: auto; }
+  .tpl-list { grid-template-columns: minmax(0, 1fr); }
   .creed ul { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 900px) {
@@ -303,6 +352,8 @@ html[lang] .after .prose ol {
   .has-beside .read-head img { max-block-size: 360px; }
   html[lang] .after .prose ol { grid-template-columns: minmax(0, 1fr); }
   .notes-page li a > span { display: flex; }
+  .tpl-page, .chart-pair { grid-template-columns: minmax(0, 1fr); }
+  .tpl-side { position: static; }
 }
 @media (max-width: 700px) {
   .stories-wide a { grid-template-columns: 104px minmax(0, 1fr); }

@@ -1,0 +1,16 @@
+---
+// One guide as a row of the guides list: its screenshot (or its kind on the dotted cover), the title, one line and the date.
+import { Image } from 'astro:assets';
+import { UI, href, type Lang } from '../i18n/ui';
+import { formatDate, guideSlug, type Guide } from '../lib/content';
+
+interface Props { lang: Lang; guide: Guide; text?: boolean }
+const { lang, guide: g, text = false } = Astro.props;
+const t = UI[lang].guides;
+---
+<li><a href={href(lang, `/guides/${guideSlug(g)}/`)}>
+  {g.data.image
+    ? <Image src={g.data.image} alt="" widths={[200, 320, 480]} sizes="(max-width: 700px) 104px, 200px" loading="lazy" />
+    : <span class="cover" aria-hidden="true">{g.data.kind === 'skill' ? t.skill : t.guide}</span>}
+  <span><b>{g.data.title}</b>{text && <span class="story-text">{g.data.description}</span>}<time datetime={g.data.date.toISOString()}>{g.data.kind === 'skill' ? t.skill : t.guide} · {formatDate(g.data.date, lang)}</time></span>
+</a></li>

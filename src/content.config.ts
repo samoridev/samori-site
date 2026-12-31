@@ -54,6 +54,64 @@ const news = defineCollection({
   }),
 });
 
+// Guides (since 2026-12-31): step-by-step guides from my own systems (kind "guide") and reviews of useful AI agent
+// skills from GitHub (kind "skill"). Written by the content engine (049_guides.sql in the engine repo), checked by a
+// second model, approved in Telegram. File: guides/{en,fa}/<date>-<slug>.md; a screenshot sits in guides/images/.
+// The page shows no link from the article text; the template box and the skill box are the only links.
+const guides = defineCollection({
+  loader: glob({ pattern: '{en,fa}/**/*.md', base: './src/content/guides', generateId: byPath }),
+  schema: ({ image }) => z.object({
+    title: z.string(),
+    description: z.string(),
+    seo_title: z.string().optional(),
+    seo_description: z.string().optional(),
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    permalink: slug.optional(),
+    kind: z.enum(['guide', 'skill']).default('guide'),
+    // "what you will learn", shown in a box above the guide
+    learn: z.array(z.string()).default([]),
+    tags: z.array(z.string()).default([]),
+    // a real screenshot (the owner's), never a stock picture
+    image: image().optional(),
+    imageAlt: z.string().optional(),
+    // the free template this guide leads to: a file name of src/content/templates/{en,fa}/
+    template: slug.optional(),
+    // show the chart of the engine's real numbers (src/data/engine-stats.json)
+    chart: z.boolean().default(false),
+    // a skill review: the skill and its repository, exactly as GitHub gave them
+    skill: z.object({
+      name: z.string(),
+      repo: z.string(),
+      url: link,
+      stars: z.number().optional(),
+      license: z.string().optional(),
+    }).optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+// Free templates (since 2026-12-31): a page each, with a form that asks for an email and then gives the file
+// (public/downloads/). The form goes to the n8n workflow «SAMORI · Site download».
+const templates = defineCollection({
+  loader: glob({ pattern: '{en,fa}/*.md', base: './src/content/templates', generateId: byPath }),
+  schema: ({ image }) => z.object({
+    title: z.string(),
+    summary: z.string(),
+    seo_title: z.string().optional(),
+    seo_description: z.string().optional(),
+    // what the visitor gets: the file under public/downloads/ and what kind of file it is
+    file: z.string().regex(/^\/downloads\/[a-z0-9.-]+$/, 'a file under public/downloads/'),
+    format: z.string(),
+    includes: z.array(z.string()).default([]),
+    needs: z.array(z.string()).default([]),
+    shot: image().optional(),
+    shotAlt: z.string().optional(),
+    order: z.number().default(100),
+    draft: z.boolean().default(false),
+  }),
+});
+
 // Projects. `repo` is the public GitHub repository (if any). `shots` are real screenshots of the project, kept in
 // work/images/ and shared by both languages; they show on the project page and the first one on the work list.
 const work = defineCollection({
@@ -111,4 +169,4 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { posts, news, work, services, pages };
+export const collections = { posts, news, guides, templates, work, services, pages };

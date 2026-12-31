@@ -1,0 +1,72 @@
+---
+// One free template: what it is, what is inside, what you need, a real screenshot, and the email form that gives the
+// file (components/DownloadForm.astro). The guides that lead to it are listed under it.
+// SEO: SoftwareSourceCode (free) + BreadcrumbList; both language versions linked.
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Site from '../layouts/Site.astro';
+import '../styles/parts.css';
+import '../styles/pages.css';
+import DownloadForm from '../components/DownloadForm.astro';
+import GuideRow from '../components/GuideRow.astro';
+import Opening from '../components/Opening.astro';
+import { UI, href, other, type Lang } from '../i18n/ui';
+import { guides, templateSlug, type Template } from '../lib/content';
+import { SITE } from '../site.config';
+
+interface Props { lang: Lang; entry: Template }
+const { lang, entry } = Astro.props;
+const t = UI[lang];
+const d = entry.data;
+const key = templateSlug(entry);
+const { Content } = await render(entry);
+const related = (await guides(lang)).filter((g) => g.data.template === key).slice(0, 4);
+const path = `/templates/${key}/`;
+const pageUrl = new URL(href(lang, path), SITE.url).href;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareSourceCode',
+      name: d.title,
+      description: d.summary,
+      inLanguage: lang,
+      url: pageUrl,
+      isAccessibleForFree: true,
+      author: { '@type': 'Person', name: SITE.person.name, jobTitle: SITE.person.jobTitle },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: SITE.name, item: new URL(href(lang, '/'), SITE.url).href },
+        { '@type': 'ListItem', position: 2, name: t.nav.templates, item: new URL(href(lang, '/templates/'), SITE.url).href },
+        { '@type': 'ListItem', position: 3, name: d.title, item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+<Site lang={lang} title={d.title} seoTitle={d.seo_title} description={d.seo_description ?? d.summary} path={path}
+      alternates={{ [lang]: href(lang, path), [other(lang)]: href(other(lang), path) }} jsonld={jsonld}>
+  <Opening heading={d.title} intro={d.summary} back={{ href: href(lang, '/templates/'), label: t.back.templates }} />
+  <section class="wrap tpl-page">
+    <div class="tpl-main">
+      {d.shot && <figure class="tpl-shot"><Image src={d.shot} alt={d.shotAlt ?? ''} widths={[640, 960, 1280]} sizes="(max-width: 900px) 92vw, 680px" /></figure>}
+      <div class="prose"><Content /></div>
+      {d.includes.length > 0 && <section class="points"><h2>{t.templates.inside}</h2><ul>{d.includes.map((x) => <li>{x}</li>)}</ul></section>}
+      {d.needs.length > 0 && <section class="points"><h2>{t.templates.needs}</h2><ul>{d.needs.map((x) => <li>{x}</li>)}</ul></section>}
+    </div>
+    <aside class="tpl-side" id="get">
+      <p class="tpl-kicker">{t.templates.format}: <bdi>{d.format}</bdi></p>
+      <h2>{t.templates.get}</h2>
+      <p>{t.templates.intro}</p>
+      <DownloadForm lang={lang} resource={key} file={d.file} />
+    </aside>
+  </section>
+  {related.length > 0 && (
+    <section class="wrap listing">
+      <div class="head"><h2>{t.nav.guides}</h2><a class="more" href={href(lang, '/guides/')}>{t.back.guides}</a></div>
+      <ul class="stories stories-wide">{related.map((g) => <GuideRow lang={lang} guide={g} />)}</ul>
+    </section>
+  )}
+</Site>

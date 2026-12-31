@@ -1,0 +1,85 @@
+---
+// The email form of a free template: sends {email, consent, resource} to the n8n workflow "SAMORI · Site download",
+// which keeps the email (the owner sees them with /leads in the engine bot) and answers with the file's address; the
+// link then shows here. Spam guards as on the contact form: a hidden field and a minimum time on the page.
+// The file itself is public (public/downloads/): this is a soft gate, not a lock.
+import { UI, type Lang } from '../i18n/ui';
+import { SITE } from '../site.config';
+
+interface Props { lang: Lang; resource: string; file: string }
+const { lang, resource, file } = Astro.props;
+const f = UI[lang].download;
+const strings = JSON.stringify({ sending: f.sending, button: f.button, fail: f.fail, invalid: f.invalid });
+const id = `dl-${resource}`;
+---
+<form class="contact-form download-form" data-download data-endpoint={SITE.downloadEndpoint} data-lang={lang}
+      data-resource={resource} data-file={file} data-strings={strings} novalidate>
+  <div class="field">
+    <label for={`${id}-email`}>{f.email}</label>
+    <input id={`${id}-email`} name="email" type="email" autocomplete="email" maxlength="200" required dir="ltr" />
+  </div>
+  <label class="consent">
+    <input name="consent" type="checkbox" required />
+    <span>{f.consent}</span>
+  </label>
+  <div class="hp" aria-hidden="true">
+    <label for={`${id}-website`}>Website</label>
+    <input id={`${id}-website`} name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <div class="form-foot">
+    <button class="btn" type="submit">{f.button}</button>
+    <p class="form-note">{f.privacy}</p>
+  </div>
+  <p class="form-status" role="status" aria-live="polite"></p>
+  <p class="download-ready" hidden>{f.ok} <a class="btn" href={file} download>{f.file}</a></p>
+</form>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-download]')) {
+    const started = Date.now();
+    const s = JSON.parse(form.dataset.strings!) as Record<string, string>;
+    const status = form.querySelector<HTMLElement>('.form-status')!;
+    const ready = form.querySelector<HTMLElement>('.download-ready')!;
+    const link = ready.querySelector<HTMLAnchorElement>('a')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement | null;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = (field('email')?.value ?? '').trim();
+      const consent = !!field('consent')?.checked;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !consent) {
+        status.textContent = s.invalid;
+        status.className = 'form-status is-error';
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = s.sending;
+      status.textContent = '';
+      status.className = 'form-status';
+      try {
+        const res = await fetch(form.dataset.endpoint!, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email, consent, resource: form.dataset.resource, lang: form.dataset.lang, page: location.pathname,
+            website: field('website')?.value ?? '', elapsed: Date.now() - started,
+          }),
+        });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || !out.ok) throw new Error('not sent');
+        // only an address of this site's downloads folder becomes the link
+        if (typeof out.url === 'string' && /^\/downloads\/[a-z0-9.-]+$/.test(out.url)) link.href = out.url;
+        ready.hidden = false;
+        btn.hidden = true;
+        link.focus();
+      } catch {
+        status.textContent = s.fail;
+        status.className = 'form-status is-error';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = s.button;
+      }
+    });
+  }
+</script>

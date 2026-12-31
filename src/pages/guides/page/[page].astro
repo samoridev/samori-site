@@ -1,0 +1,12 @@
+---
+import GuidesIndex from '@/views/GuidesIndex.astro';
+import { guides } from '@/lib/content';
+import { SITE } from '@/site.config';
+
+export async function getStaticPaths() {
+  const pages = Math.ceil((await guides('en')).length / SITE.postsPerPage);
+  return Array.from({ length: Math.max(0, pages - 1) }, (_, i) => ({ params: { page: String(i + 2) } }));
+}
+const n = Number(Astro.params.page);
+---
+<GuidesIndex lang="en" n={n} />

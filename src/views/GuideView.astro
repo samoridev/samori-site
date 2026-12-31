@@ -1,0 +1,101 @@
+---
+// One guide or skill review: what you will learn, the article, the engine's real numbers (`chart`), the free template
+// it leads to (`template`), and for a skill review the skill box with its repository, stars and license.
+// The article text has no links (the engine strips them); the boxes are the only links.
+// SEO: TechArticle + BreadcrumbList structured data, both language versions linked.
+import { render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Site from '../layouts/Site.astro';
+import '../styles/parts.css';
+import '../styles/pages.css';
+import EngineChart from '../components/EngineChart.astro';
+import GuideRow from '../components/GuideRow.astro';
+import Reading from '../components/Reading.astro';
+import { innerWords } from '../i18n/inner';
+import { UI, href, other, type Lang } from '../i18n/ui';
+import { guideSlug, guideTranslationOf, guides, num, templateSlug, templates, type Guide } from '../lib/content';
+import { SITE } from '../site.config';
+
+interface Props { lang: Lang; entry: Guide }
+const { lang, entry } = Astro.props;
+const t = UI[lang];
+const g = t.guides;
+const d = entry.data;
+const { Content } = await render(entry);
+const slug = guideSlug(entry);
+const tr = await guideTranslationOf(entry);
+const others = (await guides(lang)).filter((x) => x.id !== entry.id).slice(0, 4);
+const tpl = d.template ? (await templates(lang)).find((x) => templateSlug(x) === d.template) : undefined;
+const own = href(lang, `/guides/${slug}/`);
+const alternates = { [lang]: own, ...(tr ? { [other(lang)]: href(other(lang), `/guides/${guideSlug(tr)}/`) } : {}) };
+const share = d.image ? (await getImage({ src: d.image, width: 1200, format: 'jpg', quality: 82 })).src : undefined;
+const pageUrl = new URL(own, SITE.url).href;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'TechArticle',
+      headline: d.title,
+      description: d.description,
+      datePublished: d.date.toISOString(),
+      dateModified: (d.updated ?? d.date).toISOString(),
+      inLanguage: lang,
+      mainEntityOfPage: pageUrl,
+      url: pageUrl,
+      keywords: d.tags.join(', '),
+      ...(share ? { image: [new URL(share, SITE.url).href] } : {}),
+      ...(d.skill ? { about: { '@type': 'SoftwareSourceCode', name: d.skill.name, codeRepository: d.skill.url } } : {}),
+      author: { '@type': 'Person', name: SITE.person.name, jobTitle: SITE.person.jobTitle, url: new URL('/about/', SITE.url).href },
+      publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: `${SITE.url}/brand/logo.png` } },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: SITE.name, item: new URL(href(lang, '/'), SITE.url).href },
+        { '@type': 'ListItem', position: 2, name: t.nav.guides, item: new URL(href(lang, '/guides/'), SITE.url).href },
+        { '@type': 'ListItem', position: 3, name: d.title, item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+<Site lang={lang} title={d.title} seoTitle={d.seo_title} description={d.seo_description ?? d.description} path={`/guides/${slug}/`}
+      alternates={alternates} type="article" image={share} jsonld={jsonld} published={d.date}>
+  <Reading lang={lang} back={{ href: href(lang, '/guides/'), label: t.back.guides }} title={d.title} description={d.description} date={d.date}
+           body={entry.body ?? ''} picture={d.image} alt={d.imageAlt} translation={tr && href(other(lang), `/guides/${guideSlug(tr)}/`)}>
+    {d.learn.length > 0 && (
+      <section class="points"><h2>{g.learn}</h2><ul>{d.learn.map((x) => <li>{x}</li>)}</ul></section>
+    )}
+    <div class="prose"><Content /></div>
+    {d.chart && <EngineChart lang={lang} />}
+    {tpl && (
+      <aside class="tpl-box">
+        <p class="tpl-kicker">{g.template}</p>
+        <p><b>{tpl.data.title}</b></p>
+        <p>{tpl.data.summary}</p>
+        <a class="btn" href={href(lang, `/templates/${templateSlug(tpl)}/`)}>{g.templateGo}</a>
+      </aside>
+    )}
+    <Fragment slot="side">
+      <dl>
+        <div><dt>{innerWords(lang).news.tags}</dt><dd>{d.kind === 'skill' ? g.skill : g.guide}{d.tags.map((x) => <>{lang === 'fa' ? '، ' : ', '}<bdi>{x}</bdi></>)}</dd></div>
+        {d.skill && (
+          <>
+            <div><dt>{g.skillBox}</dt><dd><bdi>{d.skill.name}</bdi></dd></div>
+            <div><dt>{g.repo}</dt><dd><a href={d.skill.url} target="_blank" rel="noopener nofollow"><bdi>{d.skill.repo}</bdi></a></dd></div>
+            {d.skill.stars != null && <div><dt>{g.stars}</dt><dd>{num(d.skill.stars, lang)}</dd></div>}
+            {d.skill.license && <div><dt>{g.license}</dt><dd><bdi>{d.skill.license}</bdi></dd></div>}
+          </>
+        )}
+      </dl>
+      {d.skill && <p><a class="more" href={d.skill.url} target="_blank" rel="noopener nofollow">{g.open}</a></p>}
+      <p>{d.kind === 'skill' ? g.madeSkill : g.made}</p>
+    </Fragment>
+  </Reading>
+  {others.length > 0 && (
+    <section class="wrap listing">
+      <div class="head"><h2>{g.latest}</h2><a class="more" href={href(lang, '/guides/')}>{t.back.guides}</a></div>
+      <ul class="stories stories-wide">{others.map((x) => <GuideRow lang={lang} guide={x} />)}</ul>
+    </section>
+  )}
+</Site>

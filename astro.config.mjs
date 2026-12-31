@@ -3,11 +3,11 @@ import { satteri } from '@astrojs/markdown-satteri';
 import sitemap from '@astrojs/sitemap';
 import { readdirSync, readFileSync } from 'node:fs';
 
-// Sitemap dates (<lastmod>): the `updated` or `date` of every news story and post, read from its Markdown file,
+// Sitemap dates (<lastmod>): the `updated` or `date` of every news story, guide and post, read from its Markdown file,
 // so Google sees what is new. The URL rule is the one in src/lib/content.ts: `permalink`, else the file name
 // without its leading date.
 const lastmods = new Map();
-for (const [dir, section] of [['news', 'news'], ['posts', 'writing']]) {
+for (const [dir, section] of [['news', 'news'], ['guides', 'guides'], ['posts', 'writing']]) {
   for (const lang of ['en', 'fa']) {
     let files = [];
     try { files = readdirSync(`./src/content/${dir}/${lang}`).filter((f) => f.endsWith('.md')); } catch { continue; }

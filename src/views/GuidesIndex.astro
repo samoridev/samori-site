@@ -1,0 +1,53 @@
+---
+// The Guides section (since 2026-12-31): step-by-step guides from my own systems and reviews of useful AI agent skills,
+// written by the content engine and approved in Telegram; the free templates come first, so the page is useful even
+// before the first guide. Copy: src/content/pages/{en,fa}/guides.md.
+import Site from '../layouts/Site.astro';
+import '../styles/parts.css';
+import '../styles/pages.css';
+import GuideRow from '../components/GuideRow.astro';
+import Opening from '../components/Opening.astro';
+import Pager from '../components/Pager.astro';
+import { UI, href, type Lang } from '../i18n/ui';
+import { guides, page, templateSlug, templates } from '../lib/content';
+import { SITE } from '../site.config';
+
+interface Props { lang: Lang; n?: number }
+const { lang, n = 1 } = Astro.props;
+const t = UI[lang];
+const copy = (await page(lang, 'guides')).data;
+const all = await guides(lang);
+const pages = Math.max(1, Math.ceil(all.length / SITE.postsPerPage));
+const list = all.slice((n - 1) * SITE.postsPerPage, n * SITE.postsPerPage);
+const free = n === 1 ? await templates(lang) : [];
+const path = n === 1 ? '/guides/' : `/guides/page/${n}/`;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: copy.title,
+  description: copy.description,
+  inLanguage: lang,
+  url: new URL(href(lang, path), SITE.url).href,
+};
+---
+<Site lang={lang} title={n === 1 ? copy.title : `${copy.title} · ${t.page(n)}`} seoTitle={n === 1 ? copy.seo_title : undefined}
+      description={n === 1 ? (copy.seo_description ?? copy.description) : `${copy.seo_description ?? copy.description} (${t.page(n)})`}
+      path={path} alternates={n === 1 ? undefined : { [lang]: href(lang, path) }} jsonld={jsonld}>
+  <Opening heading={copy.heading} intro={n === 1 ? copy.intro : t.page(n)} />
+  {free.length > 0 && (
+    <section class="wrap listing">
+      <div class="head"><h2>{t.nav.templates}</h2><a class="more" href={href(lang, '/templates/')}>{t.back.templates}</a></div>
+      <ul class="stories stories-wide">{free.map((x) => (
+        <li><a href={href(lang, `/templates/${templateSlug(x)}/`)}>
+          <span class="cover" aria-hidden="true">{x.data.format}</span>
+          <span><b>{x.data.title}</b><span class="story-text">{x.data.summary}</span><time>{t.templates.more}</time></span>
+        </a></li>
+      ))}</ul>
+    </section>
+  )}
+  <section class="wrap listing">
+    {n === 1 && <div class="head"><h2>{t.guides.latest}</h2></div>}
+    {list.length > 0 ? <ul class="stories stories-wide">{list.map((g) => <GuideRow lang={lang} guide={g} text />)}</ul> : <p>{t.guides.empty}</p>}
+    <Pager lang={lang} base="/guides/" n={n} pages={pages} />
+  </section>
+</Site>

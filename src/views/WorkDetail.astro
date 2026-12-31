@@ -1,13 +1,15 @@
 ---
 // One project: the facts on black, what it looks like (real screenshots from `shots`, or the live assistant), and the
 // case study with its headings beside the text. Links: the project itself (`link`) and its GitHub repository (`repo`).
-// Google data: a CreativeWork (SoftwareSourceCode when there is a repository) made by me (SITE.person).
+// The content engine page also shows the engine's real weekly numbers (EngineChart, data/engine-stats.json, once
+// there are two weeks of them). Google data: a CreativeWork (SoftwareSourceCode when there is a repository) made by me (SITE.person).
 import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Site from '../layouts/Site.astro';
 import '../styles/parts.css';
 import '../styles/pages.css';
 import CallBand from '../components/CallBand.astro';
+import EngineChart from '../components/EngineChart.astro';
 import Opening from '../components/Opening.astro';
 import Proof from '../components/Proof.astro';
 import Stages from '../components/Stages.astro';
@@ -67,6 +69,7 @@ const jsonld = {
       </div>
     )}
     <div class="wrap prose case-text"><Content /></div>
+    {slug === 'content-engine' && <div class="wrap case-chart"><EngineChart lang={lang} /></div>}
   </article>
   {next && (
     <p class="wrap case-next"><span>{w.other}</span><a href={href(lang, `/work/${workSlug(next)}/`)}><bdi>{next.data.title}</bdi></a></p>

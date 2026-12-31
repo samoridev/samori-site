@@ -1,0 +1,10 @@
+---
+import GuideView from '@/views/GuideView.astro';
+import { guides, guideSlug } from '@/lib/content';
+
+export async function getStaticPaths() {
+  return (await guides('en')).map((entry) => ({ params: { slug: guideSlug(entry) }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<GuideView lang="en" entry={entry} />

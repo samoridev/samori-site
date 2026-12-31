@@ -63,6 +63,73 @@ collections:
           - { label: Link, name: url, widget: string }
       - { label: Draft (hidden from the site), name: draft, widget: boolean, default: false, required: false, i18n: duplicate }
       - { label: Text, name: body, widget: markdown, i18n: true }
+  - name: guides
+    label: Guides
+    label_singular: Guide
+    description: "Step-by-step guides and skill reviews written by the content engine and approved in Telegram. You can fix or hide one here."
+    folder: src/content/guides
+    create: true
+    i18n: true
+    format: frontmatter
+    extension: md
+    slug: "{{year}}-{{month}}-{{day}}-{{title}}"
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    media_folder: images
+    public_folder: ../images
+    fields:
+      - { label: Title, name: title, widget: string, i18n: true }
+      - { label: Summary, name: description, widget: text, i18n: true, hint: "One or two sentences. Shown in lists and in search results." }
+      - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true }
+      - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true }
+      - { label: Date, name: date, widget: datetime, i18n: duplicate }
+      - { label: Updated (optional), name: updated, widget: datetime, required: false, i18n: duplicate }
+      - { label: Kind, name: kind, widget: select, options: [guide, skill], default: guide, i18n: duplicate }
+      - { label: What you will learn, name: learn, widget: list, required: false, i18n: true }
+      - { label: Tags, name: tags, widget: list, required: false, i18n: true }
+      - { label: Screenshot, name: image, widget: image, required: false, i18n: duplicate, hint: "Real screenshots only, with private details covered." }
+      - { label: Screenshot description, name: imageAlt, widget: string, required: false, i18n: true }
+      - { label: Free template (file name), name: template, widget: string, required: false, i18n: duplicate, hint: "telegram-approval or prompt-pack" }
+      - { label: Show the engine chart, name: chart, widget: boolean, default: false, required: false, i18n: duplicate }
+      - label: Skill (for skill reviews)
+        name: skill
+        widget: object
+        required: false
+        i18n: duplicate
+        fields:
+          - { label: Skill name, name: name, widget: string }
+          - { label: Repository (owner/name), name: repo, widget: string }
+          - { label: Link, name: url, widget: string }
+          - { label: GitHub stars, name: stars, widget: number, required: false }
+          - { label: License, name: license, widget: string, required: false }
+      - { label: Draft (hidden from the site), name: draft, widget: boolean, default: false, required: false, i18n: duplicate }
+      - { label: Text, name: body, widget: markdown, i18n: true }
+  - name: templates
+    label: Free templates
+    label_singular: Template
+    description: "The free downloads. The file itself lives in public/downloads/; the download form asks for an email first."
+    folder: src/content/templates
+    create: false
+    i18n: true
+    format: frontmatter
+    extension: md
+    summary: "{{title}}"
+    media_folder: images
+    public_folder: ../images
+    fields:
+      - { label: Title, name: title, widget: string, i18n: true }
+      - { label: Summary, name: summary, widget: text, i18n: true }
+      - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true }
+      - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true }
+      - { label: File, name: file, widget: string, i18n: duplicate, hint: "/downloads/<file name>. Keep it as it is." }
+      - { label: Format, name: format, widget: string, i18n: true }
+      - { label: What is inside, name: includes, widget: list, required: false, i18n: true }
+      - { label: What you need, name: needs, widget: list, required: false, i18n: true }
+      - { label: Screenshot, name: shot, widget: image, required: false, i18n: duplicate }
+      - { label: Screenshot description, name: shotAlt, widget: string, required: false, i18n: true }
+      - { label: Order, name: order, widget: number, default: 100, required: false, i18n: duplicate }
+      - { label: Draft (hidden from the site), name: draft, widget: boolean, default: false, required: false, i18n: duplicate }
+      - { label: Text, name: body, widget: markdown, i18n: true }
   - name: posts
     label: Writing
     label_singular: Post
@@ -256,6 +323,28 @@ collections:
           - { label: Search description, name: description, widget: text, i18n: true }
           - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true, hint: "Only for Google and link previews, 50-60 characters. Empty: the title above, plus \" — SAMORI\" when it fits." }
           - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true, hint: "Only for Google, 120-160 characters. Empty: the summary above." }
+          - { label: Heading, name: heading, widget: string, i18n: true }
+          - { label: Intro, name: intro, widget: text, required: false, i18n: true }
+      - name: guides
+        label: Guides page
+        file: "src/content/pages/{{locale}}/guides.md"
+        i18n: true
+        fields:
+          - { label: Browser title, name: title, widget: string, i18n: true }
+          - { label: Search description, name: description, widget: text, i18n: true }
+          - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true }
+          - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true }
+          - { label: Heading, name: heading, widget: string, i18n: true }
+          - { label: Intro, name: intro, widget: text, required: false, i18n: true }
+      - name: templates
+        label: Free templates page
+        file: "src/content/pages/{{locale}}/templates.md"
+        i18n: true
+        fields:
+          - { label: Browser title, name: title, widget: string, i18n: true }
+          - { label: Search description, name: description, widget: text, i18n: true }
+          - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true }
+          - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true }
           - { label: Heading, name: heading, widget: string, i18n: true }
           - { label: Intro, name: intro, widget: text, required: false, i18n: true }
       - name: about

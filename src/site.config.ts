@@ -19,6 +19,8 @@ export const SITE = {
   // n8n webhooks (workflows "SAMORI · Site chat" and "SAMORI · Site contact" in the engine repo)
   chatEndpoint: 'https://n8n.samori.tech/webhook/samori-chat',
   contactEndpoint: 'https://n8n.samori.tech/webhook/samori-contact',
+  // the free templates' email form (workflow "SAMORI · Site download"): it answers with the file's address
+  downloadEndpoint: 'https://n8n.samori.tech/webhook/samori-download',
   // the two Telegram channels run by the content engine: Persian, and its English edition (since 2026-12-20).
   // The footer shows only the English edition on every page (the owner's choice, 2026-12-27); English pages
   // link only the English one, Persian pages show both in their news parts (components/Follow.astro).

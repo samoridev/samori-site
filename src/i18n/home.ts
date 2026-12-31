@@ -70,6 +70,7 @@ export const HOME = {
       siteAlt: 'The first screen of samori.tech in English and in Persian',
     },
     news: { title: 'The latest news I approved', text: 'The engine wrote these, and I said yes to each one.', more: 'All news' },
+    learn: { title: 'Learn from systems that run every day.', text: 'Step-by-step guides and free templates.', more: 'All guides' },
     work: {
       title: 'What I have built, running today',
       engine: {
@@ -154,6 +155,7 @@ export const HOME = {
       siteAlt: 'صفحه‌ی اول samori.tech به انگلیسی و فارسی',
     },
     news: { title: 'تازه‌ترین خبرهایی که تأیید کرده‌ام', text: 'موتور نوشته و من به تک‌تکشان «بله» گفته‌ام.', more: 'همه‌ی خبرها' },
+    learn: { title: 'یاد گرفتن از سیستم‌هایی که هر روز کار می‌کنند.', text: 'آموزش قدم‌به‌قدم و قالب رایگان.', more: 'همه‌ی آموزش‌ها' },
     work: {
       title: 'چیزهایی که ساخته‌ام و امروز کار می‌کنند',
       engine: {

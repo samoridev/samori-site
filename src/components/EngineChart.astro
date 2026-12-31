@@ -1,0 +1,78 @@
+---
+// The content engine in real numbers (guides with `chart: true`, and the Content Engine project page): two small bar
+// charts drawn as SVG when the site is built, no script. Posts a week, and the average AI cost of a post. Two charts,
+// not one with two scales (they have different units). The numbers are src/data/engine-stats.json, which the engine
+// rewrites from its own database with every guide it publishes (engine.site_stats, 049_guides.sql).
+// Each bar has a native hover title; the table under "the numbers" is the same data for screen readers and copying.
+// Styles: .chart* in styles/pages.css (a strict CSP: no style attributes here).
+import stats from '../data/engine-stats.json';
+import { UI, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang].chart;
+type Week = { week: string; posts: number; cost_per_post: number | null; approved_pct: number | null };
+const weeks = ((stats as { weeks?: Week[] }).weeks ?? []).filter((w) => w && typeof w.posts === 'number').slice(-12);
+const show = weeks.filter((w) => w.posts > 0).length >= 2;
+const fa = lang === 'fa';
+const n = (x: number, d = 0) => x.toLocaleString(fa ? 'fa-IR' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const day = (iso: string) => new Intl.DateTimeFormat(fa ? 'fa-IR-u-ca-persian' : 'en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z'));
+const usd = (x: number) => (x < 0.1 ? `${n(x * 100, 1)}${fa ? ' سنت' : '¢'}` : `$${n(x, 2)}`);
+
+// one small chart: a flat baseline, bars with 4px rounded tops and a 2px gap, the last value labelled
+const W = 320, H = 150, top = 22, base = 122;
+function bars(values: (number | null)[], label: (v: number) => string) {
+  const max = Math.max(...values.map((v) => v ?? 0), 0) || 1;
+  // thin bars: room for at least 8 weeks, the newest on the right, at most 18px wide, 2px apart
+  const slot = W / Math.max(values.length, 8);
+  const x0 = W - values.length * slot;
+  const bw = Math.min(18, Math.max(4, slot - 2));
+  return values.map((v, i) => {
+    const x = x0 + i * slot + (slot - bw) / 2;
+    const h = v ? Math.max(2, ((base - top) * v) / max) : 0;
+    const r = Math.min(4, bw / 2, h);
+    const y = base - h;
+    const d = h ? `M${x},${base}V${y + r}Q${x},${y} ${x + r},${y}H${x + bw - r}Q${x + bw},${y} ${x + bw},${y + r}V${base}Z` : '';
+    return { x, bw, y, d, v, text: v == null ? '–' : label(v), last: i === values.length - 1 };
+  });
+}
+const posts = bars(weeks.map((w) => w.posts), (v) => n(v));
+const cost = bars(weeks.map((w) => w.cost_per_post), usd);
+const charts = [{ key: 'posts', title: t.posts, list: posts }, { key: 'cost', title: t.cost, list: cost }];
+const updated = (stats as { updated?: string }).updated;
+---
+{show && (
+  <figure class="chart">
+    <figcaption><b>{t.title}</b></figcaption>
+    <div class="chart-pair">
+      {charts.map((c) => (
+        <div class="chart-one">
+          <p class="chart-name">{c.title}</p>
+          <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={c.title} dir="ltr">
+            <line class="chart-base" x1="0" x2={W} y1={base + 0.5} y2={base + 0.5} />
+            {c.list.map((b, i) => b.d && (
+              <path class:list={['chart-bar', b.last && 'is-last']} d={b.d}>
+                <title>{`${day(weeks[i].week)}: ${b.text}`}</title>
+              </path>
+            ))}
+            {c.list.filter((b) => b.last && b.d).map((b) => (
+              <text class="chart-value" x={Math.min(W - 2, b.x + b.bw)} y={Math.max(12, b.y - 6)} text-anchor="end">{b.text}</text>
+            ))}
+            <text class="chart-tick" x={c.list[0].x + c.list[0].bw / 2} y={H - 8} text-anchor="middle">{day(weeks[0].week)}</text>
+            <text class="chart-tick" x={W} y={H - 8} text-anchor="end">{day(weeks[weeks.length - 1].week)}</text>
+          </svg>
+        </div>
+      ))}
+    </div>
+    <details class="chart-table">
+      <summary>{fa ? 'عددها' : 'The numbers'}</summary>
+      <table>
+        <thead><tr><th>{fa ? 'هفته‌ی' : 'Week of'}</th><th>{t.posts}</th><th>{t.cost}</th><th>{t.approved}</th></tr></thead>
+        <tbody>{weeks.map((w) => (
+          <tr><td>{day(w.week)}</td><td>{n(w.posts)}</td><td>{w.cost_per_post == null ? '–' : usd(w.cost_per_post)}</td><td>{w.approved_pct == null ? '–' : `${n(w.approved_pct)}${fa ? '٪' : '%'}`}</td></tr>
+        ))}</tbody>
+      </table>
+    </details>
+    <p class="chart-note">{t.note} {updated && day(updated)}.</p>
+  </figure>
+)}

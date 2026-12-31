@@ -1,6 +1,7 @@
 ---
 // Header (design 9): a plain white bar, 64px, that stays at the top with a thin line under it (styles in site.css).
 // The script still marks it .is-small after 60px of scrolling (nothing uses it now) and closes the phone menu.
+// Menu: work, services, news, guides (since 2026-12-31), writing, about; contact is the button.
 // `ink` is still passed by layouts/Site.astro and changes nothing.
 import { UI, href, other, type Lang } from '../i18n/ui';
 
@@ -11,6 +12,7 @@ const items = [
   { key: 'work', path: '/work/' },
   { key: 'services', path: '/services/' },
   { key: 'news', path: '/news/' },
+  { key: 'guides', path: '/guides/' },
   { key: 'writing', path: '/writing/' },
   { key: 'about', path: '/about/' },
 ] as const;

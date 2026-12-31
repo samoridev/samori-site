@@ -20,6 +20,8 @@
 - [About Morteza Safaeian](https://samori.tech/about/)
 - [Writing](https://samori.tech/writing/): notes on building AI systems that do real work.
 - [AI news, explained](https://samori.tech/news/): daily AI and tech news in plain words, with the original source of each story.
+- [Guides](https://samori.tech/guides/): step-by-step AI automation guides from systems that run every day, and reviews of agent skills worth installing.
+- [Free templates](https://samori.tech/templates/): an n8n workflow that waits for approval in Telegram, and the prompt pack the content engine runs on.
 - [Persian version of the site](https://samori.tech/fa/)
 
 ## Elsewhere
