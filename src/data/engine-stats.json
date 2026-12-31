@@ -1,5 +1,37 @@
 {
-  "updated": "2026-12-31",
-  "weeks": [],
-  "totals": {}
+    "weeks": [
+        {
+            "week": "2026-12-07",
+            "posts": 34,
+            "approved_pct": 89,
+            "cost_per_post": 0.0310
+        },
+        {
+            "week": "2026-12-14",
+            "posts": 17,
+            "approved_pct": 89,
+            "cost_per_post": 0.0214
+        },
+        {
+            "week": "2026-12-21",
+            "posts": 16,
+            "approved_pct": 100,
+            "cost_per_post": 0.0248
+        },
+        {
+            "week": "2026-12-28",
+            "posts": 8,
+            "approved_pct": 100,
+            "cost_per_post": 0.0255
+        }
+    ],
+    "totals": {
+        "first_channel_post": "2026-12-07",
+        "ai_spend_this_month_usd": 3.10,
+        "site_articles_published": 45,
+        "posts_in_my_persian_channel_last_30_days": 75,
+        "average_ai_cost_per_persian_channel_post_usd": 0.0269,
+        "english_versions_of_those_posts_in_my_english_channel_last_30_days": 23
+    },
+    "updated": "2026-12-31"
 }
