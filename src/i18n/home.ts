@@ -26,7 +26,7 @@ export const HOME = {
       say: {
         draft: 'Your turn. Nothing goes out without a yes.',
         edited: 'Changed as you asked: “Make it shorter”. Your turn again.',
-        published: 'Published. The yellow is gone because your part is done.',
+        published: 'Published. The lime is gone because your part is done.',
         rejected: 'Rejected. It stays out of the channel, and the reason is kept for the next posts.',
       },
       publish: 'Publish', edit: 'Edit', reject: 'Reject', again: 'Start again',
@@ -39,7 +39,7 @@ export const HOME = {
       more: 'More about me', photoAlt: 'Morteza Safaeian, AI automation engineer, smiling at the desk',
     },
     journey: {
-      title: 'When it turns yellow, a person decides.',
+      title: 'When it turns lime, a person decides.',
       text: 'One real post, from the story to a Persian tech channel on Telegram.',
       steps: [
         ['It finds a story', 'A discussion on Hacker News, December 16, 2026.'],
@@ -110,7 +110,7 @@ export const HOME = {
       say: {
         draft: 'نوبت شماست. بدون «بله»ی شما چیزی منتشر نمی‌شود.',
         edited: 'طبق حرف شما کوتاه شد. باز هم نوبت شماست.',
-        published: 'منتشر شد. زرد رفت، چون کار شما تمام شد.',
+        published: 'منتشر شد. رنگ لیمویی رفت، چون کار شما تمام شد.',
         rejected: 'رد شد و در کانال نمی‌رود. دلیلش برای پست‌های بعدی می‌ماند.',
       },
       publish: 'انتشار', edit: 'ویرایش', reject: 'رد', again: 'از اول',
@@ -123,7 +123,7 @@ export const HOME = {
       more: 'بیشتر درباره‌ی من', photoAlt: 'مرتضی صفائیان، مهندس اتوماسیون هوش مصنوعی، پشت میز کارش',
     },
     journey: {
-      title: 'هر جا زرد شد، نوبت آدم است.',
+      title: 'هر جا لیمویی شد، نوبت آدم است.',
       text: 'یک پست واقعی؛ از خود خبر تا کانال «نبض تکنولوژی».',
       steps: [
         ['خبر را پیدا می‌کند', 'بحثی در سایت \u2068Hacker News\u2069، ۲۵ آذر ۱۴۰۵.'],

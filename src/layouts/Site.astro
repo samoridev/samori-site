@@ -1,7 +1,8 @@
 ---
 // Page frame of design 7 and the design 8 samples (bento tiles; colours by PUBLIC_LOOK, the yellow of a person's decision), used by every page: head tags, header, footer and the assistant.
 // `ink` is for a page that opens on yellow (contact): the header is dark there instead of white.
-// `paper` (the bento home page) only makes the header dark, because that page opens on paper, not on a coloured band.
+// Design 8: every page opens on paper (the first block is a tile), so the header is always the dark one; `paper` is kept
+// for the home page but changes nothing any more.
 // Share picture (og:image): the page's own picture when it has one (news photo, writing cover), otherwise its share
 // card made at build time (lib/share.ts), otherwise public/og-default.png.
 import '@fontsource-variable/space-grotesk';
@@ -39,13 +40,13 @@ const fullTitle = title.includes(SITE.name) ? title : `${title} — ${SITE.name}
 const ogImage = new URL(image ?? (await cardFor(lang, path)) ?? '/og-default.png', SITE.url).href;
 const otherUrl = lang === 'en' ? alternates.fa : alternates.en;
 // Design 8 samples: the colour set of the build (styles/site.css, [data-look]). Set PUBLIC_LOOK to one of LOOKS before
-// `npm run build`; without it the build uses clay. The bar colour of a phone browser follows it.
+// `npm run build`; without it the build uses m-light (the owner's choice, 2026-12-31). The bar colour of a phone browser follows it.
 const LOOKS = {
   clay: '#8a2f10', night: '#1e1b4b', violet: '#231d52',
   electric: '#2340ff', tomato: '#d9321a', fuchsia: '#c2187a', mono: '#111111', lime: '#0c0d0a', navy: '#070b1f', ember: '#120c0a', neon: '#0d0918',
   'm-light': '#111111', 'm-black': '#0a0a0a', 'm-big': '#0a0a0a', 'm-wire': '#0a0a0a',
 } as const;
-const look = (import.meta.env.PUBLIC_LOOK in LOOKS ? import.meta.env.PUBLIC_LOOK : 'clay') as keyof typeof LOOKS;
+const look = (import.meta.env.PUBLIC_LOOK in LOOKS ? import.meta.env.PUBLIC_LOOK : 'm-light') as keyof typeof LOOKS;
 ---
 <!doctype html>
 <html lang={lang} dir={meta.dir} data-look={look}>
@@ -60,7 +61,7 @@ const look = (import.meta.env.PUBLIC_LOOK in LOOKS ? import.meta.env.PUBLIC_LOOK
     {alternates.fa && <link rel="alternate" hreflang="fa" href={new URL(alternates.fa, SITE.url).href} />}
     {alternates.en && <link rel="alternate" hreflang="x-default" href={new URL(alternates.en, SITE.url).href} />}
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content={ink ? '#f6c344' : LOOKS[look]} />
+    <meta name="theme-color" content={LOOKS[look]} />
     <meta name="color-scheme" content="light" />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={SITE.name} />
@@ -79,7 +80,7 @@ const look = (import.meta.env.PUBLIC_LOOK in LOOKS ? import.meta.env.PUBLIC_LOOK
   </head>
   <body>
     <a class="skip" href="#main">{lang === 'fa' ? 'رفتن به محتوا' : 'Skip to content'}</a>
-    <SiteHeader lang={lang} path={path} otherUrl={otherUrl} ink={ink || paper} />
+    <SiteHeader lang={lang} path={path} otherUrl={otherUrl} ink />
     <main id="main">
       <slot />
     </main>

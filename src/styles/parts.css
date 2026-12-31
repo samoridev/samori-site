@@ -1,4 +1,4 @@
-/* Parts that more than one page of design 6 uses: section heads, the yellow call, the process bar, questions, notes,
+/* Parts that more than one page uses (design 6, turned into tiles for design 8 on 2026-12-31): section heads, the yellow call, the process bar, questions, notes,
    story rows, and the proofs of the five services. home.css and pages.css hold what belongs to one page only. */
 
 .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 3rem; margin-block-end: clamp(2rem, 4vw, 3.4rem); }
@@ -6,13 +6,20 @@
 time { color: var(--quiet); font-size: .9688rem; }
 .links { display: flex; flex-wrap: wrap; gap: .4rem 2rem; }
 
-/* ---------- opening band of the inner pages ---------- */
-.open {
-  position: relative; padding-block: clamp(124px, 11.5vw, 172px) clamp(2.2rem, 4.2vw, 3.8rem); color: var(--on-brand);
-  border-radius: 0 0 clamp(28px, 3.4vw, 48px) clamp(28px, 3.4vw, 48px);
-  background: radial-gradient(90% 90% at 82% 0%, #4b33a8 0%, transparent 70%), var(--brand);
+/* ---------- design 8: blocks that are tiles of the page width, with the same edges as the home page's tiles ---------- */
+:is(.open, .turn-call, .turn-open, .process, .case-text) {
+  inline-size: min(calc(100% - 2 * var(--pad)), calc(1440px - 2 * var(--pad))); margin-inline: auto; border-radius: 22px;
 }
-[dir='rtl'] .open { background: radial-gradient(90% 90% at 18% 0%, #4b33a8 0%, transparent 70%), var(--brand); }
+:is(.open, .turn-call, .turn-open, .process) > .wrap, .case-text { padding-inline: clamp(1.3rem, 3.2vw, 3.2rem); }
+
+/* ---------- opening tile of the inner pages (design 8: a black tile under the header, as on the home page) ---------- */
+.open {
+  position: relative; margin-block-start: 92px; padding-block: clamp(1.8rem, 3.6vw, 3.6rem); color: var(--on-brand);
+  background: radial-gradient(70% 90% at 100% 0%, var(--glow-a), transparent 70%), radial-gradient(60% 60% at 0% 100%, var(--glow-b), transparent 70%), var(--brand);
+}
+[dir='rtl'] .open { background: radial-gradient(70% 90% at 0% 0%, var(--glow-a), transparent 70%), radial-gradient(60% 60% at 100% 100%, var(--glow-b), transparent 70%), var(--brand); }
+.open .more { color: var(--human); }
+.open a:not([class]) { color: inherit; } /* site.css paints plain links in the accent, which is black here */
 .open-words { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: end; }
 .open-side { display: grid; justify-items: start; gap: .9rem; }
 .open :is(.open-side p, .open-intro) { color: var(--on-brand-2); font-size: clamp(1.0625rem, 1.3vw, 1.2rem); }
@@ -68,7 +75,7 @@ html[lang='fa'] .stories b { font-size: 1.04rem; }
 .cover { display: grid; place-items: center; padding: .8rem; background: var(--brand); color: var(--on-brand); font-weight: 600; line-height: 1.4; text-align: center; overflow: hidden; }
 
 /* ---------- 7. how a project goes: the bar fills step by step ---------- */
-.process { padding-block-end: var(--gap); }
+.process { margin-block: 16px; padding-block: clamp(1.8rem, 3.4vw, 3.2rem); background: var(--white); box-shadow: var(--shadow); }
 .process ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.4rem, 2.6vw, 2.6rem); margin-block-start: clamp(1.8rem, 3.4vw, 3rem); }
 .process li { display: grid; align-content: start; gap: .5rem; }
 .process li::before { content: ''; block-size: 10px; margin-block-end: .9rem; border-radius: 999px; background: linear-gradient(var(--brand), var(--brand)) 0 0 / 25% 100% no-repeat var(--mist); }
@@ -113,7 +120,9 @@ html[lang='fa'] .notes h3 { font-size: 1.15rem; }
 .notes span { white-space: nowrap; }
 
 /* ---------- 10. your turn ---------- */
-.turn { padding-block: var(--gap); border-radius: clamp(28px, 3.4vw, 48px) clamp(28px, 3.4vw, 48px) 0 0; background: var(--human); }
+.turn { padding-block: var(--gap); border-radius: clamp(28px, 3.4vw, 48px) clamp(28px, 3.4vw, 48px) 0 0; background: var(--human); color: var(--on-human); }
+/* the end of an inner page: a decide-colour tile above the footer */
+.turn-call { margin-block: 16px clamp(3rem, 6vw, 5rem); padding-block: clamp(2rem, 4vw, 3.6rem); border-radius: 22px; }
 .turn-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: start; }
 .turn h2 { font-size: clamp(2.3rem, 4.5vw, 4.1rem); line-height: 1.05; }
 html[lang='fa'] .turn h2 { font-size: clamp(1.9rem, 3.5vw, 3.2rem); line-height: 1.45; }
@@ -121,7 +130,7 @@ html[lang='fa'] .turn h2 { font-size: clamp(1.9rem, 3.5vw, 3.2rem); line-height:
 .turn-words > p { max-inline-size: 30em; font-size: 1.1875rem; }
 html[lang='fa'] .turn-words > p { font-size: 1.0938rem; }
 .turn dl { display: grid; gap: .8rem; margin-block-start: .6rem; }
-.turn dt { color: #4a4212; }
+.turn dt { color: inherit; opacity: .78; }
 .turn dd a { font-weight: 600; font-size: 1.125rem; text-underline-offset: .25em; overflow-wrap: anywhere; }
 .turn h1 { font-size: clamp(2.3rem, 4.5vw, 4.1rem); line-height: 1.05; }
 .turn-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: center; }

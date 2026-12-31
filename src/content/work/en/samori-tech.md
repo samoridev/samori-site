@@ -29,4 +29,4 @@ Every change, from me, the admin panel or the content engine, lands on GitHub. G
 
 ## The design
 
-Deep green and yellow. Yellow only ever means one thing: a person decides here. You will find it on the approval card, on the step where the engine stops and asks, and on the contact section. Everything shown is real: real posts, real dates, real links. Demos say "Example".
+Black, white and lime, laid out as tiles of different sizes. Lime only ever means one thing: a person decides here. You will find it on the approval card, on the step where the engine stops and asks, and on the contact section. Everything shown is real: real posts, real dates, real links. Demos say "Example".
