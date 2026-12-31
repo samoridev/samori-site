@@ -218,3 +218,31 @@ html[lang='fa'] .t-contact h2 { font-size: clamp(1.6rem, 2.8vw, 2.6rem); line-he
 .bento .t-contact { background: var(--human); color: var(--on-human); }
 .t-contact dt { color: inherit; opacity: .78; }
 .t-contact .sheet { color: var(--ink); }
+
+/* ---------- round 3: four takes on sample 4 (black tiles, lime), [data-look^='m-'] ---------- */
+/* all four: numbers in lime pills, lime kickers and links on the dark tiles, the "about me" tile black */
+[data-look^='m-'] .num { display: inline-grid; place-items: center; justify-self: start; min-inline-size: 2.3rem; padding: .35rem .55rem; border-radius: 999px; background: var(--human); color: var(--on-human); }
+[data-look^='m-'] .t-me { background: var(--brand); color: var(--on-brand); }
+[data-look^='m-'] :is(.t-hero, .t-engine, .t-svc-head, .t-follow, .t-me, .t-also) :is(.more, .kicker) { color: var(--human); }
+[data-look='m-light'] .t-also { background: var(--brand); color: var(--on-brand); }
+/* on the black pages a dark button would vanish: sending and asking are a person's act, so they take the lime */
+:is([data-look='m-black'], [data-look='m-big'], [data-look='m-wire']) :is(.contact-form .btn, .ask .btn) { background: var(--human); color: var(--on-human); }
+
+/* m-big: the offer takes the whole first row, in very big type; the approval card and the photo stand under it */
+[data-look='m-big'] .t-hero { grid-column: 1 / -1; grid-row: span 1; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); grid-template-rows: auto; align-items: end; gap: 2rem 3rem; }
+html[lang][data-look='m-big'] .t-hero h1 { font-size: clamp(2.8rem, 6.2vw, 6.4rem); line-height: .98; letter-spacing: -.03em; }
+html[lang='fa'][data-look='m-big'] .t-hero h1 { font-size: clamp(2rem, 4vw, 4.1rem); line-height: 1.45; letter-spacing: 0; }
+html[lang][data-look='m-big'] .t-me p { font-size: clamp(1.3rem, 1.9vw, 1.85rem); }
+html[lang='fa'][data-look='m-big'] .t-me p { font-size: clamp(1.1rem, 1.5vw, 1.45rem); }
+
+/* m-wire: tiles are outlines on black, only the decide colour is a filled tile; labels in a monospace face */
+[data-look='m-wire'] .tile:not([data-turn]):not(.t-contact) { background: transparent; box-shadow: none; outline: 1px solid var(--line); outline-offset: -1px; }
+[data-look='m-wire'] .tile.t-hero:not([data-turn]):not(.t-contact) { background: radial-gradient(circle at 1px 1px, rgb(255 255 255 / .09) 1px, transparent 0) 0 0 / 22px 22px, radial-gradient(55% 60% at 100% 0%, var(--glow-a), transparent 70%); }
+[dir='rtl'][data-look='m-wire'] .tile.t-hero:not([data-turn]):not(.t-contact) { background: radial-gradient(circle at 1px 1px, rgb(255 255 255 / .09) 1px, transparent 0) 0 0 / 22px 22px, radial-gradient(55% 60% at 0% 0%, var(--glow-a), transparent 70%); }
+[data-look='m-wire'] .tile.t-proj:hover { outline-color: var(--human); }
+[data-look='m-wire'] .stages li { background: none; outline: 1px solid var(--line); outline-offset: -1px; }
+[data-look='m-wire'] .stages .mine { background: var(--human); outline: 0; }
+html[lang='en'][data-look='m-wire'] :is(.kicker, .bento h2.kicker, .num, .raw > span:first-child, .raw small, .msg-who, .bento time, .t-facts dt) { font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace; letter-spacing: 0; }
+@media (max-width: 700px) {
+  [data-look='m-big'] .t-hero { grid-template-columns: minmax(0, 1fr); }
+}

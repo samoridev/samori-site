@@ -43,6 +43,7 @@ const otherUrl = lang === 'en' ? alternates.fa : alternates.en;
 const LOOKS = {
   clay: '#8a2f10', night: '#1e1b4b', violet: '#231d52',
   electric: '#2340ff', tomato: '#d9321a', fuchsia: '#c2187a', mono: '#111111', lime: '#0c0d0a', navy: '#070b1f', ember: '#120c0a', neon: '#0d0918',
+  'm-light': '#111111', 'm-black': '#0a0a0a', 'm-big': '#0a0a0a', 'm-wire': '#0a0a0a',
 } as const;
 const look = (import.meta.env.PUBLIC_LOOK in LOOKS ? import.meta.env.PUBLIC_LOOK : 'clay') as keyof typeof LOOKS;
 ---

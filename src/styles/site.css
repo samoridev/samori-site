@@ -87,6 +87,21 @@
   --accent: #0d0d0c; --accent-soft: #ecf8c8; --human: #c6f432; --human-2: #d6ff52; --on-human: #141a02;
   --glow-a: rgb(198 244 50 / .38); --glow-b: rgb(198 244 50 / .12);
 }
+/* Round 3 (2026-12-31): the owner liked sample 4 (black and white with lime), most of all its black tiles and the lime.
+   Four takes on it; bento.css adds what changes besides colour ([data-look^='m-']). The lime stays the decide colour. */
+[data-look='m-light'] {
+  --paper: #efefea; --white: #fff; --mist: #e4e4dc; --ink: #0d0d0c; --quiet: #50504a; --line: #d8d8cf;
+  --brand: #111; --brand-deep: #000; --brand-lift: #2a2a2a; --on-brand: #fff; --on-brand-2: #c9c9c0;
+  --accent: #0d0d0c; --accent-soft: #ecf8c8; --human: #c6f432; --human-2: #d6ff52; --on-human: #141a02;
+  --glow-a: rgb(198 244 50 / .4); --glow-b: rgb(198 244 50 / .12);
+}
+:is([data-look='m-black'], [data-look='m-big'], [data-look='m-wire']) {
+  --paper: #0a0a0a; --white: #151515; --mist: #1d1d1d; --ink: #f2f2ee; --quiet: #a3a39a; --line: #2c2c2c;
+  --brand: #1b1b1b; --brand-deep: #111; --brand-lift: #2c2c2c; --on-brand: #fff; --on-brand-2: #bdbdb5;
+  --accent: #c6f432; --accent-soft: #171c08; --human: #c6f432; --human-2: #d6ff52; --on-human: #141a02;
+  --glow-a: rgb(198 244 50 / .42); --glow-b: rgb(198 244 50 / .1); --logo-filter: none;
+  --shadow: 0 0 0 1px rgb(255 255 255 / .06);
+}
 [data-look='lime'] {
   --paper: #0c0d0a; --white: #181a14; --mist: #20231b; --ink: #f1f3ea; --quiet: #a7ab9c; --line: #2d3026;
   --brand: #232f0a; --brand-deep: #161e05; --brand-lift: #33450f; --on-brand: #f4f9e6; --on-brand-2: #c8d6a0;
