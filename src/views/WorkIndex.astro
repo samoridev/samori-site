@@ -14,6 +14,7 @@ import Stages from '../components/Stages.astro';
 import { homeWords } from '../i18n/home';
 import { innerWords } from '../i18n/inner';
 import { href, type Lang } from '../i18n/ui';
+import { SITE } from '../site.config';
 import { news, page, work, workSlug } from '../lib/content';
 import phoneEn from '../assets/home/phone-en.jpg';
 import phoneFa from '../assets/home/phone-fa.jpg';
@@ -23,12 +24,20 @@ const { lang } = Astro.props;
 const w = innerWords(lang).work;
 const home = homeWords(lang).work;
 const copy = (await page(lang, 'work')).data;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: copy.title,
+  description: copy.seo_description ?? copy.description,
+  inLanguage: lang,
+  url: new URL(href(lang, '/work/'), SITE.url).href,
+};
 const items = await work(lang);
 const latest = await news(lang);
 const more: Record<string, string> = { 'content-engine': home.engine.more, 'samori-tech': home.site.more };
 const special = ['content-engine', 'samori-tech', 'site-assistant', 'voice-typer'];
 ---
-<Site lang={lang} title={copy.title} description={copy.description} path="/work/">
+<Site lang={lang} title={copy.title} seoTitle={copy.seo_title} description={copy.seo_description ?? copy.description} path="/work/" jsonld={jsonld}>
   <Opening heading={copy.heading} intro={copy.intro} />
   <div class="wrap cases">
     {items.map((i) => {

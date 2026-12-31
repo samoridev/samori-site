@@ -7,6 +7,7 @@ role: "طراحی و ساخت"
 stack: ["Astro", "n8n", "Claude Haiku", "GitHub Actions", "nginx", "Traefik"]
 order: 2
 repo: "https://github.com/samoridev/samori-site"
+seo_title: "samori.tech: سایت دوزبانه با دستیار هوشمند"
 ---
 ## هدف
 

@@ -8,6 +8,8 @@ stack: ["n8n", "OpenRouter", "Claude Haiku", "Telegram Bot API"]
 order: 3
 link: "https://t.me/SAMORIDEV_SUPPORTBOT"
 linkLabel: "باز کردن ربات تلگرام"
+seo_title: "دستیار هوشمند سایت و ربات پشتیبانی تلگرام | SAMORI"
+seo_description: "یک متن راهنما، دو جای پرسیدن: گفت‌وگوی همین سایت و یک ربات تلگرام. هر دو به زبان بازدیدکننده جواب می‌دهند و هر وقت لازم باشد گفت‌وگو را به من می‌سپارند."
 ---
 ## مسئله
 

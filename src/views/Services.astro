@@ -25,7 +25,7 @@ const faqLd = copy.faq.length
   ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: copy.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
   : undefined;
 ---
-<Site lang={lang} title={copy.title} description={copy.description} path="/services/" jsonld={faqLd}>
+<Site lang={lang} title={copy.title} seoTitle={copy.seo_title} description={copy.seo_description ?? copy.description} path="/services/" jsonld={faqLd}>
   <Opening heading={copy.heading} intro={copy.intro}>
     <nav class="jump" aria-label={UI[lang].nav.services}>{list.map((s) => <a href={`#${fileOf(s.id)}`}>{s.data.title}</a>)}</nav>
   </Opening>

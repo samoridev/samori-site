@@ -41,7 +41,7 @@ const jsonld = {
   author: { '@type': 'Person', '@id': `${SITE.url}/#person`, name: SITE.person.name, url: `${SITE.url}/about/` },
 };
 ---
-<Site lang={lang} title={d.title} description={d.summary} path={`/work/${slug}/`} alternates={alternates} jsonld={jsonld}>
+<Site lang={lang} title={d.title} seoTitle={d.seo_title} description={d.seo_description ?? d.summary} path={`/work/${slug}/`} alternates={alternates} jsonld={jsonld}>
   <article>
     <Opening heading={d.title} intro={d.summary} back={{ href: href(lang, '/work/'), label: t.back.work }}>
       {(d.link || d.repo) && (

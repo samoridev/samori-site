@@ -8,6 +8,8 @@ stack: ["n8n", "PostgreSQL", "OpenRouter", "Claude Haiku", "Claude Sonnet", "Gem
 order: 1
 link: "https://t.me/tech_pulse_en"
 linkLabel: "See the channel"
+seo_title: "Content Engine: AI News Channel Automation | SAMORI"
+seo_description: "An AI pipeline that researches, writes, illustrates and publishes a daily tech news channel in Persian and English. Every post waits for my approval."
 ---
 ## The problem
 

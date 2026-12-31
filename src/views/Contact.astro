@@ -9,15 +9,24 @@ import ContactForm from '../components/ContactForm.astro';
 import Reach from '../components/Reach.astro';
 import { bare } from '../i18n/home';
 import { innerWords } from '../i18n/inner';
-import type { Lang } from '../i18n/ui';
+import { href, type Lang } from '../i18n/ui';
+import { SITE } from '../site.config';
 import { page } from '../lib/content';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const copy = await page(lang, 'contact');
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: copy.data.title,
+  description: copy.data.seo_description ?? copy.data.description,
+  inLanguage: lang,
+  url: new URL(href(lang, '/contact/'), SITE.url).href,
+};
 const { Content } = await render(copy);
 ---
-<Site lang={lang} title={copy.data.title} description={copy.data.description} path="/contact/" ink>
+<Site lang={lang} title={copy.data.title} seoTitle={copy.data.seo_title} description={copy.data.seo_description ?? copy.data.description} path="/contact/" jsonld={jsonld} ink>
   <section class="turn turn-open dark">
     <div class="wrap turn-grid">
       <div class="turn-words">

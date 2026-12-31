@@ -5,6 +5,9 @@
 // `ink` and `paper` are still accepted from older pages and change nothing.
 // Share picture (og:image): the page's own picture when it has one (news photo, writing cover), otherwise its share
 // card made at build time (lib/share.ts), otherwise public/og-default.png.
+// Title: `seoTitle` (a page's own title for Google, from the optional `seo_title` field) is used as it is; otherwise
+// the page title gets " — SAMORI", unless that would pass 60 characters (Google cuts longer titles).
+// hreflang x-default points to the English page, or to the only version there is (paged lists have one language).
 // The JSON-LD block writes every "<" as \u003c, so a news title with "</script>" in it cannot end the block early.
 import '@fontsource-variable/inter/opsz.css';
 import '@fontsource-variable/estedad';
@@ -19,6 +22,7 @@ import { LANG_META, href, type Lang } from '../i18n/ui';
 interface Props {
   lang: Lang;
   title: string;
+  seoTitle?: string;
   description: string;
   /** path of this page without the /fa prefix, e.g. "/work/" */
   path: string;
@@ -32,11 +36,13 @@ interface Props {
   paper?: boolean;
 }
 
-const { lang, title, description, path, image, type = 'website', noindex = false, jsonld, published, ink = false, paper = false } = Astro.props;
+const { lang, title, seoTitle, description, path, image, type = 'website', noindex = false, jsonld, published, ink = false, paper = false } = Astro.props;
 const alternates = Astro.props.alternates ?? { en: href('en', path), fa: href('fa', path) };
 const meta = LANG_META[lang];
 const canonical = new URL(href(lang, path), SITE.url).href;
-const fullTitle = title.includes(SITE.name) ? title : `${title} — ${SITE.name}`;
+const named = `${title} — ${SITE.name}`;
+const fullTitle = seoTitle || (title.includes(SITE.name) || named.length > 60 ? title : named);
+const xDefault = alternates.en ?? alternates.fa;
 const ogImage = new URL(image ?? (await cardFor(lang, path)) ?? '/og-default.png', SITE.url).href;
 const otherUrl = lang === 'en' ? alternates.fa : alternates.en;
 ---
@@ -51,7 +57,7 @@ const otherUrl = lang === 'en' ? alternates.fa : alternates.en;
     <link rel="canonical" href={canonical} />
     {alternates.en && <link rel="alternate" hreflang="en" href={new URL(alternates.en, SITE.url).href} />}
     {alternates.fa && <link rel="alternate" hreflang="fa" href={new URL(alternates.fa, SITE.url).href} />}
-    {alternates.en && <link rel="alternate" hreflang="x-default" href={new URL(alternates.en, SITE.url).href} />}
+    {xDefault && <link rel="alternate" hreflang="x-default" href={new URL(xDefault, SITE.url).href} />}
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#ffffff" />
     <meta name="color-scheme" content="light" />

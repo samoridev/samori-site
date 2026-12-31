@@ -1,6 +1,27 @@
 import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
 import sitemap from '@astrojs/sitemap';
+import { readdirSync, readFileSync } from 'node:fs';
+
+// Sitemap dates (<lastmod>): the `updated` or `date` of every news story and post, read from its Markdown file,
+// so Google sees what is new. The URL rule is the one in src/lib/content.ts: `permalink`, else the file name
+// without its leading date.
+const lastmods = new Map();
+for (const [dir, section] of [['news', 'news'], ['posts', 'writing']]) {
+  for (const lang of ['en', 'fa']) {
+    let files = [];
+    try { files = readdirSync(`./src/content/${dir}/${lang}`).filter((f) => f.endsWith('.md')); } catch { continue; }
+    for (const f of files) {
+      const head = readFileSync(`./src/content/${dir}/${lang}/${f}`, 'utf8').split(/^---\s*$/m)[1] ?? '';
+      const field = (k) => head.match(new RegExp(`^${k}:\\s*["']?([^"'\\n]+)`, 'm'))?.[1]?.trim();
+      const when = new Date(field('updated') ?? field('date') ?? '');
+      if (Number.isNaN(when.getTime())) continue;
+      const slug = field('permalink') ?? f.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, '');
+      lastmods.set(`https://samori.tech${lang === 'fa' ? '/fa' : ''}/${section}/${slug}/`, when.toISOString());
+    }
+  }
+}
+
 
 // Headings and list items on the site carry no emoji. The engine writes some with one at either end (its Telegram habit);
 // they are taken off here, so the files of the engine stay as they are.
@@ -40,6 +61,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/admin/'),
+      serialize: (item) => (lastmods.has(item.url) ? { ...item, lastmod: lastmods.get(item.url) } : item),
       i18n: { defaultLocale: 'en', locales: { en: 'en-US', fa: 'fa-IR' } },
     }),
   ],

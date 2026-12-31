@@ -3,6 +3,7 @@ title: "Inside a content engine that asks before it posts"
 description: "How a set of n8n workflows runs a daily tech channel, and why the hard parts have little to do with the model."
 date: 2026-12-09T15:00:00Z
 tags: ["Content engine", "n8n", "Automation"]
+seo_description: "How a set of n8n workflows runs a daily tech channel in Persian and English, and why the hard parts have little to do with the model."
 ---
 A daily news channel is a small factory. Someone reads dozens of sources, decides which few stories matter, writes them in a consistent voice, finds or makes an image and posts at the right time, every day, without exceptions.
 

@@ -14,6 +14,8 @@ shots:
     alt: "A Python exercise, written and checked inside the phone's browser"
   - image: "../images/planner-progress.png"
     alt: "This week's progress: real hours, coding hours, finished blocks and solved exercises"
+seo_title: "SAMORI Planner, a Persian Planner App for iPhone"
+seo_description: "A Persian iPhone app for my own days: focused time blocks, lock-screen reminders, Python exercises in the browser, and an AI assistant that plans."
 ---
 ## Why I built it
 

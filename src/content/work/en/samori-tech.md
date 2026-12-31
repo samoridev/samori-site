@@ -7,6 +7,7 @@ role: "Design and build"
 stack: ["Astro", "n8n", "Claude Haiku", "GitHub Actions", "nginx", "Traefik"]
 order: 2
 repo: "https://github.com/samoridev/samori-site"
+seo_title: "samori.tech: Bilingual Site with an AI Assistant | SAMORI"
 ---
 ## Goals
 

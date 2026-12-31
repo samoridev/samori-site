@@ -48,7 +48,7 @@ const jsonld = {
   },
 };
 ---
-<Site lang={lang} title={d.title} description={d.description} path="/about/" jsonld={jsonld}>
+<Site lang={lang} title={d.title} seoTitle={d.seo_title} description={d.seo_description ?? d.description} path="/about/" jsonld={jsonld}>
   <Opening heading={d.heading} intro={d.intro} />
   <section class="wrap story">
     <div class="prose"><Content /></div>

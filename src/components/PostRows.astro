@@ -1,17 +1,19 @@
 ---
 // Posts as wide rows: title, one line, reading time. Used on the home page, the writing page and under a post.
+// `level`: the heading tag of each title. 2 on the writing page (right under its H1), 3 where the list sits under an H2.
 import { href, UI, type Lang } from '../i18n/ui';
 import { formatDate, postSlug, readingMinutes, type Post } from '../lib/content';
 
-interface Props { lang: Lang; posts: Post[]; dates?: boolean }
-const { lang, posts, dates = false } = Astro.props;
+interface Props { lang: Lang; posts: Post[]; dates?: boolean; level?: 2 | 3 }
+const { lang, posts, dates = false, level = 3 } = Astro.props;
+const H = level === 2 ? 'h2' : 'h3';
 const t = UI[lang];
 ---
 {posts.length === 0 ? <p>{t.noPosts}</p> : (
   <ul>
     {posts.map((p) => (
       <li><a href={href(lang, `/writing/${postSlug(p)}/`)}>
-        <h3>{p.data.title}</h3>
+        <H>{p.data.title}</H>
         <p>{p.data.description}</p>
         <span>{dates && <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, lang)}</time>} {t.readTime(readingMinutes(p.body ?? '', lang))}</span>
       </a></li>

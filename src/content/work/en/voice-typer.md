@@ -7,6 +7,8 @@ role: "Design and build, a personal tool"
 stack: ["Python", "Whisper on Groq", "Groq language models", "Windows"]
 order: 5
 repo: "https://github.com/samoridev/voice-typer"
+seo_title: "Voice Typer: Persian Voice Typing for Windows | SAMORI"
+seo_description: "Persian push-to-talk dictation for Windows: hold Caps Lock, speak, let go, and the text is typed into any app. Whisper hears it, a language model fixes it."
 ---
 ## Why I built it
 

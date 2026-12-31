@@ -1,0 +1,29 @@
+# SAMORI
+
+> SAMORI is the work name of Morteza Safaeian, an AI automation engineer in New York. He builds n8n automations, content engines, AI assistants and websites for founders and small teams. Every system asks a person before anything goes out. The site is in English and Persian (Farsi).
+
+## Services
+
+- [Services](https://samori.tech/services/): workflow automation with n8n, content engines, AI assistants and support bots, AI visuals and short video, website design.
+- [Contact](https://samori.tech/contact/): start a project.
+
+## Projects (all running today)
+
+- [Content Engine](https://samori.tech/work/content-engine/): an AI pipeline that researches, writes, illustrates and publishes a daily tech news channel in Persian and English; every post waits for the owner's approval.
+- [Site assistant and support bot](https://samori.tech/work/site-assistant/): the chat on this site and a Telegram bot, answering in the visitor's language.
+- [samori.tech](https://samori.tech/work/samori-tech/): this bilingual site; its news section is filled by the content engine after approval.
+- [SAMORI Planner](https://samori.tech/work/samori-planner/): a Persian planner app for iPhone.
+- [Voice Typer](https://samori.tech/work/voice-typer/): Persian push-to-talk dictation for Windows.
+
+## Reading
+
+- [About Morteza Safaeian](https://samori.tech/about/)
+- [Writing](https://samori.tech/writing/): notes on building AI systems that do real work.
+- [AI news, explained](https://samori.tech/news/): daily AI and tech news in plain words, with the original source of each story.
+- [Persian version of the site](https://samori.tech/fa/)
+
+## Elsewhere
+
+- LinkedIn: https://www.linkedin.com/in/morteza-safaeian/
+- GitHub: https://github.com/samoridev
+- Telegram channels: https://t.me/tech_pulse_en (English), https://t.me/tech_pulse_fa (Persian)

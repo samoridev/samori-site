@@ -7,6 +7,8 @@ role: "طراحی و ساخت، ابزار شخصی"
 stack: ["Python", "Whisper on Groq", "Groq language models", "Windows"]
 order: 5
 repo: "https://github.com/samoridev/voice-typer"
+seo_title: "تایپ صوتی فارسی برای ویندوز (Voice Typer) | SAMORI"
+seo_description: "دیکته‌ی فارسی برای ویندوز: Caps Lock را نگه دارید، حرف بزنید، رها کنید؛ متن در هر برنامه‌ای تایپ می‌شود. Whisper می‌شنود و یک مدل زبانی املا را درست می‌کند."
 ---
 ## چرا ساختمش
 

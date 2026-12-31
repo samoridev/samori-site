@@ -27,4 +27,5 @@ faq:
     a: "Yes: company and personal sites, landing pages and online shops, with hosting, domain and basic SEO. Each project is priced after a short conversation, and you get support after launch."
   - q: "Do you work with clients outside New York?"
     a: "Yes. The work is done remotely, and calls are scheduled at a time that suits you."
+seo_title: "AI Automation Services: n8n, Agents, Chatbots | SAMORI"
 ---

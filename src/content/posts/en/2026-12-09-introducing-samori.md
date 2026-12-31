@@ -4,6 +4,8 @@ description: "Why this site exists, what I build, and what you will find here."
 date: 2026-12-09T16:00:00Z
 updated: 2026-12-27T12:00:00Z
 tags: ["SAMORI"]
+seo_title: "Introducing SAMORI: AI Systems That Ask First"
+seo_description: "Why this site exists, what I build (AI automations with n8n, content engines and assistants that ask before they act) and what you will find here."
 ---
 SAMORI is where I build, and write about, AI systems that do real work.
 

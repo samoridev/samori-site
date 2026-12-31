@@ -8,6 +8,8 @@ stack: ["n8n", "PostgreSQL", "OpenRouter", "Claude Haiku", "Claude Sonnet", "Gem
 order: 1
 link: "https://t.me/tech_pulse_fa"
 linkLabel: "دیدن کانال"
+seo_title: "موتور تولید محتوا: کانال خبری خودکار با هوش مصنوعی"
+seo_description: "خط تولید هوش مصنوعی که هر روز یک کانال خبری تکنولوژی را به فارسی و انگلیسی اداره می‌کند؛ از پژوهش تا تصویر و انتشار، و هر پست منتظر تأیید من است."
 ---
 ## مسئله
 

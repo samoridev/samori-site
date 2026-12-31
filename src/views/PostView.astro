@@ -36,7 +36,7 @@ const jsonld = {
   ...(d.cover ? { image: new URL(d.cover, SITE.url).href } : {}),
 };
 ---
-<Site lang={lang} title={d.title} description={d.description} path={`/writing/${slug}/`} alternates={alternates}
+<Site lang={lang} title={d.title} seoTitle={d.seo_title} description={d.seo_description ?? d.description} path={`/writing/${slug}/`} alternates={alternates}
       type="article" image={d.cover} jsonld={jsonld} published={d.date}>
   <Reading lang={lang} back={{ href: href(lang, '/writing/'), label: t.back.writing }} title={d.title} description={d.description} date={d.date}
            body={entry.body ?? ''} cover={d.cover} alt={d.coverAlt} translation={tr && href(other(lang), `/writing/${postSlug(tr)}/`)}>

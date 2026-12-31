@@ -24,6 +24,8 @@ tools:
     items: ["Astro", "HTML and CSS", "Right-to-left layouts", "Progressive web apps", "Web Push", "SEO basics"]
   - title: "Running it"
     items: ["Docker", "Coolify", "Traefik", "nginx", "GitHub Actions", "Linux servers"]
+seo_title: "About Morteza Safaeian, AI Automation Engineer | SAMORI"
+seo_description: "Morteza Safaeian, AI automation engineer in New York. I build n8n automations, content engines, AI assistants and websites, and a person approves what goes out."
 ---
 It started with automating my own work. The first serious system was a content engine for a Persian-language tech channel: it reads the news, drafts posts in the channel's voice, makes the images and publishes on schedule. Nothing goes out until I approve it from my phone. Since December 2026 it also runs an English edition, writes the news section of this site and drafts my LinkedIn posts.
 

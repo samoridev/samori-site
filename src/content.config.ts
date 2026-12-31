@@ -12,6 +12,8 @@ const posts = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    seo_title: z.string().optional(),       // <title> for Google only; the page shows `title`
+    seo_description: z.string().optional(), // meta description for Google only
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     // URL part of the post (latin); default: the file name without its date
@@ -56,6 +58,8 @@ const work = defineCollection({
   schema: ({ image }) => z.object({
     title: z.string(),
     summary: z.string(),
+    seo_title: z.string().optional(),       // <title> for Google only; the page shows `title`
+    seo_description: z.string().optional(), // meta description for Google only
     status: z.enum(['live', 'building', 'planned']),
     year: z.coerce.string(),
     role: z.string().optional(),
@@ -88,6 +92,8 @@ const pages = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    seo_title: z.string().optional(),       // <title> for Google only; the page shows `title`
+    seo_description: z.string().optional(), // meta description for Google only
     heading: z.string(),
     intro: z.string().optional(),
     now: z.string().optional(),

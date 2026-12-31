@@ -19,13 +19,22 @@ const all = await posts(lang);
 const pages = Math.max(1, Math.ceil(all.length / SITE.postsPerPage));
 const list = all.slice((n - 1) * SITE.postsPerPage, n * SITE.postsPerPage);
 const path = n === 1 ? '/writing/' : `/writing/page/${n}/`;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: copy.title,
+  description: copy.seo_description ?? copy.description,
+  inLanguage: lang,
+  url: new URL(href(lang, path), SITE.url).href,
+};
 ---
-<Site lang={lang} title={n === 1 ? copy.title : `${copy.title} · ${t.page(n)}`} description={copy.description}
-      path={path} alternates={n === 1 ? undefined : { [lang]: href(lang, path) }}>
+<Site lang={lang} title={n === 1 ? copy.title : `${copy.title} · ${t.page(n)}`} seoTitle={n === 1 ? copy.seo_title : undefined}
+      description={n === 1 ? (copy.seo_description ?? copy.description) : `${copy.seo_description ?? copy.description} (${t.page(n)})`}
+      path={path} alternates={n === 1 ? undefined : { [lang]: href(lang, path) }} jsonld={jsonld}>
   <Opening heading={copy.heading} intro={n === 1 ? copy.intro : t.page(n)} />
   <section class="notes notes-page">
     <div class="wrap">
-      <PostRows lang={lang} posts={list} dates />
+      <PostRows lang={lang} posts={list} dates level={2} />
       <Pager lang={lang} base="/writing/" n={n} pages={pages} />
     </div>
   </section>

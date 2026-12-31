@@ -78,6 +78,8 @@ collections:
     fields:
       - { label: Title, name: title, widget: string, i18n: true }
       - { label: Summary, name: description, widget: text, i18n: true, hint: "One or two sentences. Shown in lists and in search results." }
+      - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true, hint: "Only for Google and link previews, 50-60 characters. Empty: the title above, plus \" — SAMORI\" when it fits." }
+      - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true, hint: "Only for Google, 120-160 characters. Empty: the summary above." }
       - { label: Date, name: date, widget: datetime, i18n: duplicate }
       - { label: Updated, name: updated, widget: datetime, required: false, i18n: duplicate }
       - label: Address
@@ -124,6 +126,8 @@ collections:
     fields:
       - { label: Title, name: title, widget: string, i18n: true }
       - { label: Summary, name: summary, widget: text, i18n: true }
+      - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true, hint: "Only for Google and link previews, 50-60 characters. Empty: the title above, plus \" — SAMORI\" when it fits." }
+      - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true, hint: "Only for Google, 120-160 characters. Empty: the summary above." }
       - label: Status
         name: status
         widget: select
@@ -212,6 +216,8 @@ collections:
         fields:
           - { label: Browser title, name: title, widget: string, i18n: true }
           - { label: Search description, name: description, widget: text, i18n: true }
+          - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true, hint: "Only for Google and link previews, 50-60 characters. Empty: the title above, plus \" — SAMORI\" when it fits." }
+          - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true, hint: "Only for Google, 120-160 characters. Empty: the summary above." }
           - { label: Heading, name: heading, widget: string, i18n: true }
           - { label: Intro, name: intro, widget: text, required: false, i18n: true }
           - label: How I work (steps)
@@ -237,6 +243,8 @@ collections:
         fields:
           - { label: Browser title, name: title, widget: string, i18n: true }
           - { label: Search description, name: description, widget: text, i18n: true }
+          - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true, hint: "Only for Google and link previews, 50-60 characters. Empty: the title above, plus \" — SAMORI\" when it fits." }
+          - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true, hint: "Only for Google, 120-160 characters. Empty: the summary above." }
           - { label: Heading, name: heading, widget: string, i18n: true }
           - { label: Intro, name: intro, widget: text, required: false, i18n: true }
       - name: writing
@@ -246,6 +254,8 @@ collections:
         fields:
           - { label: Browser title, name: title, widget: string, i18n: true }
           - { label: Search description, name: description, widget: text, i18n: true }
+          - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true, hint: "Only for Google and link previews, 50-60 characters. Empty: the title above, plus \" — SAMORI\" when it fits." }
+          - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true, hint: "Only for Google, 120-160 characters. Empty: the summary above." }
           - { label: Heading, name: heading, widget: string, i18n: true }
           - { label: Intro, name: intro, widget: text, required: false, i18n: true }
       - name: about
@@ -255,6 +265,8 @@ collections:
         fields:
           - { label: Browser title, name: title, widget: string, i18n: true }
           - { label: Search description, name: description, widget: text, i18n: true }
+          - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true, hint: "Only for Google and link previews, 50-60 characters. Empty: the title above, plus \" — SAMORI\" when it fits." }
+          - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true, hint: "Only for Google, 120-160 characters. Empty: the summary above." }
           - { label: Heading, name: heading, widget: string, i18n: true }
           - { label: Intro, name: intro, widget: text, required: false, i18n: true }
           - { label: Principles, name: principles, widget: list, required: false, i18n: true }
@@ -276,6 +288,8 @@ collections:
         fields:
           - { label: Browser title, name: title, widget: string, i18n: true }
           - { label: Search description, name: description, widget: text, i18n: true }
+          - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true, hint: "Only for Google and link previews, 50-60 characters. Empty: the title above, plus \" — SAMORI\" when it fits." }
+          - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true, hint: "Only for Google, 120-160 characters. Empty: the summary above." }
           - { label: Heading, name: heading, widget: string, i18n: true }
           - { label: Intro, name: intro, widget: text, required: false, i18n: true }
           - { label: Side text, name: body, widget: markdown, i18n: true }

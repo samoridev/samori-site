@@ -8,6 +8,8 @@ stack: ["n8n", "OpenRouter", "Claude Haiku", "Telegram Bot API"]
 order: 3
 link: "https://t.me/SAMORIDEV_SUPPORTBOT"
 linkLabel: "Open the Telegram bot"
+seo_title: "AI Site Assistant and Telegram Support Bot | SAMORI"
+seo_description: "One brief, two places to ask: the chat on this site and a Telegram bot. Both answer in the visitor's language and hand the chat to me when they should."
 ---
 ## The problem
 
