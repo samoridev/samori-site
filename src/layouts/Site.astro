@@ -38,9 +38,12 @@ const canonical = new URL(href(lang, path), SITE.url).href;
 const fullTitle = title.includes(SITE.name) ? title : `${title} — ${SITE.name}`;
 const ogImage = new URL(image ?? (await cardFor(lang, path)) ?? '/og-default.png', SITE.url).href;
 const otherUrl = lang === 'en' ? alternates.fa : alternates.en;
-// Design 8 samples: the colour set of the build (styles/site.css, [data-look]). Set PUBLIC_LOOK=clay|night|violet before
+// Design 8 samples: the colour set of the build (styles/site.css, [data-look]). Set PUBLIC_LOOK to one of LOOKS before
 // `npm run build`; without it the build uses clay. The bar colour of a phone browser follows it.
-const LOOKS = { clay: '#8a2f10', night: '#1e1b4b', violet: '#231d52' } as const;
+const LOOKS = {
+  clay: '#8a2f10', night: '#1e1b4b', violet: '#231d52',
+  electric: '#2340ff', tomato: '#d9321a', fuchsia: '#c2187a', mono: '#111111', lime: '#0c0d0a', navy: '#070b1f', ember: '#120c0a', neon: '#0d0918',
+} as const;
 const look = (import.meta.env.PUBLIC_LOOK in LOOKS ? import.meta.env.PUBLIC_LOOK : 'clay') as keyof typeof LOOKS;
 ---
 <!doctype html>

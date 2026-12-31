@@ -23,7 +23,7 @@ time { color: var(--quiet); font-size: .9688rem; }
 /* ---------- the stages of the content engine; the yellow one is mine ---------- */
 .stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
 .stages li { display: grid; place-items: center; min-block-size: clamp(56px, 6.4vw, 92px); padding: .5rem; border-radius: 20px; background: rgb(255 255 255 / .1); text-align: center; font-weight: 600; font-size: clamp(1.0625rem, 1.35vw, 1.2rem); }
-.stages .mine { background: var(--human); color: var(--ink); }
+.stages .mine { background: var(--human); color: var(--on-human); }
 
 /* ---------- the proofs of the five services ---------- */
 .flow { display: grid; align-content: center; gap: 1.7rem; }
@@ -43,7 +43,7 @@ html[lang='fa'] .feed a { line-height: 1.75; }
 .talk { display: grid; grid-template-rows: 1fr; align-items: start; justify-items: end; gap: .6rem; }
 .talk p { justify-self: start; max-inline-size: 88%; margin-block-end: .8rem; padding: 1rem 1.2rem; border-radius: 20px; border-start-start-radius: 5px; background: var(--white); }
 .talk span { display: block; }
-.talk button { min-block-size: 48px; padding: .5rem 1.25rem; border: 0; border-radius: 20px; border-start-end-radius: 5px; background: var(--brand); color: #fff; font-weight: 500; cursor: pointer; transition: background-color .18s; }
+.talk button { min-block-size: 48px; padding: .5rem 1.25rem; border: 0; border-radius: 20px; border-start-end-radius: 5px; background: var(--brand); color: var(--on-brand); font-weight: 500; cursor: pointer; transition: background-color .18s; }
 .talk button:hover { background: var(--brand-lift); }
 
 .posters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; align-items: start; align-content: center; }
@@ -96,7 +96,7 @@ html[lang='fa'] .ask label { font-size: 1.0938rem; }
 .ask div:focus-within { outline: 3px solid rgb(35 29 82 / .3); }
 .ask input { flex: 1; padding-inline: 1.1rem; border: 0; outline: 0; background: none; font-size: 1rem; }
 .ask ::placeholder { color: #6c6890; opacity: 1; }
-.ask .btn { min-block-size: 48px; background: var(--brand); color: #fff; }
+.ask .btn { min-block-size: 48px; background: var(--brand); color: var(--on-brand); }
 .ask .btn:hover { background: var(--brand-lift); }
 
 /* ---------- 9. notes ---------- */
