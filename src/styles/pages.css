@@ -29,6 +29,12 @@ html[lang='fa'] .prose ol { list-style-type: persian; }
 .prose code { padding: .1em .4em; border-radius: 6px; background: var(--mist); font-size: .9em; direction: ltr; unicode-bidi: isolate; }
 .prose pre { overflow-x: auto; padding: 1.1rem 1.3rem; border-radius: 12px; background: var(--mist); direction: ltr; text-align: left; }
 .prose pre code { padding: 0; background: none; }
+/* code colours (classes from astro.config.mjs); no blue here: blue only means "a person decides" */
+.tok-key { font-weight: 600; }
+.tok-text { color: #1a6b45; }
+.tok-value { color: #8a4b08; }
+.tok-name { color: #6b3fa0; }
+.tok-note { color: #646d7a; }
 .prose img { border-radius: var(--r); box-shadow: 0 0 0 1px rgb(0 0 0 / .06); }
 .prose table { display: block; overflow-x: auto; border-collapse: collapse; }
 .prose :is(th, td) { padding: .55rem .9rem; border: 1px solid var(--line); text-align: start; }
@@ -363,3 +369,8 @@ html[lang] .after .prose ol {
   .read .prose > p { hyphens: manual; }
   html[lang='en'] .read .prose > p { text-align: start; }
 }
+
+/* ---------- a plain page of text (privacy) ---------- */
+.plain { padding-block: clamp(2.5rem, 5vw, 4rem) clamp(4rem, 8vw, 6rem); }
+.plain .prose { max-inline-size: 44em; font-size: 1.0625rem; line-height: 1.75; }
+html[lang='fa'] .plain .prose { line-height: 2.1; }

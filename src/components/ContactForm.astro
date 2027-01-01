@@ -1,7 +1,7 @@
 ---
 // Contact form: sends to the n8n workflow "SAMORI · Site contact", which forwards it to the owner's Telegram.
 // Spam guards: a hidden field people never fill, and a minimum time on the page before sending.
-import { UI, type Lang } from '../i18n/ui';
+import { UI, href, type Lang } from '../i18n/ui';
 import { SITE } from '../site.config';
 
 interface Props { lang: Lang }
@@ -44,7 +44,7 @@ const strings = JSON.stringify({ sending: f.sending, send: f.send, ok: f.ok, fai
   </div>
   <div class="form-foot">
     <button class="btn" type="submit">{f.send}</button>
-    <p class="form-note">{f.privacy}</p>
+    <p class="form-note">{f.privacy} <a href={href(lang, '/privacy/')}>{f.privacyMore}</a></p>
   </div>
   <p class="form-status" role="status" aria-live="polite"></p>
 </form>

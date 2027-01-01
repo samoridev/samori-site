@@ -1,7 +1,7 @@
 ---
 title: "Prompt pack: the prompts my content engine runs on"
 summary: "Four tested prompts from a content engine that runs every day: a news article writer, a strict managing editor, a LinkedIn post in your own voice, and a site assistant that hands visitors over to a person."
-seo_title: "Free AI Prompt Pack: Articles, Editor, LinkedIn, Support Bot | SAMORI"
+seo_title: "Free AI Prompt Pack: Articles, Editor, LinkedIn | SAMORI"
 seo_description: "Download four tested AI prompts from a live content engine: news article writer, managing editor review, LinkedIn posts in your voice, and a site support assistant."
 file: "/downloads/samori-prompt-pack.md"
 format: "Markdown file"

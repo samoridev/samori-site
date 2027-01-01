@@ -4,6 +4,8 @@ description: "See how to make n8n send every AI draft to Telegram with Approve a
 date: 2026-12-31T20:35:13Z
 permalink: "approve-ai-drafts-telegram-n8n"
 kind: "guide"
+image: "../images/approve-ai-drafts-telegram-n8n-en.png"
+imageAlt: "The workflow of this guide: a schedule starts it, AI writes a draft, Telegram asks a person, and only an approved draft is posted to the channel."
 learn: ["Why an approval step beats trusting AI to post alone", "How n8n's Send and Wait for Response works in Telegram", "The steps to build the simplest approval flow", "What my full version adds: edit, photo swap, timing"]
 tags: ["n8n", "Telegram", "AI automation", "approval", "OpenRouter"]
 template: "telegram-approval"

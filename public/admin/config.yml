@@ -347,6 +347,18 @@ collections:
           - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true }
           - { label: Heading, name: heading, widget: string, i18n: true }
           - { label: Intro, name: intro, widget: text, required: false, i18n: true }
+      - name: privacy
+        label: Privacy page
+        file: "src/content/pages/{{locale}}/privacy.md"
+        i18n: true
+        fields:
+          - { label: Browser title, name: title, widget: string, i18n: true }
+          - { label: Search description, name: description, widget: text, i18n: true }
+          - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true }
+          - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true }
+          - { label: Heading, name: heading, widget: string, i18n: true }
+          - { label: Intro, name: intro, widget: text, required: false, i18n: true }
+          - { label: Text, name: body, widget: markdown, i18n: true }
       - name: about
         label: About page
         file: "src/content/pages/{{locale}}/about.md"

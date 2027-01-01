@@ -35,3 +35,6 @@ jobs:
           git add -A
           git commit -q -m "build ${GITHUB_SHA::7}"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" live
+      - name: Tell Bing about new pages (IndexNow)
+        continue-on-error: true
+        run: node scripts/indexnow.mjs

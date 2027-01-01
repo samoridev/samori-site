@@ -3,7 +3,7 @@
 // which keeps the email (the owner sees them with /leads in the engine bot) and answers with the file's address; the
 // link then shows here. Spam guards as on the contact form: a hidden field and a minimum time on the page.
 // The file itself is public (public/downloads/): this is a soft gate, not a lock.
-import { UI, type Lang } from '../i18n/ui';
+import { UI, href, type Lang } from '../i18n/ui';
 import { SITE } from '../site.config';
 
 interface Props { lang: Lang; resource: string; file: string }
@@ -28,7 +28,7 @@ const id = `dl-${resource}`;
   </div>
   <div class="form-foot">
     <button class="btn" type="submit">{f.button}</button>
-    <p class="form-note">{f.privacy}</p>
+    <p class="form-note">{f.privacy} <a href={href(lang, '/privacy/')}>{f.privacyMore}</a></p>
   </div>
   <p class="form-status" role="status" aria-live="polite"></p>
   <p class="download-ready" hidden>{f.ok} <a class="btn" href={file} download>{f.file}</a></p>

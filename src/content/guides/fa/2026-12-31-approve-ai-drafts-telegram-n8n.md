@@ -4,6 +4,8 @@ description: "یاد بگیرید n8n هر پیش‌نویس AI را با دکم
 date: 2026-12-31T20:35:13Z
 permalink: "approve-ai-drafts-telegram-n8n"
 kind: "guide"
+image: "../images/approve-ai-drafts-telegram-n8n-fa.png"
+imageAlt: "workflow همین آموزش: یک زمان‌بند شروعش می‌کند، هوش مصنوعی پیش‌نویس می‌نویسد، تلگرام از آدم می‌پرسد و فقط پیش‌نویس تأییدشده در کانال منتشر می‌شود."
 learn: ["چرا مرحله‌ی تأیید از اعتماد کورکورانه به AI بهتر است", "«Send and Wait for Response» در n8n چطور کار می‌کند", "قدم‌های ساخت ساده‌ترین جریان تأیید", "نسخه‌ی کامل من چه چیزهایی اضافه دارد"]
 tags: ["n8n", "Telegram", "اتوماسیون هوش مصنوعی", "تأیید", "OpenRouter"]
 template: "telegram-approval"

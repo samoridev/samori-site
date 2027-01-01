@@ -230,6 +230,7 @@ main .dark a:not([class]) { color: #fff; text-decoration-color: rgb(255 255 255 
 .contact-form .btn { background: var(--brand); color: var(--on-brand); box-shadow: none; }
 .contact-form .btn:hover { background: var(--brand-lift); }
 .form-note { flex: 1 1 16rem; font-size: .875rem; line-height: 1.6; color: var(--quiet); }
+body .contact-form .form-foot .form-note a:not([class]) { color: inherit; text-decoration: underline; text-underline-offset: .2em; }  /* the form is a white sheet on a dark band, where links are white */
 .form-status { font-weight: 500; }
 .form-status:empty { display: none; }
 .form-status.is-ok { color: var(--ink); }
@@ -317,4 +318,16 @@ html[lang='fa'] [dir='auto']:placeholder-shown { direction: rtl; } /* an empty f
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- two phone fixes (2027-01-01) ---------- */
+/* in Persian the logo stood in the middle of the phone's top bar: .brand is ltr, so its auto margin fell on the wrong side */
+@media (max-width: 1000px) { [dir='rtl'] .brand { margin-inline: auto 0; } }
+.chat-ico { display: none; inline-size: 22px; block-size: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 900px) {
+  /* the assistant button is a small circle on phones, so it no longer covers the text */
+  .chat-toggle { justify-content: center; inline-size: 50px; min-block-size: 50px; padding: 0; border-radius: 50%; }
+  .chat-toggle .chat-dot { position: absolute; inset-block-start: 3px; inset-inline-end: 3px; inline-size: 11px; block-size: 11px; border: 2px solid #fff; }
+  .chat-toggle .chat-word { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  .chat-toggle .chat-ico { display: block; }
 }

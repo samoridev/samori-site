@@ -1,0 +1,21 @@
+---
+// Privacy: what the site keeps, why and for how long (src/content/pages/*/privacy.md). Linked from the footer and from
+// both forms. Every sentence there is a fact about the system: change the text when the system changes.
+import { render } from 'astro:content';
+import Site from '../layouts/Site.astro';
+import '../styles/parts.css';
+import '../styles/pages.css';
+import Opening from '../components/Opening.astro';
+import { type Lang } from '../i18n/ui';
+import { page } from '../lib/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const copy = await page(lang, 'privacy');
+const d = copy.data;
+const { Content } = await render(copy);
+---
+<Site lang={lang} title={d.title} seoTitle={d.seo_title} description={d.seo_description ?? d.description} path="/privacy/">
+  <Opening heading={d.heading} intro={d.intro} />
+  <section class="wrap plain"><div class="prose"><Content /></div></section>
+</Site>

@@ -39,6 +39,6 @@ const person = lang === 'fa' ? `${SITE.person.nameFa}، ${SITE.person.jobTitleFa
   </div>
   <p class="wrap foot-end">
     <span>© {lang === 'fa' ? year.toLocaleString('fa-IR', { useGrouping: false }) : year} SAMORI. {t.footer.rights}</span>
-    <span>{t.footer.based}</span>
+    <span><a href={href(lang, '/privacy/')}>{t.footer.privacy}</a> · {t.footer.based}</span>
   </p>
 </footer>

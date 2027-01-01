@@ -40,12 +40,25 @@ const noEmoji = {
   listItem: (node, ctx) => trim(node.children[0]?.type === 'paragraph' ? node.children[0].children : undefined, ctx),
 };
 
+// Code in guides: the highlighter writes colours as style="…", which the server's security rule blocks, so the code had
+// no colours at all. Here each colour becomes a class; the colours themselves are in src/styles/pages.css (.tok-…).
+const TOKENS = { '#D73A49': 'tok-key', '#032F62': 'tok-text', '#6A737D': 'tok-note', '#005CC5': 'tok-value', '#6F42C1': 'tok-name', '#E36209': 'tok-value', '#22863A': 'tok-name' };
+const colourClasses = {
+  name: 'colour-classes',
+  pre: (node) => { delete node.properties.style; },
+  span: (node) => {
+    const colour = String(node.properties.style ?? '').match(/color:\s*(#[0-9a-f]{6})/i)?.[1]?.toUpperCase();
+    delete node.properties.style;
+    if (TOKENS[colour]) node.properties.class = TOKENS[colour];
+  },
+};
+
 // samori.tech: a static site. Every page is built ahead of time; the server only hands out files.
 // English lives at /, Persian at /fa/ (routes are plain files under src/pages and src/pages/fa).
 export default defineConfig({
   site: 'https://samori.tech',
   trailingSlash: 'ignore',
-  markdown: { processor: satteri({ mdastPlugins: [noEmoji] }) },
+  markdown: { processor: satteri({ mdastPlugins: [noEmoji] }), shikiConfig: { theme: 'github-light', transformers: [colourClasses] } },
   // the video engine is not ready, so its page is a hidden draft (src/content/work/*/video-engine.md);
   // old links go to the project list. Remove these two lines when the page comes back.
   redirects: {
@@ -57,7 +70,9 @@ export default defineConfig({
     // no inline <style>: the server sends a strict Content-Security-Policy (deploy/nginx.conf)
     inlineStylesheets: 'never',
   },
-  vite: { build: { assetsInlineLimit: 0 } },
+  // cssTarget: without it the CSS minifier folds `animation-timeline` into the `animation` shorthand, which no browser reads,
+  // and every scroll effect of the site is silently off (found 2027-01-01)
+  vite: { build: { assetsInlineLimit: 0, cssTarget: ['chrome115', 'safari16.4', 'firefox115'] } },
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/admin/'),

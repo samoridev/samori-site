@@ -74,6 +74,7 @@ export const UI = {
       fail: 'Something went wrong. Please try again in a minute.',
       invalid: 'Please enter a valid email and tick the box.',
       privacy: 'Your email is used only for this. No sharing, no tracking.',
+      privacyMore: 'How I handle your data',
     },
     chart: {
       title: 'My content engine, in real numbers',
@@ -101,6 +102,7 @@ export const UI = {
       channelEn: 'AI news on Telegram',
       support: 'Telegram support',
       rss: 'RSS',
+      privacy: 'Privacy',
       rights: 'All rights reserved.',
     },
     notFound: { title: 'Page not found', text: 'The page you were looking for does not exist or has moved.', home: 'Back to the home page' },
@@ -119,6 +121,7 @@ export const UI = {
       fail: 'The message could not be sent. Please try again in a minute.',
       invalid: 'Please fill in your name, a valid email and a short message.',
       privacy: 'Your details are used only to reply to you. No newsletters, no sharing.',
+      privacyMore: 'How I handle your data',
     },
     chat: {
       open: 'Ask',
@@ -192,6 +195,7 @@ export const UI = {
       fail: 'مشکلی پیش آمد. لطفاً یک دقیقه‌ی دیگر دوباره امتحان کنید.',
       invalid: 'لطفاً یک ایمیل درست بنویسید و تیک را بزنید.',
       privacy: 'ایمیل شما فقط برای همین کار است؛ نه اشتراک با کسی، نه ردگیری.',
+      privacyMore: 'با اطلاعات شما چه می‌کنم',
     },
     chart: {
       title: 'موتور محتوای من با عددهای واقعی',
@@ -218,6 +222,7 @@ export const UI = {
       channelEn: 'کانال خبری تلگرام (انگلیسی)',
       support: 'پشتیبانی در تلگرام',
       rss: 'RSS',
+      privacy: 'حریم خصوصی',
       rights: 'همه‌ی حقوق محفوظ است.',
     },
     notFound: { title: 'صفحه پیدا نشد', text: 'صفحه‌ای که دنبالش بودید وجود ندارد یا جابه‌جا شده است.', home: 'بازگشت به صفحه‌ی اول' },
@@ -236,6 +241,7 @@ export const UI = {
       fail: 'پیام ارسال نشد. لطفاً یک دقیقه‌ی دیگر دوباره امتحان کنید.',
       invalid: 'لطفاً نام، یک ایمیل درست و پیامی کوتاه بنویسید.',
       privacy: 'اطلاعات شما فقط برای پاسخ‌دادن استفاده می‌شود؛ نه خبرنامه‌ای، نه اشتراک با کسی.',
+      privacyMore: 'با اطلاعات شما چه می‌کنم',
     },
     chat: {
       open: 'پرسش',
