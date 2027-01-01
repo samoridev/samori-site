@@ -57,7 +57,9 @@ export default defineConfig({
     // no inline <style>: the server sends a strict Content-Security-Policy (deploy/nginx.conf)
     inlineStylesheets: 'never',
   },
-  vite: { build: { assetsInlineLimit: 0 } },
+  // cssTarget: without it the CSS minifier folds `animation-timeline` into the `animation` shorthand, which no browser reads,
+  // and every scroll effect of the site is silently off (found 2027-01-01)
+  vite: { build: { assetsInlineLimit: 0, cssTarget: ['chrome115', 'safari16.4', 'firefox115'] } },
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/admin/'),
