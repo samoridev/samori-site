@@ -1,6 +1,6 @@
 ---
 title: "samori.tech"
-summary: "This site: two languages, a live AI assistant, a news section my content engine fills after my approval, and no trackers. The code is public on GitHub."
+summary: "This site: two languages, a live AI assistant, a news section my content engine fills after my approval, no ads and no cookies. The code is public on GitHub."
 status: live
 year: 2026
 role: "Design and build"
@@ -22,7 +22,7 @@ A personal site that loads fast, reads well in English and Persian, says in plai
 - **A contact form** that sends each message straight to my Telegram, with a spam filter and a limit per sender.
 - **An admin panel** that saves changes to Git, so editing a page needs no code.
 - **A share card for every page**, made when the site is built, so a link looks right on LinkedIn and Telegram.
-- **No trackers and no third-party scripts**, and a strict security policy that blocks inline code on every page.
+- **No ads, no cookies and no profiles of visitors.** The only outside script is Cloudflare's cookie-free page counter, and a strict security policy blocks inline code on every page. [What the site keeps](/privacy/).
 
 ## How it is published
 
