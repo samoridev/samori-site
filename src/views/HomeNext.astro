@@ -1,0 +1,253 @@
+---
+// SAMPLE, not live (branch home-sample-10, 2027-01-01): the home page of design 9 made shorter and more concrete.
+// Same look (white, ink, greys, blue only where a person decides), same real content. What changes against views/Home.astro:
+//   1 the whole approval card is on the first screen (on a computer inside a phone, with the step before and after it)
+//   2 four real numbers of the engine right under the offer (src/data/engine-stats.json, refreshed by the engine)
+//   3 services start from the visitor's own sentence ("we answer the same questions all day")
+//   4 the five steps are one row instead of five screens
+//   5 the projects show their real pictures
+//   6 me + cost questions are one section, guides + news are one section
+// Nothing here is invented: posts, pictures, numbers and links come from the site and the channel.
+import { Image } from 'astro:assets';
+import Site from '../layouts/Site.astro';
+import '../styles/home.css';
+import '../styles/next.css';
+import ContactForm from '../components/ContactForm.astro';
+import Reach from '../components/Reach.astro';
+import { href, type Lang } from '../i18n/ui';
+import { bare, homeWords } from '../i18n/home';
+import { formatDate, guides, guideSlug, news, newsSlug, page, templates, templateSlug } from '../lib/content';
+import { SITE } from '../site.config';
+import stats from '../data/engine-stats.json';
+import me from '../assets/me.jpg';
+import siteEn from '../assets/home/site-en.jpg';
+import siteFa from '../assets/home/site-fa.jpg';
+import phoneEn from '../assets/home/phone-en.jpg';
+import phoneFa from '../assets/home/phone-fa.jpg';
+import planA from '../content/work/images/planner-today.png';
+import planB from '../content/work/images/planner-exercise.png';
+import planC from '../content/work/images/planner-progress.png';
+import made from '../content/news/images/claude-prompt-tweaks-less-robotic-text.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const w = homeWords(lang);
+const j = w.journey;
+const copy = (await page(lang, 'home')).data;
+const all = await news(lang);
+const withPicture = all.filter((s) => s.data.image).slice(0, 3);
+const stories = all.slice(0, 4);
+const learn = [
+  ...(await guides(lang)).filter((g) => g.data.kind === 'guide').slice(0, 1).map((g) => ({ href: href(lang, `/guides/${guideSlug(g)}/`), top: fa ? 'آموزش قدم‌به‌قدم' : 'Step-by-step guide', title: g.data.title, text: g.data.description, image: g.data.image })),
+  ...(await templates(lang)).slice(0, 2).map((t) => ({ href: href(lang, `/templates/${templateSlug(t)}/`), top: fa ? 'قالب رایگان' : 'Free template', title: t.data.title, text: t.data.summary, image: undefined })),
+];
+const T = stats.totals;
+const n = (x: number, d = 0) => x.toLocaleString(fa ? 'fa-IR' : 'en-US', { maximumFractionDigits: d });
+
+const L = {
+  en: {
+    lede: 'I’m Morteza Safaeian, an AI automation engineer in New York. Tell me which task eats your week. I build the system that does it, and you approve what matters from your phone.',
+    see: 'See one real post', mine: 'I answer every message myself.',
+    bot: 'Engine bot', ready: 'A new post is ready. Nothing goes out without your yes.',
+    example: 'Example: the card my engine sent me for post 50 of the channel.',
+    found: 'New story found', posted: 'Published, December 18', channel: 'Tech Pulse, my Persian channel',
+    numbers: [[n(T.posts_in_my_persian_channel_last_30_days), 'posts my engine published in the last 30 days'], [`${n(T.average_ai_cost_per_persian_channel_post_usd * 100, 1)}¢`, 'average AI cost of one post'], [n(T.site_articles_published), 'news articles it wrote for this site'], ['1', 'button: my whole part in each of them']],
+    painH: 'What takes up your week?', painG: 'Pick one. We start there.',
+    pains: [
+      ['assistants', '“We answer the same questions all day.”', 'AI assistant'],
+      ['content-engines', '“We should post every day, but nobody has the time.”', 'Content engine'],
+      ['automation', '“We copy the same data from one app to another.”', 'Workflow automation'],
+      ['web-design', '“Our site is old, or we don’t have one.”', 'Website design'],
+      ['visuals', '“Our pictures look like everyone else’s.”', 'AI visuals and short video'],
+    ],
+    hello: 'Hi there! I’m the support assistant for this site. Ask me about the services or how a project works.', ask: ['What do you build?', 'What does it cost to run?'],
+    plan: 'Before anything is built, you get a written plan with both prices: what it costs to build and what it costs to run each month.', all: 'What each one includes',
+    howH: 'One real post, in five steps.', howG: 'Four run by themselves. One waits for me.',
+    ruleSmall: 'One rule in everything I build', rule: 'A person decides.',
+    workH: 'What I have built,', workG: 'running today.',
+    keys: ['Hold Caps Lock', 'Speak in Persian', 'The text is typed for you'],
+    who: 'Who builds it', learnH: 'Learn from systems that run every day.', newsH: 'The latest news I approved',
+    fa: 'Persian channel', en: 'English channel', mail: 'Email me', tg: 'Telegram',
+  },
+  fa: {
+    lede: 'مرتضی صفائیان هستم، مهندس اتوماسیون هوش مصنوعی در نیویورک. بگویید کدام کار هفته‌تان را می‌گیرد؛ سیستمی می‌سازم که انجامش بدهد و شما فقط چیزهای مهم را از روی گوشی تأیید کنید.',
+    see: 'دیدن یک پست واقعی', mine: 'به هر پیام خودم جواب می‌دهم.',
+    bot: 'ربات موتور', ready: 'یک پست تازه آماده است. بدون «بله»ی شما چیزی منتشر نمی‌شود.',
+    example: 'نمونه: کارتی که موتورم برای پست ۵۰ کانال برایم فرستاد.',
+    found: 'خبر تازه پیدا شد', posted: 'منتشر شد، ۲۷ آذر', channel: 'کانال «نبض تکنولوژی»',
+    numbers: [[n(T.posts_in_my_persian_channel_last_30_days), 'پست که موتورم در ۳۰ روز گذشته منتشر کرده'], [`${n(T.average_ai_cost_per_persian_channel_post_usd * 100, 1)} سنت`, 'هزینه‌ی هوش مصنوعیِ هر پست'], [n(T.site_articles_published), 'خبر که برای همین سایت نوشته'], [`${n(1)} دکمه`, 'همه‌ی سهم من در هر کدام']],
+    painH: 'کدام کار وقتتان را می‌گیرد؟', painG: 'یکی را انتخاب کنید؛ از همان شروع می‌کنیم.',
+    pains: [
+      ['assistants', '«هر روز به همان سؤال‌های تکراری جواب می‌دهیم.»', 'دستیار هوشمند'],
+      ['content-engines', '«باید هر روز پست بگذاریم، ولی کسی وقتش را ندارد.»', 'موتور تولید محتوا'],
+      ['automation', '«اطلاعات را دستی از یک برنامه به برنامه‌ی دیگر می‌بریم.»', 'اتوماسیون فرایندها'],
+      ['web-design', '«سایتمان قدیمی است، یا اصلاً سایت نداریم.»', 'طراحی سایت'],
+      ['visuals', '«عکس‌هایمان شبیه عکس‌های همه است.»', 'تصویر و ویدیوی کوتاه'],
+    ],
+    hello: 'سلام! من دستیار پشتیبانی همین سایتم. درباره‌ی خدمات یا روند کار بپرسید.', ask: ['چه کارهایی انجام می‌دید؟', 'هزینه‌ی اجراش چقدره؟'],
+    plan: 'پیش از ساخت، یک برنامه‌ی نوشته‌شده با هر دو قیمت می‌گیرید: هزینه‌ی ساخت و هزینه‌ی هر ماه اجرا.', all: 'هر کدام شامل چه چیزهایی است',
+    howH: 'یک پست واقعی، در پنج قدم.', howG: 'چهار قدم خودکار است؛ یک قدم منتظر من می‌ماند.',
+    ruleSmall: 'یک قانون در هر چیزی که می‌سازم', rule: 'تصمیم با آدم است.',
+    workH: 'چیزهایی که ساخته‌ام', workG: 'و امروز کار می‌کنند.',
+    keys: ['دکمه‌ی Caps Lock را نگه دارید', 'فارسی حرف بزنید', 'متن خودش تایپ می‌شود'],
+    who: 'چه کسی می‌سازد', learnH: 'یاد گرفتن از سیستم‌هایی که هر روز کار می‌کنند.', newsH: 'تازه‌ترین خبرهایی که تأیید کرده‌ام',
+    fa: 'کانال فارسی', en: 'کانال انگلیسی', mail: 'ایمیل', tg: 'تلگرام',
+  },
+}[lang];
+const list = w.services.list as Record<string, { line: string }>;
+const icons: Record<string, string> = {
+  automation: 'M4 7h11l-3-3M20 17H9l3 3',
+  visuals: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5M15 9.5a1 1 0 1 0 .01 0',
+  'web-design': 'M3 4h18v16H3zM3 8h18M6 6h.01M8.5 6h.01',
+};
+const lines = w.work.lines;
+---
+<Site lang={lang} title={copy.title} description={copy.description} path="/lab/next/" noindex>
+  <div class="d9 nx">
+
+    <!-- 1 · the offer beside the whole card -->
+    <section class="nx-hero" aria-labelledby="nx-h1">
+      <div class="nx-hero-in">
+        <div class="nx-say">
+          <h1 id="nx-h1">{bare(copy.heading)}</h1>
+          <p class="d9-lede">{L.lede}</p>
+          <p class="d9-acts"><a class="d9-btn" href="#contact">{bare(copy.cta?.button ?? '')}</a><a class="d9-btn d9-btn-light" href="#how">{L.see}</a></p>
+          <p class="nx-mine">{L.mine}</p>
+        </div>
+        <div class="nx-stage" role="img" aria-label={L.example}>
+          <div class="nx-chip nx-chip-a" aria-hidden="true"><span>{L.found}</span><b lang="en" dir="ltr">{j.rawTitle}</b><span>{j.rawFrom}</span></div>
+          <div class="nx-phone" aria-hidden="true">
+            <div class="nx-phone-top"><i><img src="/brand/mark-white.png" alt="" width="316" height="160" /></i><b>{L.bot}</b></div>
+            <div class="nx-phone-body">
+              <p class="d9-msg">{L.ready}</p>
+              <div class="d9-card">
+                <Image src={made} alt="" widths={[480, 760]} sizes="320px" loading="eager" />
+                <div class="d9-card-text">
+                  <p class="d9-card-title">{j.title2}</p>
+                  <p class="d9-card-body">{j.body}</p>
+                </div>
+                <div class="d9-keys"><span class="d9-k d9-k-yes">{w.card.publish}</span><span class="d9-k">{w.card.edit}</span><span class="d9-k">{w.card.reject}</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="nx-chip nx-chip-b" aria-hidden="true"><b><svg class="d9-ico" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" /></svg>{L.posted}</b><span>{L.channel}</span></div>
+        </div>
+        <p class="d9-note nx-note">{L.example}</p>
+      </div>
+      <dl class="nx-numbers d9-frame">{L.numbers.map(([v, t]) => <div><dt>{t}</dt><dd>{v}</dd></div>)}</dl>
+    </section>
+
+    <!-- 2 · the visitor's own sentence, then what I build for it -->
+    <section aria-labelledby="nx-pain">
+      <div class="d9-frame">
+        <header class="d9-head"><h2 id="nx-pain">{L.painH} <span>{L.painG}</span></h2></header>
+        <ul class="nx-pains">
+          {L.pains.map(([key, say, name], k) => (
+            <li class={`is-${key}`}><a href={`${href(lang, '/services/')}#${key}`}>
+              <div class="nx-pain-text">
+                {icons[key] && <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[key]} /></svg>}
+                <h3>{say}</h3>
+                <p><b>{name}.</b> {list[key].line}</p>
+              </div>
+              {k === 0 && <div class="nx-talk" aria-hidden="true"><p>{L.hello}</p>{L.ask.map((q) => <span>{q}</span>)}</div>}
+              {k === 1 && <div class="nx-posts" aria-hidden="true">{withPicture.map((s) => <p><Image src={s.data.image!} alt="" widths={[120, 240]} sizes="60px" loading="lazy" /><b>{s.data.title}</b></p>)}</div>}
+            </a></li>
+          ))}
+        </ul>
+        <p class="nx-plan"><span>{L.plan}</span> <a class="d9-link" href={href(lang, '/services/')}>{L.all} <span aria-hidden="true" class="d9-arrow">›</span></a></p>
+      </div>
+    </section>
+
+    <!-- 3 · one real post: five steps in one row -->
+    <section id="how" aria-labelledby="nx-how">
+      <div class="d9-frame">
+        <header class="d9-head"><h2 id="nx-how">{L.howH} <span>{L.howG}</span></h2></header>
+        <ol class="nx-steps">
+          {j.steps.map(([h, p], k) => (
+            <li class:list={[k === 3 && 'is-human']}>
+              <div class="nx-piece">
+                {k === 0 && <><span class="d9-mini">{j.rawFrom}</span><b lang="en" dir="ltr">{j.rawTitle}</b></>}
+                {k === 1 && <><b>{j.title2}</b><i></i><i></i><i></i></>}
+                {k === 2 && <Image src={made} alt={j.alt} widths={[300, 480]} sizes="220px" loading="lazy" />}
+                {k === 3 && <><span class="d9-wait">{j.waiting}</span><div class="d9-keys"><span class="d9-k d9-k-yes">{w.card.publish}</span><span class="d9-k">{w.card.reject}</span></div></>}
+                {k === 4 && <><b><svg class="d9-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" /></svg>{j.done}</b><a class="d9-link" href={j.postUrl}>{j.see} <span aria-hidden="true" class="d9-arrow">›</span></a></>}
+              </div>
+              <h3>{h}</h3>
+              <p>{p}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4 · the dark band: one rule, and the projects with their real pictures -->
+    <section class="d9-dark nx-dark" aria-labelledby="nx-rule">
+      <div class="d9-rule-wrap">
+        <p class="d9-rule-small">{L.ruleSmall}</p>
+        <h2 id="nx-rule" class="d9-rule">{L.rule}</h2>
+        <div class="d9-arc" aria-hidden="true"></div>
+      </div>
+      <div class="d9-frame d9-dark-frame">
+        <header class="d9-head d9-head-dark"><h2>{L.workH} <span>{L.workG}</span></h2></header>
+        <div class="nx-work">
+          <a class="nx-w-engine" href={href(lang, '/work/content-engine/')}>
+            <div class="nx-w-pic">{withPicture.map((s) => <Image src={s.data.image!} alt="" widths={[320, 520]} sizes="260px" loading="lazy" />)}</div>
+            <b>{w.work.engine.name}</b><span>{w.work.engine.text}</span>
+          </a>
+          <a class="nx-w-plan" href={href(lang, '/work/samori-planner/')}>
+            <div class="nx-w-pic">{[planB, planA, planC].map((x) => <Image src={x} alt="" widths={[240, 400]} sizes="180px" loading="lazy" />)}</div>
+            <b><bdi>{fa ? 'برنامه‌ریز SAMORI' : 'SAMORI Planner'}</bdi></b><span>{lines['samori-planner']}</span>
+          </a>
+          <a class="nx-w-site" href={href(lang, '/work/samori-tech/')}>
+            <div class="nx-w-pic"><Image src={fa ? siteFa : siteEn} alt="" widths={[400, 700]} sizes="360px" loading="lazy" /><Image src={fa ? phoneFa : phoneEn} alt="" widths={[200, 300]} sizes="110px" loading="lazy" /></div>
+            <b>{w.work.site.name}</b><span>{w.work.site.text}</span>
+          </a>
+          <a class="nx-w-bot" href={href(lang, '/work/site-assistant/')}>
+            <div class="nx-w-pic nx-talk"><p>{L.hello}</p><span>{L.ask[0]}</span></div>
+            <b>{fa ? 'دستیار سایت و ربات پشتیبانی' : 'Site assistant and support bot'}</b><span>{lines['site-assistant']}</span>
+          </a>
+          <a class="nx-w-voice" href={href(lang, '/work/voice-typer/')}>
+            <div class="nx-w-pic nx-keys">{L.keys.map((k) => <kbd>{k}</kbd>)}</div>
+            <b>{fa ? 'تایپ صوتی فارسی' : 'Voice Typer'}</b><span>{lines['voice-typer']}</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · me and the three questions people ask first -->
+    <section aria-labelledby="nx-me">
+      <div class="d9-frame nx-me">
+        <div class="nx-me-in">
+          <Image src={me} alt={w.me.photoAlt} widths={[240, 480]} sizes="180px" loading="lazy" />
+          <div><h2 id="nx-me">{L.who}</h2><p>{w.me.text}</p><a class="d9-btn d9-btn-light" href={href(lang, '/about/')}>{w.me.more}</a></div>
+        </div>
+        <ul>{(copy.faq ?? []).slice(0, 3).map((f: { q: string; a: string }) => <li><b>{f.q}</b><span>{f.a}</span></li>)}</ul>
+      </div>
+    </section>
+
+    <!-- 6 · guides and templates first, the news beside them -->
+    <section aria-labelledby="nx-learn">
+      <div class="d9-frame nx-learn">
+        <div>
+          <h2 id="nx-learn">{L.learnH}</h2>
+          <ul class="nx-guides">{learn.map((x) => <li><a href={x.href}>{x.image && <Image src={x.image} alt="" widths={[480, 800]} sizes="(max-width: 900px) 340px, 480px" loading="lazy" />}<span class="d9-mini">{x.top}</span><b>{x.title}</b><span>{x.text}</span></a></li>)}</ul>
+          <a class="d9-btn d9-btn-light" href={href(lang, '/guides/')}>{w.learn.more}</a>
+        </div>
+        <div>
+          <h2>{L.newsH}</h2>
+          <ul class="nx-news">{stories.map((s) => <li><a href={href(lang, `/news/${newsSlug(s)}/`)}>{s.data.image && <Image src={s.data.image} alt="" widths={[160, 240]} sizes="84px" loading="lazy" />}<span><b>{s.data.title}</b><time datetime={s.data.date.toISOString()}>{formatDate(s.data.date, lang)}</time></span></a></li>)}</ul>
+          <p class="nx-follow"><a class="d9-btn d9-btn-light" href={SITE.telegram.url}>{L.fa}</a><a class="d9-btn d9-btn-light" href={SITE.telegramEn.url}>{L.en}</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · the dark closing band, form first -->
+    <section class="d9-end nx-end" id="contact" aria-labelledby="nx-end-h">
+      <div class="d9-end-grid">
+        <div class="d9-end-reach"><h2 id="nx-end-h">{copy.cta?.title}</h2><p class="nx-end-p">{copy.cta?.text}</p><Reach lang={lang} /></div>
+        <div class="d9-sheet"><ContactForm lang={lang} /></div>
+      </div>
+    </section>
+  </div>
+</Site>
