@@ -16,11 +16,13 @@ export const SITE = {
   // my profiles: footer, about, contact and the Person data for Google (sameAs)
   linkedin: { url: 'https://www.linkedin.com/in/morteza-safaeian/', handle: 'morteza-safaeian' },
   github: { url: 'https://github.com/samoridev', handle: 'samoridev' },
-  // n8n webhooks (workflows "SAMORI · Site chat" and "SAMORI · Site contact" in the engine repo)
-  chatEndpoint: 'https://n8n.samori.tech/webhook/samori-chat',
-  contactEndpoint: 'https://n8n.samori.tech/webhook/samori-contact',
+  // the site's own addresses; the server hands them on to n8n (deploy/nginx.conf: /api/…). Never n8n.samori.tech
+  // itself here: that name is filtered on many networks in Iran (found 2027-01-01).
+  // Workflows "SAMORI · Site chat" and "SAMORI · Site contact" in the engine repo
+  chatEndpoint: '/api/chat',
+  contactEndpoint: '/api/contact',
   // the free templates' email form (workflow "SAMORI · Site download"): it answers with the file's address
-  downloadEndpoint: 'https://n8n.samori.tech/webhook/samori-download',
+  downloadEndpoint: '/api/download',
   // the two Telegram channels run by the content engine: Persian, and its English edition (since 2026-12-20).
   // The footer shows only the English edition on every page (the owner's choice, 2026-12-27); English pages
   // link only the English one, Persian pages show both in their news parts (components/Follow.astro).

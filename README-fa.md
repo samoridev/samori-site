@@ -99,6 +99,11 @@
 2. GitHub Actions سایت را می‌سازد و فایل‌های آماده را روی شاخهٔ `live` می‌گذارد.
 3. روی سرور، کانتینر `sync` هر دقیقه شاخهٔ `live` را می‌خواند و `nginx` همان را نشان می‌دهد.
 4. Traefik که جلوی n8n است، HTTPS و دامنه را می‌دهد. `www.samori.tech` به `samori.tech` می‌رود.
+5. از ۱ ژانویه‌ی ۲۰۲۷ بازدیدکننده از **Cloudflare** رد می‌شود (رایگان؛ ابر نارنجی کنار `samori.tech` و `www` در بخش DNS)، چون اسم سایت روی بخشی از اینترنت ایران فیلتر شده است. حالت رمزگذاری باید **Full (strict)** بماند. برگشت: همان دو ابر خاکستری شوند. ‏`n8n` و `server` عمداً خاکستری‌اند. Cloudflare خود صفحه‌ها را نگه نمی‌دارد، فقط عکس و فونت و CSS را؛ پس هر انتشار مثل قبل زود دیده می‌شود.
+
+### چت، فرم تماس و دانلود قالب
+
+سایت فقط با نشانی‌های خودش حرف می‌زند: `/api/chat`، `/api/contact` و `/api/download` (در `src/site.config.ts`). ‏nginx آن‌ها را داخل سرور به سه وب‌هوک n8n می‌دهد (`deploy/nginx.conf`). نشانی خود n8n را در سایت نگذارید؛ در ایران باز نمی‌شود. سقف درخواست: ۲۰ در دقیقه برای هر نفر در nginx، و سقف‌های سخت‌تر در خود n8n. روی کامپیوتر خودتان (`npm run dev`) این سه نشانی جواب نمی‌دهند.
 
 ## متن‌ها
 
@@ -171,6 +176,7 @@ npm run build    # ساخت نهایی در dist/
 ## امنیت سایت
 
 - سرآیندهای امنیتی (CSP سخت‌گیر، HSTS و بقیه) در `deploy/nginx.conf` هستند. هر تغییرش باید دستی روی سرور هم کپی شود (پایین‌تر).
+- نشانی بازدیدکننده پشت Cloudflare در `CF-Connecting-IP` است. ‏nginx فقط وقتی به آن اعتماد می‌کند که درخواست واقعاً از Cloudflare آمده باشد (فهرست نشانی‌ها در بالای `deploy/nginx.conf`؛ منبع: cloudflare.com/ips).
 - `public/.well-known/security.txt` می‌گوید مشکل امنیتی را کجا گزارش کنند. تاریخ `Expires` آن را **هر سال** جلو ببرید (الان ۲۲ دسامبر ۲۰۲۷).
 - سرآیند `Cross-Origin-Resource-Policy` عمداً گذاشته نشده است، چون جلوی نمایش عکس‌های سایت را در RSS‌خوان‌ها و پیش‌نمایش لینک‌ها می‌گیرد.
 - هر فیلد لینک در محتوا (منبع خبر، تلگرام، منابع نوشته، لینک و مخزن پروژه) فقط آدرس کامل `http(s)://` می‌پذیرد (`link` در `src/content.config.ts`). لینک `javascript:` یا `data:` ساخت سایت را متوقف می‌کند و هیچ‌وقت منتشر نمی‌شود (یافته‌ی Strix، ۳۱ دسامبر ۲۰۲۶).
@@ -183,5 +189,11 @@ npm run build    # ساخت نهایی در dist/
 cd /opt/samori-site
 docker compose ps
 docker compose logs --tail 20 sync
-docker compose up -d     # بعد از تغییر docker-compose.yml یا nginx.conf
+docker compose up -d     # بعد از تغییر docker-compose.yml
+```
+
+برای `nginx.conf` محتوای فایل را **روی همان فایل** بنویسید (`cat new.conf > nginx.conf`، نه `mv`، چون کانتینر همان فایل را می‌بیند)، بعد امتحان و بارگذاری بدون قطعی:
+
+```bash
+docker exec samori-site-web-1 nginx -t && docker exec samori-site-web-1 nginx -s reload
 ```
