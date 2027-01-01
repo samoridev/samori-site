@@ -2,8 +2,8 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// Every collection keeps one folder per language: en/ and fa/. A translation has the same file name in
-// the other folder (this is also how the admin panel at /admin/ stores them). Entry id = "en/<file name>".
+// Every collection keeps its files in en/ (the site is in English only since 2027-01-01; files in any other language
+// folder are ignored). Entry id = "en/<file name>".
 const byPath = ({ entry }: { entry: string }) => entry.replace(/\.mdx?$/, '');
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'lowercase latin letters, digits and dashes');
 // Every link field: an absolute http(s) address. z.string().url() alone also takes javascript: and data:,
@@ -11,7 +11,7 @@ const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'lowercase latin let
 const link = z.string().url().refine((u) => /^https?:\/\//i.test(u), 'an absolute http(s) address');
 
 const posts = defineCollection({
-  loader: glob({ pattern: '{en,fa}/**/*.md', base: './src/content/posts', generateId: byPath }),
+  loader: glob({ pattern: 'en/**/*.md', base: './src/content/posts', generateId: byPath }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -33,9 +33,9 @@ const posts = defineCollection({
 });
 
 // News written by the content engine from the stories of the Telegram channel (approved in Telegram first).
-// File: news/{en,fa}/<date>-<slug>.md; the picture (if any) sits in news/images/ and both languages share it.
+// File: news/en/<date>-<slug>.md; the picture (if any) sits in news/images/.
 const news = defineCollection({
-  loader: glob({ pattern: '{en,fa}/**/*.md', base: './src/content/news', generateId: byPath }),
+  loader: glob({ pattern: 'en/**/*.md', base: './src/content/news', generateId: byPath }),
   schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
@@ -56,10 +56,10 @@ const news = defineCollection({
 
 // Guides (since 2026-12-31): step-by-step guides from my own systems (kind "guide") and reviews of useful AI agent
 // skills from GitHub (kind "skill"). Written by the content engine (049_guides.sql in the engine repo), checked by a
-// second model, approved in Telegram. File: guides/{en,fa}/<date>-<slug>.md; a screenshot sits in guides/images/.
+// second model, approved in Telegram. File: guides/en/<date>-<slug>.md; a screenshot sits in guides/images/.
 // The page shows no link from the article text; the template box and the skill box are the only links.
 const guides = defineCollection({
-  loader: glob({ pattern: '{en,fa}/**/*.md', base: './src/content/guides', generateId: byPath }),
+  loader: glob({ pattern: 'en/**/*.md', base: './src/content/guides', generateId: byPath }),
   schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
@@ -75,7 +75,7 @@ const guides = defineCollection({
     // a real screenshot (the owner's), never a stock picture
     image: image().optional(),
     imageAlt: z.string().optional(),
-    // the free template this guide leads to: a file name of src/content/templates/{en,fa}/
+    // the free template this guide leads to: a file name of src/content/templates/en/
     template: slug.optional(),
     // show the chart of the engine's real numbers (src/data/engine-stats.json)
     chart: z.boolean().default(false),
@@ -94,7 +94,7 @@ const guides = defineCollection({
 // Free templates (since 2026-12-31): a page each, with a form that asks for an email and then gives the file
 // (public/downloads/). The form goes to the n8n workflow «SAMORI · Site download».
 const templates = defineCollection({
-  loader: glob({ pattern: '{en,fa}/*.md', base: './src/content/templates', generateId: byPath }),
+  loader: glob({ pattern: 'en/*.md', base: './src/content/templates', generateId: byPath }),
   schema: ({ image }) => z.object({
     title: z.string(),
     summary: z.string(),
@@ -113,9 +113,9 @@ const templates = defineCollection({
 });
 
 // Projects. `repo` is the public GitHub repository (if any). `shots` are real screenshots of the project, kept in
-// work/images/ and shared by both languages; they show on the project page and the first one on the work list.
+// work/images/; they show on the project page and the first one on the work list.
 const work = defineCollection({
-  loader: glob({ pattern: '{en,fa}/**/*.md', base: './src/content/work', generateId: byPath }),
+  loader: glob({ pattern: 'en/**/*.md', base: './src/content/work', generateId: byPath }),
   schema: ({ image }) => z.object({
     title: z.string(),
     summary: z.string(),
@@ -135,13 +135,13 @@ const work = defineCollection({
 });
 
 const services = defineCollection({
-  loader: glob({ pattern: '{en,fa}/**/*.md', base: './src/content/services', generateId: byPath }),
+  loader: glob({ pattern: 'en/**/*.md', base: './src/content/services', generateId: byPath }),
   schema: z.object({
     title: z.string(),
     summary: z.string(),
     includes: z.array(z.string()).default([]),
     order: z.number().default(100),
-    cta: z.string().optional(),              // a button under the service, e.g. "استعلام قیمت"
+    cta: z.string().optional(),              // a button under the service, e.g. "Ask for a price"
     topic: z.string().optional(),            // the contact form topic that button picks (a key of UI.form.topics)
     // the service's own page, /services/<file name>/ (views/ServiceView.astro; made only when `heading` is there)
     heading: z.string().optional(),
@@ -163,7 +163,7 @@ const services = defineCollection({
 
 // Copy of the fixed pages (home, services, work, writing, about, contact).
 const pages = defineCollection({
-  loader: glob({ pattern: '{en,fa}/*.md', base: './src/content/pages', generateId: byPath }),
+  loader: glob({ pattern: 'en/*.md', base: './src/content/pages', generateId: byPath }),
   schema: z.object({
     title: z.string(),
     description: z.string(),

@@ -17,7 +17,7 @@ run:
   - title: "You see it early"
     text: "A working sample of the home page on your own phone, not a picture of one."
   - title: "I build and test it"
-    text: "On phones and computers, in each language, with clear titles and a sitemap for Google."
+    text: "On phones and computers, with clear titles and a sitemap for Google."
   - title: "It goes live"
     text: "Hosting and domain are set up in your name, and you get support after launch."
 yours: "The words and the look. Nothing goes live until you say it is ready."
@@ -34,6 +34,6 @@ faq:
   - q: "Will I be first on Google?"
     a: "Nobody can honestly promise that. Basic SEO is included: clear titles, fast pages, a sitemap and the data Google reads."
 work: "samori-tech"
-seo_title: "Website Design in English and Persian | SAMORI"
+seo_title: "Website Design, from First Sketch to Launch | SAMORI"
 seo_description: "Company and personal sites, landing pages and online shops: fast, clear on a phone, in one language or two, with hosting, domain and basic SEO."
 ---

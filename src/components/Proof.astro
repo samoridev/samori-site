@@ -1,13 +1,13 @@
 ---
 // The real proof behind each service, used by the services page and the work page:
 // the contact form as a flow, the engine's latest posts, the working assistant, pictures the engine made,
-// and this site in two languages. `kind` is the file name of the service in src/content/services/.
+// and this site on a computer and on a phone. `kind` is the file name of the service in src/content/services/.
 import { Image } from 'astro:assets';
 import duet from '../content/news/images/claude-duet-launch-150-countries.jpg';
 import prompts from '../content/news/images/claude-prompt-tweaks-less-robotic-text.jpg';
 import midjourney from '../content/news/images/midjourney-v9-text-inside-images.jpg';
 import siteEn from '../assets/home/site-en.jpg';
-import siteFa from '../assets/home/site-fa.jpg';
+import phoneEn from '../assets/home/phone-en.jpg';
 import { homeWords } from '../i18n/home';
 import { UI, href, type Lang } from '../i18n/ui';
 import { formatDate, newsSlug, type News } from '../lib/content';
@@ -40,6 +40,6 @@ const chat = UI[lang].chat;
 {kind === 'web-design' && (
   <div class="twins">
     <Image src={siteEn} alt={s.siteAlt} widths={[480, 900]} sizes="(max-width: 900px) 70vw, 460px" loading="lazy" />
-    <Image src={siteFa} alt="" widths={[480, 900]} sizes="(max-width: 900px) 70vw, 460px" loading="lazy" />
+    <Image src={phoneEn} alt={s.phoneAlt} widths={[240, 480]} sizes="(max-width: 900px) 26vw, 180px" loading="lazy" />
   </div>
 )}

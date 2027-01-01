@@ -23,12 +23,12 @@ public_folder: /media
 slug:
   encoding: ascii
 
-# English is the main language; Persian lives in a parallel folder (en/ and fa/) under each collection.
+# The site is in English only since 2027-01-01. The files stay in an en/ folder under each collection, so this block stays:
+# it is what tells the panel to look in en/ (one language here means no language tabs).
 i18n:
   structure: multiple_folders
-  locales: [en, fa]
+  locales: [en]
   default_locale: en
-  initial_locales: all # each entry starts with both languages; a language can be switched off per entry
 
 collections:
   - name: news
@@ -133,7 +133,7 @@ collections:
   - name: posts
     label: Writing
     label_singular: Post
-    description: "Articles. Write English first; add the Persian version on the فا tab when you want one."
+    description: "Articles."
     folder: src/content/posts
     create: true
     i18n: true
@@ -212,7 +212,7 @@ collections:
         widget: list
         required: false
         i18n: true
-        hint: "Real screenshots of the project only. The pictures are shared by both languages; write the description in each."
+        hint: "Real screenshots of the project only. Describe each one in a few words."
         fields:
           - { label: Picture, name: image, widget: image }
           - { label: Description, name: alt, widget: string }

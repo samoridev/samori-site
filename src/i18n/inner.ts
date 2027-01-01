@@ -1,5 +1,5 @@
-// Words of the inner pages of design 6 in both languages. Page headings, intros, steps and questions come from
-// src/content/pages/{en,fa}/*.md; menu, form and chat words are in ui.ts; the home page has its own file (home.ts).
+// Words of the inner pages of design 6 Page headings, intros, steps and questions come from
+// src/content/pages/en/*.md; menu, form and chat words are in ui.ts; the home page has its own file (home.ts).
 import type { Lang } from './ui';
 
 export const INNER = {
@@ -26,30 +26,6 @@ export const INNER = {
     contact: { bot: 'Support bot', chat: 'Ask the assistant' },
     pages: 'Pages',
     lost: 'Try one of these',
-  },
-  fa: {
-    includes: 'شامل چه چیزهایی است',
-    service: { back: 'همه‌ی خدمات', signs: 'احتمالاً به کارتان می‌آید اگر', run: 'چطور کار می‌کند', yours: 'چه چیزی دست شما می‌ماند', cost: 'چقدر هزینه دارد', needs: 'از شما چه لازم دارم', more: 'بیشتر درباره‌اش', next: 'نمونه‌ی واقعی‌اش', project: 'پروژه', guide: 'آموزش', template: 'قالب رایگان' },
-    process: 'یک پروژه چطور پیش می‌رود',
-    faq: 'پرسش‌هایی که پیش می‌آید',
-    work: {
-      posts: 'چند پست تازه‌ی همین موتور', other: 'پروژه‌ی بعدی',
-      phoneAlt: 'صفحه‌ی اول samori.tech روی گوشی', stagesNote: 'همه‌چیز خودش پیش می‌رود، جز قسمت آبی. آن یکی کار من است.',
-      read: 'ماجرای ساختش', repo: 'کد در GitHub', tryIt: 'همین حالا روی همین صفحه کار می‌کند. از او بپرسید:',
-      voiceFlow: ['کلید Caps Lock را نگه دارید', 'فارسی حرف بزنید', 'رها کنید', 'متن حدود ۱ تا ۲ ثانیه بعد همان جایی که مکان‌نما است تایپ می‌شود'],
-      shots: 'تصویرهای برنامه',
-    },
-    news: {
-      more: 'خبرهای دیگر', made: 'این خبر را موتور محتوای خودم نوشته است. پیش از انتشار خوانده‌ام و تأییدش کرده‌ام.',
-      telegram: 'همین خبر در تلگرام', tags: 'موضوع‌ها',
-    },
-    about: {
-      facts: 'کوتاه', principles: 'چیزهایی که از آن‌ها کوتاه نمی‌آیم', name: 'نام', find: 'جاهای دیگر', email: 'ایمیل',
-      now: 'این روزها روی چه کار می‌کنم', updated: 'به‌روزرسانی', tools: 'ابزارهایی که با آن‌ها می‌سازم',
-    },
-    contact: { bot: 'ربات پشتیبانی', chat: 'پرسیدن از دستیار' },
-    pages: 'صفحه‌ها',
-    lost: 'یکی از این‌ها را ببینید',
   },
 } as const;
 

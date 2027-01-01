@@ -22,7 +22,6 @@ time { color: var(--quiet); font-size: .9375rem; }
 .open > .wrap { position: relative; z-index: 1; }
 .open-words { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.4rem clamp(2rem, 5vw, 4.5rem); align-items: end; }
 .open h1 { max-inline-size: 18ch; }
-html[lang='fa'] .open h1 { max-inline-size: 22ch; }
 .open-side { display: grid; justify-items: start; gap: .9rem; }
 .open :is(.open-side p, .open-intro) { color: var(--quiet); font-size: clamp(1.0625rem, 1.25vw, 1.125rem); }
 .open .links .more { font-size: .9375rem; }
@@ -31,7 +30,6 @@ html[lang='fa'] .open h1 { max-inline-size: 22ch; }
   background: #f1f2f4; color: #3f4650; font-size: .8125rem; font-weight: 500; text-decoration: none; transition: background-color .15s;
 }
 .back::before { content: ''; inline-size: .38em; block-size: .38em; border: solid currentColor; border-width: 0 0 1.5px 1.5px; rotate: 45deg; }
-[dir='rtl'] .back::before { rotate: -135deg; }
 .back:hover { background: #e6e8eb; }
 
 /* ---------- the stages of the content engine as small nodes; the blue one is mine ---------- */
@@ -53,7 +51,6 @@ html[lang='fa'] .open h1 { max-inline-size: 22ch; }
 
 .feed { display: grid; align-content: start; gap: .5rem; }
 .feed a { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: .9rem; align-items: center; padding: .5rem; border-radius: 12px; background: var(--white); box-shadow: var(--shadow); text-decoration: none; line-height: 1.4; transition: box-shadow .2s; }
-html[lang='fa'] .feed a { line-height: 1.75; }
 .feed a:hover { box-shadow: var(--shadow-lift); }
 .feed img { inline-size: 72px; block-size: 72px; object-fit: cover; border-radius: 8px; }
 .feed b { display: block; font-weight: 500; }
@@ -73,15 +70,13 @@ html[lang='fa'] .feed a { line-height: 1.75; }
 .twins { position: relative; }
 .twins img { position: absolute; inline-size: 84%; border-radius: 10px; box-shadow: var(--shadow-lift); }
 .twins img:first-child { inset-block-start: 0; inset-inline-start: 0; }
-.twins img:last-child { inset-block-end: 0; inset-inline-end: 0; }
+.twins img:last-child { inset-block-end: 0; inset-inline-end: 0; inline-size: 25%; }  /* the phone */
 
 /* ---------- story rows: a small picture, a title, a date ---------- */
 .stories { display: grid; gap: 1.3rem; }
 .stories a { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 1.2rem; align-items: center; line-height: 1.4; text-decoration: none; }
-html[lang='fa'] .stories a { line-height: 1.8; }
 .stories :is(img, .cover) { inline-size: 140px; block-size: 105px; object-fit: cover; border-radius: 8px; box-shadow: 0 0 0 1px rgb(0 0 0 / .06); }
 .stories b { display: block; margin-block-end: .3rem; font-weight: 500; font-size: 1.0625rem; }
-html[lang='fa'] .stories b { font-size: 1.02rem; font-weight: 600; }
 .stories a:hover b { text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px; }
 /* a story without a picture of its own */
 .cover { display: grid; place-items: center; padding: .8rem; background: var(--soft) radial-gradient(circle, #d7dae0 1px, transparent 1.3px) 0 0 / 14px 14px; color: #3f4650; font-weight: 500; line-height: 1.4; text-align: center; overflow: hidden; }
@@ -94,9 +89,7 @@ html[lang='fa'] .stories b { font-size: 1.02rem; font-weight: 600; }
 .process li:nth-child(2)::before { background-size: 50% 100%; }
 .process li:nth-child(3)::before { background-size: 75% 100%; }
 .process li:nth-child(4)::before { background-size: 100% 100%; }
-[dir='rtl'] .process li::before { background-position: 100% 0; }
 .process h3 { font-size: 1.125rem; }
-html[lang='fa'] .process h3 { font-size: 1.0625rem; }
 .process p { color: var(--quiet); font-size: .9688rem; }
 
 /* ---------- questions: the heading on one side, answers that open, with a line between them ---------- */
@@ -115,7 +108,6 @@ html[lang='fa'] .process h3 { font-size: 1.0625rem; }
 .notes li a:hover { background: var(--soft); }
 /* a row title is an H2 on the writing page and an H3 elsewhere; both look like an H3 */
 .notes li :is(h2, h3) { font-weight: 500; font-size: 1.1875rem; line-height: 1.3; letter-spacing: -.012em; text-wrap: wrap; }
-html[lang='fa'] .notes li :is(h2, h3) { font-weight: 600; font-size: 1.0938rem; line-height: 1.7; letter-spacing: 0; }
 .notes :is(p, span) { color: var(--quiet); }
 .notes span { white-space: nowrap; font-size: .9375rem; }
 
@@ -123,7 +115,6 @@ html[lang='fa'] .notes li :is(h2, h3) { font-weight: 600; font-size: 1.0938rem; 
 .turn-call { padding-block: clamp(4.5rem, 9vw, 7rem); text-align: center; }
 .turn-call .turn-row { display: grid; justify-items: center; gap: 1.2rem; }
 .turn-call h2 { max-inline-size: 18ch; font-size: clamp(2.2rem, 4.8vw, 3.75rem); font-weight: 600; line-height: 1.04; letter-spacing: -.025em; }
-html[lang='fa'] .turn-call h2 { max-inline-size: 22ch; font-weight: 800; font-size: clamp(1.9rem, 3.8vw, 3rem); line-height: 1.4; letter-spacing: 0; }
 .turn-call .turn-row > div { display: grid; justify-items: center; gap: 1.6rem; }
 .turn-call p { max-inline-size: 46ch; color: #b5bdc9; font-size: 1.0625rem; }
 /* contact: the same dark band holds the heading, the direct ways and the form */
@@ -161,7 +152,7 @@ main .turn dd a:hover { text-decoration: underline; text-underline-offset: .25em
   .posters img:nth-child(2) { margin-block-start: 1rem; }
   .posters img:nth-child(3) { margin-block-start: 2rem; }
   .twins img { position: relative; inline-size: 88%; }
-  .twins img:last-child { margin-block-start: -14%; margin-inline-start: 12%; }
+  .twins img:last-child { inline-size: 30%; margin-block-start: -34%; margin-inline-start: 66%; }
   .faq-grid, .turn-grid, .notes li a { grid-template-columns: minmax(0, 1fr); }
   .faq h2 { position: static; }
   .notes li a { gap: .3rem; }

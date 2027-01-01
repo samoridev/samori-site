@@ -12,8 +12,8 @@ import EngineChart from '../components/EngineChart.astro';
 import GuideRow from '../components/GuideRow.astro';
 import Reading from '../components/Reading.astro';
 import { innerWords } from '../i18n/inner';
-import { UI, href, other, type Lang } from '../i18n/ui';
-import { guideSlug, guideTranslationOf, guides, num, templateSlug, templates, type Guide } from '../lib/content';
+import { UI, href, type Lang } from '../i18n/ui';
+import { guideSlug, guides, num, templateSlug, templates, type Guide } from '../lib/content';
 import { SITE } from '../site.config';
 
 interface Props { lang: Lang; entry: Guide }
@@ -23,11 +23,9 @@ const g = t.guides;
 const d = entry.data;
 const { Content } = await render(entry);
 const slug = guideSlug(entry);
-const tr = await guideTranslationOf(entry);
 const others = (await guides(lang)).filter((x) => x.id !== entry.id).slice(0, 4);
 const tpl = d.template ? (await templates(lang)).find((x) => templateSlug(x) === d.template) : undefined;
 const own = href(lang, `/guides/${slug}/`);
-const alternates = { [lang]: own, ...(tr ? { [other(lang)]: href(other(lang), `/guides/${guideSlug(tr)}/`) } : {}) };
 const share = d.image ? (await getImage({ src: d.image, width: 1200, format: 'jpg', quality: 82 })).src : undefined;
 const pageUrl = new URL(own, SITE.url).href;
 const jsonld = {
@@ -60,9 +58,9 @@ const jsonld = {
 };
 ---
 <Site lang={lang} title={d.title} seoTitle={d.seo_title} description={d.seo_description ?? d.description} path={`/guides/${slug}/`}
-      alternates={alternates} type="article" image={share} jsonld={jsonld} published={d.date}>
+      type="article" image={share} jsonld={jsonld} published={d.date}>
   <Reading lang={lang} back={{ href: href(lang, '/guides/'), label: t.back.guides }} title={d.title} description={d.description} date={d.date}
-           body={entry.body ?? ''} picture={d.image} alt={d.imageAlt} translation={tr && href(other(lang), `/guides/${guideSlug(tr)}/`)}>
+           body={entry.body ?? ''} picture={d.image} alt={d.imageAlt}>
     {d.learn.length > 0 && (
       <section class="points"><h2>{g.learn}</h2><ul>{d.learn.map((x) => <li>{x}</li>)}</ul></section>
     )}
@@ -78,7 +76,7 @@ const jsonld = {
     )}
     <Fragment slot="side">
       <dl>
-        <div><dt>{innerWords(lang).news.tags}</dt><dd>{d.kind === 'skill' ? g.skill : g.guide}{d.tags.map((x) => <>{lang === 'fa' ? '، ' : ', '}<bdi>{x}</bdi></>)}</dd></div>
+        <div><dt>{innerWords(lang).news.tags}</dt><dd>{d.kind === 'skill' ? g.skill : g.guide}{d.tags.map((x) => <>{', '}<bdi>{x}</bdi></>)}</dd></div>
         {d.skill && (
           <>
             <div><dt>{g.skillBox}</dt><dd><bdi>{d.skill.name}</bdi></dd></div>

@@ -14,10 +14,9 @@ const t = UI[lang].chart;
 type Week = { week: string; posts: number; cost_per_post: number | null; approved_pct: number | null };
 const weeks = ((stats as { weeks?: Week[] }).weeks ?? []).filter((w) => w && typeof w.posts === 'number').slice(-12);
 const show = weeks.filter((w) => w.posts > 0).length >= 2;
-const fa = lang === 'fa';
-const n = (x: number, d = 0) => x.toLocaleString(fa ? 'fa-IR' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
-const day = (iso: string) => new Intl.DateTimeFormat(fa ? 'fa-IR-u-ca-persian' : 'en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z'));
-const usd = (x: number) => (x < 0.1 ? `${n(x * 100, 1)}${fa ? ' سنت' : '¢'}` : `$${n(x, 2)}`);
+const n = (x: number, d = 0) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const day = (iso: string) => new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z'));
+const usd = (x: number) => (x < 0.1 ? `${n(x * 100, 1)}¢` : `$${n(x, 2)}`);
 
 // one small chart: a flat baseline, bars with 4px rounded tops and a 2px gap, the last value labelled
 const W = 320, H = 150, top = 22, base = 122;
@@ -65,11 +64,11 @@ const updated = (stats as { updated?: string }).updated;
       ))}
     </div>
     <details class="chart-table">
-      <summary>{fa ? 'عددها' : 'The numbers'}</summary>
+      <summary>The numbers</summary>
       <table>
-        <thead><tr><th>{fa ? 'هفته‌ی' : 'Week of'}</th><th>{t.posts}</th><th>{t.cost}</th><th>{t.approved}</th></tr></thead>
+        <thead><tr><th>Week of</th><th>{t.posts}</th><th>{t.cost}</th><th>{t.approved}</th></tr></thead>
         <tbody>{weeks.map((w) => (
-          <tr><td>{day(w.week)}</td><td>{n(w.posts)}</td><td>{w.cost_per_post == null ? '–' : usd(w.cost_per_post)}</td><td>{w.approved_pct == null ? '–' : `${n(w.approved_pct)}${fa ? '٪' : '%'}`}</td></tr>
+          <tr><td>{day(w.week)}</td><td>{n(w.posts)}</td><td>{w.cost_per_post == null ? '–' : usd(w.cost_per_post)}</td><td>{w.approved_pct == null ? '–' : `${n(w.approved_pct)}%`}</td></tr>
         ))}</tbody>
       </table>
     </details>

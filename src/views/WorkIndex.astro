@@ -16,8 +16,6 @@ import { innerWords } from '../i18n/inner';
 import { href, type Lang } from '../i18n/ui';
 import { SITE } from '../site.config';
 import { news, page, work, workSlug } from '../lib/content';
-import phoneEn from '../assets/home/phone-en.jpg';
-import phoneFa from '../assets/home/phone-fa.jpg';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -65,7 +63,6 @@ const special = ['content-engine', 'samori-tech', 'site-assistant', 'voice-typer
           {key === 'samori-tech' && (
             <div class="case-show">
               <Proof lang={lang} kind="web-design" latest={latest} />
-              <Image class="case-phone" src={lang === 'fa' ? phoneFa : phoneEn} alt={w.phoneAlt} widths={[240, 480]} sizes="220px" loading="lazy" />
             </div>
           )}
         </article>

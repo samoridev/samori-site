@@ -1,9 +1,7 @@
 ---
 // One news story: headline, the key points, the article, the original source, the Telegram post and more news.
-// Telegram: a Persian story links its own post in t.me/tech_pulse_fa (`telegram` in the front matter) and then the
-// English edition. An English story links the English channel: its `telegram` field points to the Persian post, and
-// the English post usually goes out hours later, at a US hour.
-// SEO: NewsArticle + BreadcrumbList structured data, the picture as the share image, both language versions linked.
+// Telegram: a story links the English channel (the `telegram` field is the Persian post and is not shown).
+// SEO: NewsArticle + BreadcrumbList structured data, the picture as the share image.
 import { render } from 'astro:content';
 import { getImage } from 'astro:assets';
 import Site from '../layouts/Site.astro';
@@ -13,8 +11,8 @@ import Follow from '../components/Follow.astro';
 import Reading from '../components/Reading.astro';
 import StoryRow from '../components/StoryRow.astro';
 import { innerWords } from '../i18n/inner';
-import { UI, href, other, type Lang } from '../i18n/ui';
-import { news, newsSlug, newsTranslationOf, type News } from '../lib/content';
+import { UI, href, type Lang } from '../i18n/ui';
+import { news, newsSlug, type News } from '../lib/content';
 import { SITE } from '../site.config';
 
 interface Props { lang: Lang; entry: News }
@@ -25,9 +23,7 @@ const others = (await news(lang)).filter((x) => x.id !== entry.id).slice(0, 4);
 const d = entry.data;
 const { Content } = await render(entry);
 const slug = newsSlug(entry);
-const tr = await newsTranslationOf(entry);
 const own = href(lang, `/news/${slug}/`);
-const alternates = { [lang]: own, ...(tr ? { [other(lang)]: href(other(lang), `/news/${newsSlug(tr)}/`) } : {}) };
 const share = d.image ? (await getImage({ src: d.image, width: 1200, format: 'jpg', quality: 82 })).src : undefined;
 const pageUrl = new URL(own, SITE.url).href;
 const jsonld = {
@@ -59,10 +55,10 @@ const jsonld = {
   ],
 };
 ---
-<Site lang={lang} title={d.title} description={d.description} path={`/news/${slug}/`} alternates={alternates}
+<Site lang={lang} title={d.title} description={d.description} path={`/news/${slug}/`} 
       type="article" image={share} jsonld={jsonld} published={d.date}>
   <Reading lang={lang} back={{ href: href(lang, '/news/'), label: t.back.news }} title={d.title} description={d.description} date={d.date}
-           body={entry.body ?? ''} picture={d.image} alt={d.imageAlt} translation={tr && href(other(lang), `/news/${newsSlug(tr)}/`)}>
+           body={entry.body ?? ''} picture={d.image} alt={d.imageAlt}>
     {d.summary.length > 0 && (
       <section class="points"><h2>{t.news.keyPoints}</h2><ul>{d.summary.map((x) => <li>{x}</li>)}</ul></section>
     )}
@@ -70,11 +66,9 @@ const jsonld = {
     <Fragment slot="side">
       <dl>
         {d.source && <div><dt>{t.news.source}</dt><dd><a href={d.source.url} target="_blank" rel="noopener nofollow"><bdi>{d.source.name}</bdi></a></dd></div>}
-        {d.tags.length > 0 && <div><dt>{w.tags}</dt><dd>{d.tags.map((x, i) => <>{i > 0 && (lang === 'fa' ? '، ' : ', ')}<bdi>{x}</bdi></>)}</dd></div>}
+        {d.tags.length > 0 && <div><dt>{w.tags}</dt><dd>{d.tags.map((x, i) => <>{i > 0 && ', '}<bdi>{x}</bdi></>)}</dd></div>}
       </dl>
-      {lang === 'fa' && d.telegram
-        ? <><p><a class="more" href={d.telegram} target="_blank" rel="noopener">{w.telegram}</a></p><Follow lang={lang} only="other" /></>
-        : <Follow lang={lang} />}
+      <Follow lang={lang} />
       <p>{w.made}</p>
     </Fragment>
   </Reading>

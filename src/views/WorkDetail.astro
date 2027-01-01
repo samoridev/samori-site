@@ -14,8 +14,8 @@ import Opening from '../components/Opening.astro';
 import Proof from '../components/Proof.astro';
 import Stages from '../components/Stages.astro';
 import { innerWords } from '../i18n/inner';
-import { UI, href, other, type Lang } from '../i18n/ui';
-import { num, work, workSlug, workTranslationOf, type Work } from '../lib/content';
+import { UI, href, type Lang } from '../i18n/ui';
+import { num, work, workSlug, type Work } from '../lib/content';
 import { SITE } from '../site.config';
 
 interface Props { lang: Lang; entry: Work }
@@ -25,8 +25,6 @@ const w = innerWords(lang).work;
 const d = entry.data;
 const { Content } = await render(entry);
 const slug = workSlug(entry);
-const tr = await workTranslationOf(entry);
-const alternates = { [lang]: href(lang, `/work/${slug}/`), ...(tr ? { [other(lang)]: href(other(lang), `/work/${slug}/`) } : {}) };
 const all = await work(lang);
 const next = all[(all.findIndex((x) => x.id === entry.id) + 1) % all.length];
 const own = new URL(href(lang, `/work/${slug}/`), SITE.url).href;
@@ -43,7 +41,7 @@ const jsonld = {
   author: { '@type': 'Person', '@id': `${SITE.url}/#person`, name: SITE.person.name, url: `${SITE.url}/about/` },
 };
 ---
-<Site lang={lang} title={d.title} seoTitle={d.seo_title} description={d.seo_description ?? d.summary} path={`/work/${slug}/`} alternates={alternates} jsonld={jsonld}>
+<Site lang={lang} title={d.title} seoTitle={d.seo_title} description={d.seo_description ?? d.summary} path={`/work/${slug}/`} jsonld={jsonld}>
   <article>
     <Opening heading={d.title} intro={d.summary} back={{ href: href(lang, '/work/'), label: t.back.work }}>
       {(d.link || d.repo) && (
@@ -54,7 +52,7 @@ const jsonld = {
       )}
       {slug === 'content-engine' && <div class="case-stages"><Stages lang={lang} /><p class="case-note">{w.stagesNote}</p></div>}
       <dl class="facts">
-        <div><dt>{t.year}</dt><dd>{num(Number(d.year), lang).replace(/٬/g, '')}</dd></div>
+        <div><dt>{t.year}</dt><dd>{num(Number(d.year), lang)}</dd></div>
         <div><dt>{t.statusLabel}</dt><dd>{t.status[d.status]}</dd></div>
         {d.role && <div><dt>{t.role}</dt><dd>{d.role}</dd></div>}
         {d.stack.length > 0 && <div><dt>{t.stack}</dt><dd><bdi dir="ltr">{d.stack.join(', ')}</bdi></dd></div>}

@@ -22,7 +22,7 @@ const c = homeWords(lang).contact;
   // the time where I am, so a visitor knows whether an answer can come soon
   const el = document.querySelector<HTMLElement>('[data-clock]');
   if (el) {
-    const f = new Intl.DateTimeFormat(el.dataset.lang === 'fa' ? 'fa-IR' : 'en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', hour12: el.dataset.lang !== 'fa' });
+    const f = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', hour12: true });
     const set = () => { el.textContent = el.dataset.clock!.replace('{time}', f.format(new Date())); };
     set();
     el.hidden = false;

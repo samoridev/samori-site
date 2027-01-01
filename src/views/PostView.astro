@@ -8,8 +8,8 @@ import PostRows from '../components/PostRows.astro';
 import Reading from '../components/Reading.astro';
 import { homeWords } from '../i18n/home';
 import { innerWords } from '../i18n/inner';
-import { UI, href, other, type Lang } from '../i18n/ui';
-import { posts, postSlug, translationOf, type Post } from '../lib/content';
+import { UI, href, type Lang } from '../i18n/ui';
+import { posts, postSlug, type Post } from '../lib/content';
 import { SITE } from '../site.config';
 
 interface Props { lang: Lang; entry: Post }
@@ -18,10 +18,8 @@ const t = UI[lang];
 const d = entry.data;
 const { Content } = await render(entry);
 const slug = postSlug(entry);
-const tr = await translationOf(entry);
 const others = (await posts(lang)).filter((x) => x.id !== entry.id).slice(0, 3);
 const own = href(lang, `/writing/${slug}/`);
-const alternates = { [lang]: own, ...(tr ? { [other(lang)]: href(other(lang), `/writing/${postSlug(tr)}/`) } : {}) };
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -36,15 +34,15 @@ const jsonld = {
   ...(d.cover ? { image: new URL(d.cover, SITE.url).href } : {}),
 };
 ---
-<Site lang={lang} title={d.title} seoTitle={d.seo_title} description={d.seo_description ?? d.description} path={`/writing/${slug}/`} alternates={alternates}
+<Site lang={lang} title={d.title} seoTitle={d.seo_title} description={d.seo_description ?? d.description} path={`/writing/${slug}/`} 
       type="article" image={d.cover} jsonld={jsonld} published={d.date}>
   <Reading lang={lang} back={{ href: href(lang, '/writing/'), label: t.back.writing }} title={d.title} description={d.description} date={d.date}
-           body={entry.body ?? ''} cover={d.cover} alt={d.coverAlt} translation={tr && href(other(lang), `/writing/${postSlug(tr)}/`)}>
+           body={entry.body ?? ''} cover={d.cover} alt={d.coverAlt}>
     <div class="prose"><Content /></div>
     <Fragment slot="side">
       <dl>
         {d.sources.length > 0 && <div><dt>{t.sources}</dt>{d.sources.map((x) => <dd><a href={x.url} target="_blank" rel="noopener nofollow"><bdi>{x.title}</bdi></a></dd>)}</div>}
-        {d.tags.length > 0 && <div><dt>{innerWords(lang).news.tags}</dt><dd>{d.tags.map((x, i) => <>{i > 0 && (lang === 'fa' ? '، ' : ', ')}<bdi>{x}</bdi></>)}</dd></div>}
+        {d.tags.length > 0 && <div><dt>{innerWords(lang).news.tags}</dt><dd>{d.tags.map((x, i) => <>{i > 0 && ', '}<bdi>{x}</bdi></>)}</dd></div>}
       </dl>
       {d.telegram && <p><a class="more" href={d.telegram} target="_blank" rel="noopener">{t.onTelegram}</a></p>}
     </Fragment>

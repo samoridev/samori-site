@@ -1,6 +1,6 @@
 # SAMORI
 
-> SAMORI is the work name of Morteza Safaeian, an AI automation engineer in New York. He builds n8n automations, content engines, AI assistants and websites for founders and small teams. Every system asks a person before anything goes out. The site is in English and Persian (Farsi).
+> SAMORI is the work name of Morteza Safaeian, an AI automation engineer in New York. He builds n8n automations, content engines, AI assistants and websites for founders and small teams. Every system asks a person before anything goes out. The site is in English.
 
 ## Services
 
@@ -16,7 +16,7 @@
 
 - [Content Engine](https://samori.tech/work/content-engine/): an AI pipeline that researches, writes, illustrates and publishes a daily tech news channel in Persian and English; every post waits for the owner's approval.
 - [Site assistant and support bot](https://samori.tech/work/site-assistant/): the chat on this site and a Telegram bot, answering in the visitor's language.
-- [samori.tech](https://samori.tech/work/samori-tech/): this bilingual site; its news section is filled by the content engine after approval.
+- [samori.tech](https://samori.tech/work/samori-tech/): this site; its news section is filled by the content engine after approval.
 - [SAMORI Planner](https://samori.tech/work/samori-planner/): a Persian planner app for iPhone.
 - [Voice Typer](https://samori.tech/work/voice-typer/): Persian push-to-talk dictation for Windows.
 
@@ -28,7 +28,6 @@
 - [Guides](https://samori.tech/guides/): step-by-step AI automation guides from systems that run every day, and reviews of agent skills worth installing.
 - [Free templates](https://samori.tech/templates/): an n8n workflow that waits for approval in Telegram, and the prompt pack the content engine runs on.
 - [Privacy](https://samori.tech/privacy/): what the site keeps about visitors and for how long.
-- [Persian version of the site](https://samori.tech/fa/)
 
 ## Elsewhere
 

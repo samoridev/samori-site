@@ -8,20 +8,15 @@ import { readdirSync, readFileSync } from 'node:fs';
 // without its leading date.
 const lastmods = new Map();
 for (const [dir, section] of [['news', 'news'], ['guides', 'guides'], ['posts', 'writing']]) {
-  for (const lang of ['en', 'fa']) {
-    let files = [];
-    try { files = readdirSync(`./src/content/${dir}/${lang}`).filter((f) => f.endsWith('.md')); } catch { continue; }
-    for (const f of files) {
-      const head = readFileSync(`./src/content/${dir}/${lang}/${f}`, 'utf8').split(/^---\s*$/m)[1] ?? '';
-      const field = (k) => head.match(new RegExp(`^${k}:\\s*["']?([^"'\\n]+)`, 'm'))?.[1]?.trim();
-      const when = new Date(field('updated') ?? field('date') ?? '');
-      if (Number.isNaN(when.getTime())) continue;
-      const slug = field('permalink') ?? f.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, '');
-      lastmods.set(`https://samori.tech${lang === 'fa' ? '/fa' : ''}/${section}/${slug}/`, when.toISOString());
-    }
+  for (const f of readdirSync(`./src/content/${dir}/en`).filter((x) => x.endsWith('.md'))) {
+    const head = readFileSync(`./src/content/${dir}/en/${f}`, 'utf8').split(/^---\s*$/m)[1] ?? '';
+    const field = (k) => head.match(new RegExp(`^${k}:\\s*["']?([^"'\\n]+)`, 'm'))?.[1]?.trim();
+    const when = new Date(field('updated') ?? field('date') ?? '');
+    if (Number.isNaN(when.getTime())) continue;
+    const slug = field('permalink') ?? f.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, '');
+    lastmods.set(`https://samori.tech/${section}/${slug}/`, when.toISOString());
   }
 }
-
 
 // Headings and list items on the site carry no emoji. The engine writes some with one at either end (its Telegram habit);
 // they are taken off here, so the files of the engine stay as they are.
@@ -54,16 +49,16 @@ const colourClasses = {
 };
 
 // samori.tech: a static site. Every page is built ahead of time; the server only hands out files.
-// English lives at /, Persian at /fa/ (routes are plain files under src/pages and src/pages/fa).
+// English only since 2027-01-01: every page lives at / (routes are plain files under src/pages); the server sends the old
+// /fa/… addresses to the same page without /fa (deploy/nginx.conf).
 export default defineConfig({
   site: 'https://samori.tech',
   trailingSlash: 'ignore',
   markdown: { processor: satteri({ mdastPlugins: [noEmoji] }), shikiConfig: { theme: 'github-light', transformers: [colourClasses] } },
-  // the video engine is not ready, so its page is a hidden draft (src/content/work/*/video-engine.md);
-  // old links go to the project list. Remove these two lines when the page comes back.
+  // the video engine is not ready, so its page is a hidden draft (src/content/work/en/video-engine.md);
+  // old links go to the project list. Remove this line when the page comes back.
   redirects: {
     '/work/video-engine': '/work/',
-    '/fa/work/video-engine': '/fa/work/',
   },
   build: {
     format: 'directory',
@@ -77,7 +72,6 @@ export default defineConfig({
     sitemap({
       filter: (page) => !page.includes('/admin/'),
       serialize: (item) => (lastmods.has(item.url) ? { ...item, lastmod: lastmods.get(item.url) } : item),
-      i18n: { defaultLocale: 'en', locales: { en: 'en-US', fa: 'fa-IR' } },
     }),
   ],
 });

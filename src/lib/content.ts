@@ -10,7 +10,7 @@ export type Service = CollectionEntry<'services'>;
 export type Page = CollectionEntry<'pages'>;
 
 /** "en/2026-12-09-introducing-samori" -> "en" */
-export const langOf = (id: string): Lang => (id.startsWith('fa/') ? 'fa' : 'en');
+export const langOf = (id: string): Lang => id.slice(0, id.indexOf('/')) as Lang;
 /** "en/2026-12-09-introducing-samori" -> "2026-12-09-introducing-samori" */
 export const fileOf = (id: string) => id.slice(id.indexOf('/') + 1);
 
@@ -61,37 +61,13 @@ export async function page(lang: Lang, name: string): Promise<Page> {
   return p;
 }
 
-/** The same post in the other language, if it exists (same file name in the other folder). */
-export async function translationOf(p: Post): Promise<Post | undefined> {
-  const other = langOf(p.id) === 'en' ? 'fa' : 'en';
-  const t = await getEntry('posts', `${other}/${fileOf(p.id)}`);
-  return t && !t.data.draft ? t : undefined;
-}
-export async function newsTranslationOf(n: News): Promise<News | undefined> {
-  const other = langOf(n.id) === 'en' ? 'fa' : 'en';
-  const t = await getEntry('news', `${other}/${fileOf(n.id)}`);
-  return t && !t.data.draft ? t : undefined;
-}
-export async function guideTranslationOf(g: Guide): Promise<Guide | undefined> {
-  const other = langOf(g.id) === 'en' ? 'fa' : 'en';
-  const t = await getEntry('guides', `${other}/${fileOf(g.id)}`);
-  return t && !t.data.draft ? t : undefined;
-}
-export async function workTranslationOf(w: Work): Promise<Work | undefined> {
-  const other = langOf(w.id) === 'en' ? 'fa' : 'en';
-  const t = await getEntry('work', `${other}/${fileOf(w.id)}`);
-  return t && !t.data.draft ? t : undefined;
+export function formatDate(d: Date, _lang: Lang): string {
+  return new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }).format(d);
 }
 
-export function formatDate(d: Date, lang: Lang): string {
-  return lang === 'fa'
-    ? new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric', month: 'long', day: 'numeric' }).format(d)
-    : new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }).format(d);
-}
-
-export function readingMinutes(text: string, lang: Lang): number {
+export function readingMinutes(text: string, _lang: Lang): number {
   const words = text.replace(/```[\s\S]*?```/g, ' ').split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(words / (lang === 'fa' ? 180 : 230)));
+  return Math.max(1, Math.round(words / 230));
 }
 
-export const num = (n: number, lang: Lang) => (lang === 'fa' ? n.toLocaleString('fa-IR') : n >= 10000 ? n.toLocaleString('en-US') : String(n));
+export const num = (n: number, _lang: Lang) => (n >= 10000 ? n.toLocaleString('en-US') : String(n));

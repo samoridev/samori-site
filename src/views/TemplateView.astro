@@ -10,7 +10,7 @@ import '../styles/pages.css';
 import DownloadForm from '../components/DownloadForm.astro';
 import GuideRow from '../components/GuideRow.astro';
 import Opening from '../components/Opening.astro';
-import { UI, href, other, type Lang } from '../i18n/ui';
+import { UI, href, type Lang } from '../i18n/ui';
 import { guides, templateSlug, type Template } from '../lib/content';
 import { SITE } from '../site.config';
 
@@ -47,7 +47,7 @@ const jsonld = {
 };
 ---
 <Site lang={lang} title={d.title} seoTitle={d.seo_title} description={d.seo_description ?? d.summary} path={path}
-      alternates={{ [lang]: href(lang, path), [other(lang)]: href(other(lang), path) }} jsonld={jsonld}>
+      jsonld={jsonld}>
   <Opening heading={d.title} intro={d.summary} back={{ href: href(lang, '/templates/'), label: t.back.templates }} />
   <section class="wrap tpl-page">
     <div class="tpl-main">

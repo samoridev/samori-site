@@ -27,9 +27,7 @@ import { SITE } from '../site.config';
 import stats from '../data/engine-stats.json';
 import me from '../assets/me.jpg';
 import siteEn from '../assets/home/site-en.jpg';
-import siteFa from '../assets/home/site-fa.jpg';
 import phoneEn from '../assets/home/phone-en.jpg';
-import phoneFa from '../assets/home/phone-fa.jpg';
 import planA from '../content/work/images/planner-today.png';
 import planB from '../content/work/images/planner-exercise.png';
 import planC from '../content/work/images/planner-progress.png';
@@ -37,7 +35,6 @@ import made from '../content/news/images/claude-prompt-tweaks-less-robotic-text.
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const fa = lang === 'fa';
 const w = homeWords(lang);
 const j = w.journey;
 const copy = (await page(lang, 'home')).data;
@@ -45,11 +42,11 @@ const all = await news(lang);
 const withPicture = all.filter((s) => s.data.image).slice(0, 3);
 const stories = all.slice(0, 4);
 const learn = [
-  ...(await guides(lang)).filter((g) => g.data.kind === 'guide').slice(0, 1).map((g) => ({ href: href(lang, `/guides/${guideSlug(g)}/`), top: fa ? 'آموزش قدم‌به‌قدم' : 'Step-by-step guide', title: g.data.title, text: g.data.description, image: g.data.image })),
-  ...(await templates(lang)).slice(0, 2).map((t) => ({ href: href(lang, `/templates/${templateSlug(t)}/`), top: fa ? 'قالب رایگان' : 'Free template', title: t.data.title, text: t.data.summary, image: undefined })),
+  ...(await guides(lang)).filter((g) => g.data.kind === 'guide').slice(0, 1).map((g) => ({ href: href(lang, `/guides/${guideSlug(g)}/`), top: 'Step-by-step guide', title: g.data.title, text: g.data.description, image: g.data.image })),
+  ...(await templates(lang)).slice(0, 2).map((t) => ({ href: href(lang, `/templates/${templateSlug(t)}/`), top: 'Free template', title: t.data.title, text: t.data.summary, image: undefined })),
 ];
 const T = stats.totals;
-const n = (x: number, d = 0) => x.toLocaleString(fa ? 'fa-IR' : 'en-US', { maximumFractionDigits: d });
+const n = (x: number, d = 0) => x.toLocaleString('en-US', { maximumFractionDigits: d });
 
 const L = {
   en: {
@@ -74,31 +71,7 @@ const L = {
     workH: 'What I have built,', workG: 'running today.',
     keys: ['Hold Caps Lock', 'Speak in Persian', 'The text is typed for you'],
     who: 'Who builds it', learnH: 'Learn from systems that run every day.', newsH: 'The latest news I approved',
-    fa: 'Persian channel', en: 'English channel', mail: 'Email me', tg: 'Telegram',
-  },
-  fa: {
-    lede: 'مرتضی صفائیان هستم، مهندس اتوماسیون هوش مصنوعی در نیویورک. بگویید کدام کار هفته‌تان را می‌گیرد؛ سیستمی می‌سازم که انجامش بدهد و شما فقط چیزهای مهم را از روی گوشی تأیید کنید.',
-    see: 'دیدن یک پست واقعی', mine: 'به هر پیام خودم جواب می‌دهم.',
-    bot: 'ربات موتور', ready: 'یک پست تازه آماده است. بدون «بله»ی شما چیزی منتشر نمی‌شود.',
-    example: 'نمونه: کارتی که موتورم برای پست ۵۰ کانال برایم فرستاد.',
-    found: 'خبر تازه پیدا شد', posted: 'منتشر شد، ۲۷ آذر', channel: 'کانال «نبض تکنولوژی»',
-    numbers: [[n(T.posts_in_my_persian_channel_last_30_days), 'پست که موتورم در ۳۰ روز گذشته منتشر کرده'], [`${n(T.average_ai_cost_per_persian_channel_post_usd * 100, 1)} سنت`, 'هزینه‌ی هوش مصنوعیِ هر پست'], [n(T.site_articles_published), 'خبر که برای همین سایت نوشته'], [`${n(1)} دکمه`, 'همه‌ی سهم من در هر کدام']],
-    painH: 'کدام کار وقتتان را می‌گیرد؟', painG: 'یکی را انتخاب کنید؛ از همان شروع می‌کنیم.',
-    pains: [
-      ['assistants', '«هر روز به همان سؤال‌های تکراری جواب می‌دهیم.»', 'دستیار هوشمند'],
-      ['content-engines', '«باید هر روز پست بگذاریم، ولی کسی وقتش را ندارد.»', 'موتور تولید محتوا'],
-      ['automation', '«اطلاعات را دستی از یک برنامه به برنامه‌ی دیگر می‌بریم.»', 'اتوماسیون فرایندها'],
-      ['web-design', '«سایتمان قدیمی است، یا اصلاً سایت نداریم.»', 'طراحی سایت'],
-      ['visuals', '«عکس‌هایمان شبیه عکس‌های همه است.»', 'تصویر و ویدیوی کوتاه'],
-    ],
-    hello: 'سلام! من دستیار پشتیبانی همین سایتم. درباره‌ی خدمات یا روند کار بپرسید.', ask: ['چه کارهایی انجام می‌دید؟', 'هزینه‌ی اجراش چقدره؟'],
-    plan: 'پیش از ساخت، یک برنامه‌ی نوشته‌شده با هر دو قیمت می‌گیرید: هزینه‌ی ساخت و هزینه‌ی هر ماه اجرا.', all: 'هر کدام شامل چه چیزهایی است',
-    howH: 'یک پست واقعی، در پنج قدم.', howG: 'چهار قدم خودکار است؛ یک قدم منتظر من می‌ماند.',
-    ruleSmall: 'یک قانون در هر چیزی که می‌سازم', rule: 'تصمیم با آدم است.',
-    workH: 'چیزهایی که ساخته‌ام', workG: 'و امروز کار می‌کنند.',
-    keys: ['دکمه‌ی Caps Lock را نگه دارید', 'فارسی حرف بزنید', 'متن خودش تایپ می‌شود'],
-    who: 'چه کسی می‌سازد', learnH: 'یاد گرفتن از سیستم‌هایی که هر روز کار می‌کنند.', newsH: 'تازه‌ترین خبرهایی که تأیید کرده‌ام',
-    fa: 'کانال فارسی', en: 'کانال انگلیسی', mail: 'ایمیل', tg: 'تلگرام',
+    channel2: 'The news on Telegram',
   },
 }[lang];
 const list = w.services.list as Record<string, { line: string }>;
@@ -141,7 +114,7 @@ const jsonld = {
       employee: { '@id': `${SITE.url}/#person` },
       sameAs: [SITE.telegramEn.url, SITE.telegram.url],
     },
-    { '@type': 'WebSite', '@id': `${SITE.url}/#site`, url: SITE.url, name: SITE.name, inLanguage: ['en', 'fa'], publisher: { '@id': `${SITE.url}/#person` } },
+    { '@type': 'WebSite', '@id': `${SITE.url}/#site`, url: SITE.url, name: SITE.name, inLanguage: 'en', publisher: { '@id': `${SITE.url}/#person` } },
   ],
 };
 ---
@@ -239,19 +212,19 @@ const jsonld = {
           </a>
           <a class="nx-w-plan" href={href(lang, '/work/samori-planner/')}>
             <div class="nx-w-pic">{[planB, planA, planC].map((x) => <Image src={x} alt="" widths={[240, 400]} sizes="180px" loading="lazy" />)}</div>
-            <b><bdi>{fa ? 'برنامه‌ریز SAMORI' : 'SAMORI Planner'}</bdi></b><span>{lines['samori-planner']}</span>
+            <b>SAMORI Planner</b><span>{lines['samori-planner']}</span>
           </a>
           <a class="nx-w-site" href={href(lang, '/work/samori-tech/')}>
-            <div class="nx-w-pic"><Image src={fa ? siteFa : siteEn} alt="" widths={[400, 700]} sizes="360px" loading="lazy" /><Image src={fa ? phoneFa : phoneEn} alt="" widths={[200, 300]} sizes="110px" loading="lazy" /></div>
+            <div class="nx-w-pic"><Image src={siteEn} alt="" widths={[400, 700]} sizes="360px" loading="lazy" /><Image src={phoneEn} alt="" widths={[200, 300]} sizes="110px" loading="lazy" /></div>
             <b>{w.work.site.name}</b><span>{w.work.site.text}</span>
           </a>
           <a class="nx-w-bot" href={href(lang, '/work/site-assistant/')}>
             <div class="nx-w-pic nx-talk"><p>{L.hello}</p><span>{L.ask[0]}</span></div>
-            <b>{fa ? 'دستیار سایت و ربات پشتیبانی' : 'Site assistant and support bot'}</b><span>{lines['site-assistant']}</span>
+            <b>Site assistant and support bot</b><span>{lines['site-assistant']}</span>
           </a>
           <a class="nx-w-voice" href={href(lang, '/work/voice-typer/')}>
             <div class="nx-w-pic nx-keys">{L.keys.map((k) => <kbd>{k}</kbd>)}</div>
-            <b>{fa ? 'تایپ صوتی فارسی' : 'Voice Typer'}</b><span>{lines['voice-typer']}</span>
+            <b>Voice Typer</b><span>{lines['voice-typer']}</span>
           </a>
         </div>
       </div>
@@ -279,7 +252,7 @@ const jsonld = {
         <div>
           <h2>{L.newsH}</h2>
           <ul class="nx-news">{stories.map((s) => <li><a href={href(lang, `/news/${newsSlug(s)}/`)}>{s.data.image && <Image src={s.data.image} alt="" widths={[160, 240]} sizes="84px" loading="lazy" />}<span><b>{s.data.title}</b><time datetime={s.data.date.toISOString()}>{formatDate(s.data.date, lang)}</time></span></a></li>)}</ul>
-          <p class="nx-follow">{fa && <a class="d9-btn d9-btn-light" href={SITE.telegram.url}>{L.fa}</a>}<a class="d9-btn d9-btn-light" href={SITE.telegramEn.url}>{L.en}</a></p>
+          <p class="nx-follow"><a class="d9-btn d9-btn-light" href={SITE.telegramEn.url}>{L.channel2}</a></p>
         </div>
       </div>
     </section>

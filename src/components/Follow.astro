@@ -1,21 +1,9 @@
 ---
-// The Telegram channels of the content engine, as text links. English pages link only the English edition
-// (t.me/tech_pulse_en; the owner's choice, 2026-12-27). Persian pages link t.me/tech_pulse_fa first, then the English one.
-// `only="other"` (under a story that already links its own post) shows just the second link, so nothing on English pages.
-// Used on the home page (news), the news list and under every news story. Labels: `follow` in i18n/ui.ts.
-import { UI, other, type Lang } from '../i18n/ui';
+// The content engine's English Telegram channel (t.me/tech_pulse_en) as a text link: on the news list and under every story.
+import { UI, type Lang } from '../i18n/ui';
 import { SITE } from '../site.config';
 
-interface Props { lang: Lang; only?: 'other' }
-const { lang, only } = Astro.props;
-const t = UI[lang];
-const mine = lang === 'en' ? SITE.telegramEn : SITE.telegram;
-const theirs = lang === 'fa' ? SITE.telegramEn : null;
-const showMine = only !== 'other';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 ---
-{(showMine || theirs) && (
-  <p class="follow">
-    {showMine && <a class="more" href={mine.url} target="_blank" rel="noopener">{t.follow.main}</a>}
-    {theirs && <a class="more" href={theirs.url} target="_blank" rel="noopener" hreflang={other(lang)}>{t.follow.other}</a>}
-  </p>
-)}
+<p class="follow"><a class="more" href={SITE.telegramEn.url} target="_blank" rel="noopener">{UI[lang].follow.main}</a></p>

@@ -1,24 +1,23 @@
 ---
 title: "samori.tech"
-summary: "This site: two languages, a live AI assistant, a news section my content engine fills after my approval, no ads and no cookies. The code is public on GitHub."
+summary: "This site: a live AI assistant, a news section my content engine fills after my approval, no ads and no cookies. The code is public on GitHub."
 status: live
 year: 2026
 role: "Design and build"
 stack: ["Astro", "n8n", "Claude Haiku", "GitHub Actions", "nginx", "Traefik"]
 order: 2
 repo: "https://github.com/samoridev/samori-site"
-seo_title: "samori.tech: Bilingual Site with an AI Assistant | SAMORI"
+seo_title: "samori.tech: A Fast Site with an AI Assistant | SAMORI"
 ---
 ## Goals
 
-A personal site that loads fast, reads well in English and Persian, says in plain words what I build, and stays up to date every day without a developer opening it.
+A personal site that loads fast, says in plain words what I build, and stays up to date every day without a developer opening it.
 
 ## What is inside
 
 - **Static pages.** Every page is built ahead of time, so there is no database or server code on the site for anyone to attack.
-- **Two languages.** English at the root and Persian under /fa/. Every page has its translation, and the right-to-left layout is handled by the design itself, not by a second stylesheet.
-- **An assistant.** The chat in the corner is a small n8n workflow that answers from a written brief, with limits on length, rate and cost. [How it works](/work/site-assistant/).
-- **A news section that writes itself.** When I approve a story in Telegram, the content engine writes an article in both languages and saves it to this site's repository. The site rebuilds and the article is live within minutes.
+- **An assistant.** The chat in the corner is a small n8n workflow that answers from a written brief, with limits on length, rate and cost. It replies in the visitor's own language. [How it works](/work/site-assistant/).
+- **A news section that writes itself.** When I approve a story in Telegram, the content engine writes an article and saves it to this site's repository. The site rebuilds and the article is live within minutes.
 - **A contact form** that sends each message straight to my Telegram, with a spam filter and a limit per sender.
 - **An admin panel** that saves changes to Git, so editing a page needs no code.
 - **A share card for every page**, made when the site is built, so a link looks right on LinkedIn and Telegram.

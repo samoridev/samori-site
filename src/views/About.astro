@@ -25,7 +25,6 @@ const copy = await page(lang, 'about');
 const d = copy.data;
 const { Content } = await render(copy);
 const photo = Object.values(import.meta.glob<{ default: ImageMetadata }>('../assets/me.{jpg,jpeg,png,webp}', { eager: true }))[0]?.default;
-const name = lang === 'fa' ? SITE.person.nameFa : SITE.person.name;
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
@@ -56,7 +55,7 @@ const jsonld = {
       {photo && <Image src={photo} alt={me.photoAlt} widths={[480, 800]} sizes="(max-width: 900px) 88vw, 400px" loading="eager" />}
       <h2 class="visually-hidden">{w.facts}</h2>
       <dl>
-        <div><dt>{w.name}</dt><dd>{name}</dd></div>
+        <div><dt>{w.name}</dt><dd>{SITE.person.name}</dd></div>
         {me.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
         <div><dt>{w.find}</dt><dd class="me-links">
           <a href={SITE.linkedin.url} target="_blank" rel="me noopener">LinkedIn</a>

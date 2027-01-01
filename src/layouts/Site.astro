@@ -1,16 +1,14 @@
 ---
 // Page frame of design 9 ("Attio": white, near-black ink, cool greys, thin frame lines; blue marks where a person
-// decides), used by every page: head tags, header, footer and the assistant. Fonts: Inter (with its optical sizes)
-// for English, Estedad for Persian, both served from this site.
+// decides), used by every page: head tags, header, footer and the assistant. Font: Inter (with its optical sizes),
+// served from this site. English only since 2027-01-01, so there are no hreflang links.
 // `ink` and `paper` are still accepted from older pages and change nothing.
 // Share picture (og:image): the page's own picture when it has one (news photo, writing cover), otherwise its share
 // card made at build time (lib/share.ts), otherwise public/og-default.png.
 // Title: `seoTitle` (a page's own title for Google, from the optional `seo_title` field) is used as it is; otherwise
 // the page title gets " — SAMORI", unless that would pass 60 characters (Google cuts longer titles).
-// hreflang x-default points to the English page, or to the only version there is (paged lists have one language).
 // The JSON-LD block writes every "<" as \u003c, so a news title with "</script>" in it cannot end the block early.
 import '@fontsource-variable/inter/opsz.css';
-import '@fontsource-variable/estedad';
 import '../styles/site.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -24,9 +22,8 @@ interface Props {
   title: string;
   seoTitle?: string;
   description: string;
-  /** path of this page without the /fa prefix, e.g. "/work/" */
+  /** path of this page, e.g. "/work/" */
   path: string;
-  alternates?: Partial<Record<Lang, string>>;
   image?: string;
   type?: 'website' | 'article';
   noindex?: boolean;
@@ -37,14 +34,11 @@ interface Props {
 }
 
 const { lang, title, seoTitle, description, path, image, type = 'website', noindex = false, jsonld, published, ink = false, paper = false } = Astro.props;
-const alternates = Astro.props.alternates ?? { en: href('en', path), fa: href('fa', path) };
 const meta = LANG_META[lang];
 const canonical = new URL(href(lang, path), SITE.url).href;
 const named = `${title} — ${SITE.name}`;
 const fullTitle = seoTitle || (title.includes(SITE.name) || named.length > 60 ? title : named);
-const xDefault = alternates.en ?? alternates.fa;
 const ogImage = new URL(image ?? (await cardFor(lang, path)) ?? '/og-default.png', SITE.url).href;
-const otherUrl = lang === 'en' ? alternates.fa : alternates.en;
 ---
 <!doctype html>
 <html lang={lang} dir={meta.dir}>
@@ -55,9 +49,6 @@ const otherUrl = lang === 'en' ? alternates.fa : alternates.en;
     <meta name="description" content={description} />
     <meta name="author" content={SITE.person.name} />
     <link rel="canonical" href={canonical} />
-    {alternates.en && <link rel="alternate" hreflang="en" href={new URL(alternates.en, SITE.url).href} />}
-    {alternates.fa && <link rel="alternate" hreflang="fa" href={new URL(alternates.fa, SITE.url).href} />}
-    {xDefault && <link rel="alternate" hreflang="x-default" href={new URL(xDefault, SITE.url).href} />}
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#ffffff" />
     <meta name="color-scheme" content="light" />
@@ -72,17 +63,17 @@ const otherUrl = lang === 'en' ? alternates.fa : alternates.en;
     {published && <meta property="article:published_time" content={published.toISOString()} />}
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} (${meta.name})`} href={href(lang, '/rss.xml')} />
+    <link rel="alternate" type="application/rss+xml" title={SITE.name} href={href(lang, '/rss.xml')} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld).replace(/</g, '\\u003c')} />}
   </head>
   <body>
-    <a class="skip" href="#main">{lang === 'fa' ? 'رفتن به محتوا' : 'Skip to content'}</a>
-    <SiteHeader lang={lang} path={path} otherUrl={otherUrl} ink />
+    <a class="skip" href="#main">Skip to content</a>
+    <SiteHeader lang={lang} path={path} ink />
     <main id="main">
       <slot />
     </main>
-    <SiteFooter lang={lang} otherUrl={otherUrl} />
+    <SiteFooter lang={lang} />
     <Chat lang={lang} />
   </body>
 </html>

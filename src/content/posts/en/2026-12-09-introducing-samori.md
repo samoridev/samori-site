@@ -22,7 +22,7 @@ This site is the home for that work, and for the work I do for others.
 
 ## What you will find here
 
-Case studies of the systems I build, notes on what works and what breaks, and real numbers where I have them. The site is in English and Persian. The content engine publishes here too: the [news section](/news/) fills itself, one story at a time, after my approval.
+Case studies of the systems I build, notes on what works and what breaks, and real numbers where I have them. The content engine publishes here too: the [news section](/news/) fills itself, one story at a time, after my approval.
 
 ## Say hello
 

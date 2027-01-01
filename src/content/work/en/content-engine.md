@@ -22,7 +22,7 @@ A good news channel takes hours a day: reading sources, deciding what matters, w
 - Uses the article's own photo when it has a good one, and makes an image only when it does not.
 - Sends me one card in Telegram with the finished post. I approve, edit, reject or ask for a new image with one tap.
 - Publishes approved posts at the scheduled times. Since December 20, 2026 every post also gets an English version for the English edition. Both are on the same card, so one tap approves both, and the English post goes out at a US hour.
-- Turns approved stories into articles for the [news section](/news/) of this site, in both languages, without me touching the site.
+- Turns approved stories into articles for the [news section](/news/) of this site, without me touching the site.
 - When I press a button, it drafts a short post for my LinkedIn profile from my own work or the day's news. I post it myself.
 - Stores every rejection reason and every edit, and adjusts its writing guidance to them.
 
@@ -38,6 +38,6 @@ The model is the easy part. The work is in the details around it. A photo captio
 
 ## Result
 
-The Persian channel, [نبض تکنولوژی](https://t.me/tech_pulse_fa), and its English edition, [Tech Pulse](https://t.me/tech_pulse_en), publish on schedule, and the news section of this site fills itself after each yes. My part is reading a card and tapping a button; the reading, writing and design happen before I see it.
+The [Persian channel](https://t.me/tech_pulse_fa) and its English edition, [Tech Pulse](https://t.me/tech_pulse_en), publish on schedule, and the news section of this site fills itself after each yes. My part is reading a card and tapping a button; the reading, writing and design happen before I see it.
 
 If you want the same for your own channel, blog or newsletter, [tell me about it](/contact/?topic=content).

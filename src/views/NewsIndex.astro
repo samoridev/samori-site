@@ -34,7 +34,7 @@ const jsonld = {
 ---
 <Site lang={lang} title={n === 1 ? copy.title : `${copy.title} · ${t.page(n)}`} seoTitle={n === 1 ? copy.seo_title : undefined}
       description={n === 1 ? (copy.seo_description ?? copy.description) : `${copy.seo_description ?? copy.description} (${t.page(n)})`}
-      path={path} alternates={n === 1 ? undefined : { [lang]: href(lang, path) }} jsonld={jsonld}>
+      path={path} jsonld={jsonld}>
   <Opening heading={copy.heading} intro={n === 1 ? copy.intro : t.page(n)}>
     {n === 1 && <Follow slot="side" lang={lang} />}
     {lead && (

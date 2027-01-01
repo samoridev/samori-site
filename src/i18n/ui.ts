@@ -1,33 +1,20 @@
-// Interface words in both languages. English is the main language (served at /), Persian lives at /fa/.
+// Interface words. The site is in English only since 2027-01-01 (the owner's choice); the two-language version is the git
+// tag `with-persian`. Words stay under `en` and content in en/ folders, so a language could be added again.
 
-export const LANGS = ['en', 'fa'] as const;
+export const LANGS = ['en'] as const;
 export type Lang = (typeof LANGS)[number];
 
 export const LANG_META = {
   en: { dir: 'ltr', name: 'English', short: 'EN', locale: 'en-US', og: 'en_US' },
-  fa: { dir: 'rtl', name: 'فارسی', short: 'فا', locale: 'fa-IR', og: 'fa_IR' },
 } as const;
 
-/** URL of a page in a language: href('fa', '/work/') -> '/fa/work/' */
-export function href(lang: Lang, path = '/'): string {
-  const p = path.startsWith('/') ? path : '/' + path;
-  return lang === 'en' ? p : '/fa' + p;
-}
-
-/** The same page in the other language (path without the /fa prefix). */
-export function basePath(pathname: string): string {
-  const p = pathname.replace(/^\/fa(?=\/|$)/, '');
-  return p === '' ? '/' : p;
-}
-
-export const other = (lang: Lang): Lang => (lang === 'en' ? 'fa' : 'en');
+/** URL of a page (every page lives at the root) */
+export const href = (_lang: Lang, path = '/'): string => (path.startsWith('/') ? path : '/' + path);
 
 export const UI = {
   en: {
     skip: 'Skip to content',
     nav: { work: 'Work', services: 'Services', news: 'News', guides: 'Guides', templates: 'Free templates', writing: 'Writing', about: 'About', contact: 'Contact' },
-    switchTo: 'فارسی',
-    switchLabel: 'Read this site in Persian',
     menu: 'Menu',
     start: 'Start a project',
     statusLabel: 'Status',
@@ -83,8 +70,7 @@ export const UI = {
       approved: 'Drafts I approved',
       note: 'From the engine\'s own database: every AI call is logged with what it cost. Updated',
     },
-    // components/Follow.astro: English pages link only the English channel; `other` is used on Persian pages only
-    follow: { main: 'Daily AI news in English on Telegram', other: 'The same news in Persian' },
+    follow: { main: 'Daily AI news on Telegram' },
     sources: 'Sources',
     onTelegram: 'Also on Telegram',
     stack: 'Built with',
@@ -95,7 +81,6 @@ export const UI = {
     newer: 'Newer',
     older: 'Older',
     noPosts: 'Nothing here yet.',
-    translation: 'Read in Persian',
     footer: {
       blurb: 'n8n automations, content engines, AI assistants and websites for founders and small teams.',
       based: 'Based in New York',
@@ -142,126 +127,6 @@ export const UI = {
       humanMail: 'Email',
       handoffTg: '💬 Message on Telegram',
       handoffMail: '📩 Send an email',
-    },
-  },
-  fa: {
-    skip: 'رفتن به محتوا',
-    nav: { work: 'نمونه‌کارها', services: 'خدمات', news: 'اخبار', guides: 'آموزش‌ها', templates: 'قالب‌های رایگان', writing: 'نوشته‌ها', about: 'درباره', contact: 'تماس' },
-    switchTo: 'English',
-    switchLabel: 'Read this site in English',
-    menu: 'منو',
-    start: 'شروع یک پروژه',
-    statusLabel: 'وضعیت',
-    status: { live: 'فعال', building: 'در حال ساخت', planned: 'برنامه‌ریزی‌شده' },
-    readTime: (n: number) => `${n.toLocaleString('fa-IR')} دقیقه مطالعه`,
-    back: { writing: 'همه‌ی نوشته‌ها', work: 'همه‌ی نمونه‌کارها', news: 'همه‌ی خبرها', guides: 'همه‌ی آموزش‌ها', templates: 'همه‌ی قالب‌های رایگان' },
-    news: {
-      keyPoints: 'خلاصه در چند خط',
-      source: 'خبر اصلی',
-      latest: 'تازه‌ترین خبرها',
-      empty: 'اولین خبرها در راه‌اند.',
-    },
-    guides: {
-      learn: 'در این آموزش یاد می‌گیرید',
-      guide: 'آموزش',
-      skill: 'معرفی مهارت',
-      latest: 'تازه‌ترین آموزش‌ها',
-      empty: 'اولین آموزش‌ها در راه‌اند. قالب‌های رایگان از همین حالا آماده‌اند.',
-      template: 'قالب رایگان همین آموزش',
-      templateGo: 'دریافت رایگان',
-      skillBox: 'مهارت',
-      repo: 'مخزن',
-      stars: 'ستاره در GitHub',
-      license: 'مجوز',
-      open: 'دیدن در GitHub',
-      made: 'این آموزش را موتور محتوای خودم از روی سیستم‌های واقعی‌ام نوشته است. یک مدل دیگر همه‌ی واقعیت‌ها و قدم‌ها را بررسی کرده و من پیش از انتشار خوانده‌ام و تأییدش کرده‌ام.',
-      madeSkill: 'موتور محتوای من این مهارت را در GitHub پیدا کرده، خوانده و برای دستور ناامن بررسی کرده است. یک مدل دیگر این معرفی را بررسی کرده و من تأییدش کرده‌ام. پیش از نصب هر مهارتی خودتان آن را بخوانید: با همان دسترسی‌های ایجنت شما کار می‌کند.',
-    },
-    templates: {
-      intro: 'رایگان و آماده‌ی استفاده. ایمیلتان را بنویسید تا دانلود همین‌جا شروع شود.',
-      inside: 'داخلش چیست',
-      needs: 'چه لازم دارید',
-      format: 'فایل',
-      get: 'دریافت قالب',
-      more: 'دیدن قالب',
-    },
-    download: {
-      email: 'ایمیل شما',
-      consent: 'وقتی قالب رایگان تازه‌ای آمد، با ایمیل خبرم کن (حداکثر ماهی یک بار). هر وقت بخواهم می‌توانم لغوش کنم.',
-      button: 'دریافت قالب',
-      sending: 'یک لحظه…',
-      ok: 'ممنون. فایل شما آماده است:',
-      file: 'دانلود فایل',
-      fail: 'مشکلی پیش آمد. لطفاً یک دقیقه‌ی دیگر دوباره امتحان کنید.',
-      invalid: 'لطفاً یک ایمیل درست بنویسید و تیک را بزنید.',
-      privacy: 'ایمیل شما فقط برای همین کار است؛ نه اشتراک با کسی، نه ردگیری.',
-      privacyMore: 'با اطلاعات شما چه می‌کنم',
-    },
-    chart: {
-      title: 'موتور محتوای من با عددهای واقعی',
-      posts: 'پست در هفته',
-      cost: 'میانگین هزینه‌ی هوش مصنوعی هر پست',
-      approved: 'پیش‌نویس‌هایی که تأیید کردم',
-      note: 'از پایگاه داده‌ی خود موتور: هزینه‌ی هر فراخوانی هوش مصنوعی ثبت می‌شود. به‌روزرسانی',
-    },
-    follow: { main: 'خبرهای روز هوش مصنوعی، هر روز در کانال تلگرام', other: 'همین خبرها به انگلیسی' },
-    sources: 'منابع',
-    onTelegram: 'در تلگرام هم',
-    stack: 'ابزارها',
-    role: 'نقش',
-    year: 'سال',
-    visit: 'مشاهده',
-    page: (n: number) => `صفحه‌ی ${n.toLocaleString('fa-IR')}`,
-    newer: 'جدیدتر',
-    older: 'قدیمی‌تر',
-    noPosts: 'هنوز چیزی اینجا نیست.',
-    translation: 'نسخه‌ی انگلیسی',
-    footer: {
-      blurb: 'اتوماسیون با n8n، موتور تولید محتوا، دستیار هوشمند و طراحی سایت برای کسب‌وکارها و تیم‌های کوچک.',
-      based: 'مستقر در نیویورک',
-      channelEn: 'کانال خبری تلگرام (انگلیسی)',
-      support: 'پشتیبانی در تلگرام',
-      rss: 'RSS',
-      privacy: 'حریم خصوصی',
-      rights: 'همه‌ی حقوق محفوظ است.',
-    },
-    notFound: { title: 'صفحه پیدا نشد', text: 'صفحه‌ای که دنبالش بودید وجود ندارد یا جابه‌جا شده است.', home: 'بازگشت به صفحه‌ی اول' },
-    form: {
-      name: 'نام شما',
-      email: 'ایمیل',
-      topic: 'به چه چیزی نیاز دارید؟',
-      topics: { automation: 'اتوماسیون فرایندها', content: 'موتور تولید محتوا', assistant: 'دستیار هوشمند', visuals: 'تصویر یا ویدیو با هوش مصنوعی', web: 'طراحی سایت', other: 'چیز دیگر' },
-      budget: 'بودجه (اختیاری)',
-      budgets: { '': 'هنوز مطمئن نیستم', u2k: 'کمتر از ۲٬۰۰۰ دلار', '2-5k': '۲٬۰۰۰ تا ۵٬۰۰۰ دلار', '5-15k': '۵٬۰۰۰ تا ۱۵٬۰۰۰ دلار', '15k+': 'بیش از ۱۵٬۰۰۰ دلار' },
-      message: 'درباره‌ی کار بگویید',
-      messageHint: 'امروز چه کاری وقتتان را می‌گیرد و نتیجه‌ی خوب از نظر شما چیست؟',
-      send: 'ارسال پیام',
-      sending: 'در حال ارسال…',
-      ok: 'ممنون. پیامتان به دستم رسید و با ایمیل جواب می‌دهم.',
-      fail: 'پیام ارسال نشد. لطفاً یک دقیقه‌ی دیگر دوباره امتحان کنید.',
-      invalid: 'لطفاً نام، یک ایمیل درست و پیامی کوتاه بنویسید.',
-      privacy: 'اطلاعات شما فقط برای پاسخ‌دادن استفاده می‌شود؛ نه خبرنامه‌ای، نه اشتراک با کسی.',
-      privacyMore: 'با اطلاعات شما چه می‌کنم',
-    },
-    chat: {
-      open: 'پرسش',
-      title: 'پشتیبانی سایت',
-      note: 'هوش مصنوعی · ممکنه اشتباه کنه',
-      close: 'بستن',
-      clear: 'گفت‌وگوی تازه',
-      hello: 'سلام! 👋 من دستیار پشتیبانی سایتم.\nدرباره‌ی خدمات، روند کار یا هر چیزی که اینجا می‌بینید بپرسید؛ خوشحال می‌شم کمک کنم 🙂',
-      placeholder: 'سؤالتون رو بنویسید…',
-      send: 'ارسال',
-      emoji: 'ایموجی',
-      typing: 'دارم فکر می‌کنم…',
-      error: 'الان نتونستم جواب بدم 🙏 چند لحظه‌ی دیگه دوباره امتحان کنید، یا مستقیم پیام بدید:',
-      limit: 'فعلاً سؤال‌ها زیاد شده 🙏 کمی بعد دوباره امتحان کنید، یا مستقیم پیام بدید:',
-      suggestions: ['چه کارهایی انجام می‌دید؟', 'یه پروژه چطور پیش می‌ره؟', 'هزینه‌ی اجراش چقدره؟'],
-      human: 'ترجیح می‌دید با خودم حرف بزنید؟',
-      humanTg: 'تلگرام',
-      humanMail: 'ایمیل',
-      handoffTg: '💬 پیام در تلگرام',
-      handoffMail: '📩 ارسال ایمیل',
     },
   },
 } as const;

@@ -1,32 +1,24 @@
 ---
-// Page not found, in both languages (the server sends this one file for every wrong address).
+// Page not found (the server sends this one file for every wrong address).
 import Site from '@/layouts/Site.astro';
 import '@/styles/parts.css';
 import '@/styles/pages.css';
-import { LANGS, UI, href } from '@/i18n/ui';
+import { UI } from '@/i18n/ui';
 import { innerWords } from '@/i18n/inner';
-const en = UI.en.notFound;
+const t = UI.en;
 ---
-<Site lang="en" title={en.title} description={en.text} path="/404/" noindex alternates={{ en: '/' }}>
+<Site lang="en" title={t.notFound.title} description={t.notFound.text} path="/404/" noindex>
   <section class="open lost">
-    <div class="wrap lost-grid">
-      {LANGS.map((l) => {
-        const t = UI[l];
-        const Title = l === 'en' ? 'h1' : 'h2';
-        return (
-          <div lang={l} dir={l === 'fa' ? 'rtl' : 'ltr'}>
-            <Title>{t.notFound.title}</Title>
-            <p>{t.notFound.text}</p>
-            <p class="lost-try">{innerWords(l).lost}</p>
-            <p class="links">
-              <a class="more" href={href(l, '/')}>{t.notFound.home}</a>
-              <a class="more" href={href(l, '/work/')}>{t.nav.work}</a>
-              <a class="more" href={href(l, '/news/')}>{t.nav.news}</a>
-              <a class="more" href={href(l, '/contact/')}>{t.nav.contact}</a>
-            </p>
-          </div>
-        );
-      })}
+    <div class="wrap">
+      <h1>{t.notFound.title}</h1>
+      <p>{t.notFound.text}</p>
+      <p class="lost-try">{innerWords('en').lost}</p>
+      <p class="links">
+        <a class="more" href="/">{t.notFound.home}</a>
+        <a class="more" href="/work/">{t.nav.work}</a>
+        <a class="more" href="/news/">{t.nav.news}</a>
+        <a class="more" href="/contact/">{t.nav.contact}</a>
+      </p>
     </div>
   </section>
 </Site>

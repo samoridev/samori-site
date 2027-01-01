@@ -1,6 +1,6 @@
 ---
 // One service on its own page, /services/<file name>/ (since 2027-01-01). The words are the fields of
-// src/content/services/{en,fa}/*.md: who needs it, how it works in four steps, the real proof (components/Proof.astro),
+// src/content/services/en/*.md: who needs it, how it works in four steps, the real proof (components/Proof.astro),
 // what stays with the client, what it costs, what I need, questions, and a real project, guide or template.
 // No invented prices or clients: {cost} is my own engine's average from src/data/engine-stats.json.
 // The one blue line is "What stays with you": blue always means a person decides.
@@ -26,8 +26,8 @@ const s = w.service;
 const d = entry.data;
 const key = fileOf(entry.id);
 const path = `/services/${key}/`;
-const cents = new Intl.NumberFormat(lang === 'fa' ? 'fa-IR' : 'en-US', { maximumFractionDigits: 1 }).format(stats.totals.average_ai_cost_per_persian_channel_post_usd * 100);
-const cost = d.cost?.replace('{cost}', lang === 'fa' ? `${cents} سنت` : `${cents} cents`);
+const cents = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(stats.totals.average_ai_cost_per_persian_channel_post_usd * 100);
+const cost = d.cost?.replace('{cost}', `${cents} cents`);
 const proof = (homeWords(lang).services.list as Record<string, { cap: string }>)[key];
 const project = (await work(lang)).find((x) => workSlug(x) === d.work);
 const guide = (await guides(lang)).find((x) => guideSlug(x) === d.guide);

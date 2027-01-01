@@ -9,9 +9,9 @@ export const SITE = {
   // the title is always "AI Automation Engineer". Used on home, about, contact, share tags and Google data.
   person: {
     name: 'Morteza Safaeian',
+    // only in the data for Google, so a search for my name in Persian letters finds the site; no page shows it
     nameFa: 'مرتضی صفائیان',
     jobTitle: 'AI Automation Engineer',
-    jobTitleFa: 'مهندس اتوماسیون هوش مصنوعی',
   },
   // my profiles: footer, about, contact and the Person data for Google (sameAs)
   linkedin: { url: 'https://www.linkedin.com/in/morteza-safaeian/', handle: 'morteza-safaeian' },
@@ -24,8 +24,8 @@ export const SITE = {
   // the free templates' email form (workflow "SAMORI · Site download"): it answers with the file's address
   downloadEndpoint: '/api/download',
   // the two Telegram channels run by the content engine: Persian, and its English edition (since 2026-12-20).
-  // The footer shows only the English edition on every page (the owner's choice, 2026-12-27); English pages
-  // link only the English one, Persian pages show both in their news parts (components/Follow.astro).
+  // The site links only the English edition (the owner's choice, 2026-12-27); the Persian one is in the data for Google
+  // and in the story of the content engine.
   telegram: { url: 'https://t.me/tech_pulse_fa', handle: '@tech_pulse_fa' },
   telegramEn: { url: 'https://t.me/tech_pulse_en', handle: '@tech_pulse_en' },
   // ways to reach me, shown on the contact page and in the footer
