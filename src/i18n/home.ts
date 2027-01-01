@@ -52,7 +52,7 @@ export const HOME = {
       title2: 'Three small prompt changes that stop AI text sounding like a machine',
       body: 'A bad prompt usually looks like this: “write something about life insurance.” What you get is the text you have already read everywhere…',
       alt: 'A hand throwing a crumpled page into a bin beside a laptop, the picture the engine made for this post',
-      waiting: 'Waiting for me', done: 'Published, December 18', see: 'See the post', postUrl: 'https://t.me/tech_pulse_fa/50',
+      waiting: 'Waiting for me', done: 'Published, December 18', see: 'Read the article', postUrl: '/news/claude-prompt-tweaks-less-robotic-text/',
     },
     services: {
       title: 'Five things I build', more: 'What each one includes',
@@ -78,7 +78,7 @@ export const HOME = {
         stages: ['Research', 'Ideas', 'Writing', 'Review', 'Picture', 'My approval', 'Publishing', 'Learning'], mine: 5,
         more: 'How it was built', link: 'See the channel',
       },
-      site: { name: 'samori.tech', text: 'Two languages, an assistant that answers, and no trackers. My engine files the news by itself, after my yes.', more: 'About this site', alt: 'The first screen of samori.tech on a phone' },
+      site: { name: 'samori.tech', text: 'Two languages, an assistant that answers, no ads and no cookies. My engine files the news by itself, after my yes.', more: 'About this site', alt: 'The first screen of samori.tech on a phone' },
       also: 'Also built and running', all: 'All projects',
       lines: {
         'site-assistant': 'Answers visitors here and on Telegram, and hands them to me when it should.',
@@ -163,7 +163,7 @@ export const HOME = {
         stages: ['پژوهش', 'ایده', 'نوشتن', 'بازبینی', 'تصویر', 'تأیید من', 'انتشار', 'یادگیری'], mine: 5,
         more: 'چطور ساخته شد', link: 'دیدن کانال',
       },
-      site: { name: 'samori.tech', text: 'دو زبان، دستیاری که جواب می‌دهد و بدون هیچ ردیابی. خبرها را هم موتور خودم، بعد از «بله»ی من، در آن می‌گذارد.', more: 'درباره‌ی همین سایت', alt: 'صفحه‌ی اول samori.tech روی گوشی' },
+      site: { name: 'samori.tech', text: 'دو زبان، دستیاری که جواب می‌دهد، بدون تبلیغ و بدون کوکی. خبرها را هم موتور خودم، بعد از «بله»ی من، در آن می‌گذارد.', more: 'درباره‌ی همین سایت', alt: 'صفحه‌ی اول samori.tech روی گوشی' },
       also: 'ساخته‌های دیگری که کار می‌کنند', all: 'همه‌ی پروژه‌ها',
       lines: {
         'site-assistant': 'اینجا و در تلگرام به بازدیدکننده‌ها جواب می‌دهد و هر وقت لازم باشد آن‌ها را به من می‌سپارد.',
