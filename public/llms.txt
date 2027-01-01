@@ -5,6 +5,11 @@
 ## Services
 
 - [Services](https://samori.tech/services/): workflow automation with n8n, content engines, AI assistants and support bots, AI visuals and short video, website design.
+- [Workflow automation with n8n](https://samori.tech/services/automation/)
+- [Content engines](https://samori.tech/services/content-engines/)
+- [AI assistants for websites and Telegram](https://samori.tech/services/assistants/)
+- [AI images and short videos](https://samori.tech/services/visuals/)
+- [Website design](https://samori.tech/services/web-design/)
 - [Contact](https://samori.tech/contact/): start a project.
 
 ## Projects (all running today)

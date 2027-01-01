@@ -5,6 +5,7 @@ import type { Lang } from './ui';
 export const INNER = {
   en: {
     includes: 'What it includes',
+    service: { back: 'All services', signs: 'You probably need this if', run: 'How it works', yours: 'What stays with you', cost: 'What it costs', needs: 'What I need from you', more: 'More about it', next: 'See it for real', project: 'Project', guide: 'Guide', template: 'Free template' },
     process: 'How a project goes',
     faq: 'Questions people ask',
     work: {
@@ -28,6 +29,7 @@ export const INNER = {
   },
   fa: {
     includes: 'شامل چه چیزهایی است',
+    service: { back: 'همه‌ی خدمات', signs: 'احتمالاً به کارتان می‌آید اگر', run: 'چطور کار می‌کند', yours: 'چه چیزی دست شما می‌ماند', cost: 'چقدر هزینه دارد', needs: 'از شما چه لازم دارم', more: 'بیشتر درباره‌اش', next: 'نمونه‌ی واقعی‌اش', project: 'پروژه', guide: 'آموزش', template: 'قالب رایگان' },
     process: 'یک پروژه چطور پیش می‌رود',
     faq: 'پرسش‌هایی که پیش می‌آید',
     work: {

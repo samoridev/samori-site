@@ -1,6 +1,6 @@
 ---
 // The five services, each with what it includes and its real proof; then how a project goes and the questions.
-// Two layouts take turns: the proof across the whole width (WIDE), or beside the words.
+// Each one links to its own page (views/ServiceView.astro). Two layouts take turns: the proof across the whole width (WIDE), or beside the words.
 import Site from '../layouts/Site.astro';
 import '../styles/parts.css';
 import '../styles/pages.css';
@@ -38,6 +38,7 @@ const faqLd = copy.faq.length
           <div class="offer-words">
             <h2>{s.data.title}</h2>
             <p>{s.data.summary}</p>
+            {s.data.heading && <a class="more" href={href(lang, `/services/${key}/`)}>{w.service.more}</a>}
             {s.data.cta && <a class="more" href={href(lang, '/contact/') + (s.data.topic ? `?topic=${encodeURIComponent(s.data.topic)}` : '')}>{bare(s.data.cta)}</a>}
           </div>
           {s.data.includes.length > 0 && (

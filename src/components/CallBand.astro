@@ -5,8 +5,8 @@ import { bare } from '../i18n/home';
 import { UI, href, type Lang } from '../i18n/ui';
 import { page } from '../lib/content';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; topic?: string }  // topic: what the contact form starts with (a key of UI.form.topics)
+const { lang, topic } = Astro.props;
 const cta = (await page(lang, 'home')).data.cta;
 ---
 <section class="turn turn-call dark">
@@ -14,7 +14,7 @@ const cta = (await page(lang, 'home')).data.cta;
     <h2>{bare(cta?.title ?? UI[lang].start)}</h2>
     <div>
       {cta?.text && <p>{cta.text}</p>}
-      <a class="btn btn-green" href={href(lang, '/contact/')}>{bare(cta?.button ?? UI[lang].start)}</a>
+      <a class="btn btn-green" href={href(lang, '/contact/') + (topic ? `?topic=${topic}` : '')}>{bare(cta?.button ?? UI[lang].start)}</a>
     </div>
   </div>
 </section>

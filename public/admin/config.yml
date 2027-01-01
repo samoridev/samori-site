@@ -242,6 +242,33 @@ collections:
         i18n: duplicate
         options: [automation, content, assistant, visuals, web, other]
       - { label: Order (small numbers first), name: order, widget: number, value_type: int, default: 10, i18n: duplicate }
+      - { label: Own page - heading, name: heading, widget: string, required: false, i18n: true, hint: "The fields from here on are the service's own page. Without a heading the page is not made." }
+      - { label: Own page - lead, name: lead, widget: text, required: false, i18n: true }
+      - { label: You need this if (three signs), name: signs, widget: list, required: false, i18n: true }
+      - label: How it works (four steps)
+        name: run
+        widget: list
+        required: false
+        i18n: true
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Text, name: text, widget: text }
+      - { label: What stays with the client, name: yours, widget: text, required: false, i18n: true }
+      - { label: What it costs, name: cost, widget: text, required: false, i18n: true, hint: "{cost} becomes the engine's real average AI cost per post." }
+      - { label: What I need from the client, name: needs, widget: list, required: false, i18n: true }
+      - label: Questions
+        name: faq
+        widget: list
+        required: false
+        i18n: true
+        fields:
+          - { label: Question, name: q, widget: string }
+          - { label: Answer, name: a, widget: text }
+      - { label: Project that proves it (file name), name: work, widget: string, required: false, i18n: duplicate }
+      - { label: Guide (address name), name: guide, widget: string, required: false, i18n: duplicate }
+      - { label: Free template (file name), name: template, widget: string, required: false, i18n: duplicate }
+      - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true }
+      - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true }
       - { label: Draft (hidden from the site), name: draft, widget: boolean, default: false, required: false, i18n: duplicate }
 
   - name: pages

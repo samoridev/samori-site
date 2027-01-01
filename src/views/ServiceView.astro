@@ -1,0 +1,88 @@
+---
+// One service on its own page, /services/<file name>/ (since 2027-01-01). The words are the fields of
+// src/content/services/{en,fa}/*.md: who needs it, how it works in four steps, the real proof (components/Proof.astro),
+// what stays with the client, what it costs, what I need, questions, and a real project, guide or template.
+// No invented prices or clients: {cost} is my own engine's average from src/data/engine-stats.json.
+// The one blue line is "What stays with you": blue always means a person decides.
+// SEO: Service, FAQPage and BreadcrumbList structured data, and a share card (lib/share.ts).
+import Site from '../layouts/Site.astro';
+import '../styles/parts.css';
+import '../styles/pages.css';
+import CallBand from '../components/CallBand.astro';
+import Opening from '../components/Opening.astro';
+import ProcessBar from '../components/ProcessBar.astro';
+import Proof from '../components/Proof.astro';
+import stats from '../data/engine-stats.json';
+import { homeWords } from '../i18n/home';
+import { innerWords } from '../i18n/inner';
+import { UI, href, type Lang } from '../i18n/ui';
+import { fileOf, guides, guideSlug, news, templates, templateSlug, work, workSlug, type Service } from '../lib/content';
+import { SITE } from '../site.config';
+
+interface Props { lang: Lang; entry: Service }
+const { lang, entry } = Astro.props;
+const w = innerWords(lang);
+const s = w.service;
+const d = entry.data;
+const key = fileOf(entry.id);
+const path = `/services/${key}/`;
+const cents = new Intl.NumberFormat(lang === 'fa' ? 'fa-IR' : 'en-US', { maximumFractionDigits: 1 }).format(stats.totals.average_ai_cost_per_persian_channel_post_usd * 100);
+const cost = d.cost?.replace('{cost}', lang === 'fa' ? `${cents} سنت` : `${cents} cents`);
+const proof = (homeWords(lang).services.list as Record<string, { cap: string }>)[key];
+const project = (await work(lang)).find((x) => workSlug(x) === d.work);
+const guide = (await guides(lang)).find((x) => guideSlug(x) === d.guide);
+const template = (await templates(lang)).find((x) => templateSlug(x) === d.template);
+const real = [
+  project && { kind: s.project, title: project.data.title, text: project.data.summary, to: `/work/${d.work}/` },
+  guide && { kind: s.guide, title: guide.data.title, text: guide.data.description, to: `/guides/${d.guide}/` },
+  template && { kind: s.template, title: template.data.title, text: template.data.summary, to: `/templates/${d.template}/` },
+].filter((x) => !!x);
+const abs = (p: string) => new URL(href(lang, p), SITE.url).href;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Service', name: d.title, serviceType: d.title, description: d.seo_description ?? d.summary, url: abs(path), inLanguage: lang, areaServed: 'Worldwide',
+      provider: { '@type': 'ProfessionalService', '@id': `${SITE.url}/#samori`, name: SITE.name, url: SITE.url } },
+    ...(d.faq.length ? [{ '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE.name, item: abs('/') },
+      { '@type': 'ListItem', position: 2, name: UI[lang].nav.services, item: abs('/services/') },
+      { '@type': 'ListItem', position: 3, name: d.title, item: abs(path) },
+    ] },
+  ],
+};
+---
+<Site lang={lang} title={d.title} seoTitle={d.seo_title} description={d.seo_description ?? d.summary} path={path} jsonld={jsonld}>
+  <Opening heading={d.heading ?? d.title} intro={d.lead} back={{ href: href(lang, '/services/'), label: s.back }} />
+
+  <section class="wrap sv-who">
+    <div><h2>{s.signs}</h2><ul class="sv-signs">{d.signs.map((x) => <li>{x}</li>)}</ul></div>
+    <div class="offer-has"><h3>{w.includes}</h3><ul>{d.includes.map((x) => <li>{x}</li>)}</ul></div>
+  </section>
+
+  <ProcessBar title={s.run} steps={d.run} />
+
+  {proof && <section class="wrap sv-proof"><div class="offer-proof rise"><p>{proof.cap}</p><Proof lang={lang} kind={key} latest={await news(lang)} /></div></section>}
+
+  <section class="wrap sv-terms">
+    {d.yours && <div class="is-yours"><h2>{s.yours}</h2><p>{d.yours}</p></div>}
+    {cost && <div><h2>{s.cost}</h2><p>{cost}</p></div>}
+    {d.needs.length > 0 && <div><h2>{s.needs}</h2><ul>{d.needs.map((x) => <li>{x}</li>)}</ul></div>}
+  </section>
+
+  {real.length > 0 && (
+    <section class="wrap sv-real"><h2>{s.next}</h2>
+      <ul>{real.map((x) => <li><a href={href(lang, x.to)}><span>{x.kind}</span><b>{x.title}</b><p>{x.text}</p></a></li>)}</ul>
+    </section>
+  )}
+
+  {d.faq.length > 0 && (
+    <section class="faq">
+      <div class="wrap faq-grid">
+        <h2>{w.faq}</h2>
+        <div class="folds">{d.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+      </div>
+    </section>
+  )}
+  <CallBand lang={lang} topic={d.topic} />
+</Site>

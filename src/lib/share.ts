@@ -13,7 +13,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { bare } from '../i18n/home';
 import { UI, type Lang } from '../i18n/ui';
-import { news, newsSlug, page, posts, postSlug, work, workSlug } from './content';
+import { fileOf, news, newsSlug, page, posts, postSlug, services, work, workSlug } from './content';
 
 export interface Card { lang: Lang; path: string; title: string; kicker: string }
 
@@ -40,6 +40,7 @@ export function shareCards(): Promise<Card[]> {
       out.push({ lang, path: '/', title: bare(home.heading), kicker: home.title.replace(/^SAMORI\s*[—–-]\s*/, '') });
       const sections = [['services', nav.services], ['work', nav.work], ['news', nav.news], ['writing', nav.writing], ['about', nav.about], ['contact', nav.contact]] as const;
       for (const [name, label] of sections) out.push({ lang, path: `/${name}/`, title: bare((await page(lang, name)).data.heading), kicker: label });
+      for (const s of await services(lang)) if (s.data.heading) out.push({ lang, path: `/services/${fileOf(s.id)}/`, title: s.data.heading, kicker: nav.services });
       for (const w of await work(lang)) out.push({ lang, path: `/work/${workSlug(w)}/`, title: w.data.title, kicker: nav.work });
       for (const p of await posts(lang)) if (!p.data.cover) out.push({ lang, path: `/writing/${postSlug(p)}/`, title: p.data.title, kicker: nav.writing });
       for (const n of await news(lang)) if (!n.data.image) out.push({ lang, path: `/news/${newsSlug(n)}/`, title: n.data.title, kicker: nav.news });

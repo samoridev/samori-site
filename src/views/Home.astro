@@ -186,7 +186,7 @@ const jsonld = {
         <header class="d9-head"><h2 id="nx-pain">{L.painH} <span>{L.painG}</span></h2></header>
         <ul class="nx-pains">
           {L.pains.map(([key, say, name], k) => (
-            <li class={`is-${key}`}><a href={`${href(lang, '/services/')}#${key}`}>
+            <li class={`is-${key}`}><a href={href(lang, `/services/${key}/`)}>
               <div class="nx-pain-text">
                 {icons[key] && <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[key]} /></svg>}
                 <h3>{say}</h3>

@@ -143,6 +143,20 @@ const services = defineCollection({
     order: z.number().default(100),
     cta: z.string().optional(),              // a button under the service, e.g. "استعلام قیمت"
     topic: z.string().optional(),            // the contact form topic that button picks (a key of UI.form.topics)
+    // the service's own page, /services/<file name>/ (views/ServiceView.astro; made only when `heading` is there)
+    heading: z.string().optional(),
+    lead: z.string().optional(),
+    signs: z.array(z.string()).default([]),                                      // "you probably need this if"
+    run: z.array(z.object({ title: z.string(), text: z.string() })).default([]), // how it works, four steps
+    yours: z.string().optional(),            // the part that stays with the client (the one blue block)
+    cost: z.string().optional(),             // {cost} becomes my engine's real average per post (data/engine-stats.json)
+    needs: z.array(z.string()).default([]),
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    work: z.string().optional(),             // file name of the project that proves it
+    guide: z.string().optional(),            // address name of a guide
+    template: z.string().optional(),         // file name of a free template
+    seo_title: z.string().optional(),
+    seo_description: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });
