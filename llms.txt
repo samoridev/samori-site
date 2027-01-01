@@ -1,0 +1,36 @@
+# SAMORI
+
+> SAMORI is the work name of Morteza Safaeian, an AI automation engineer in New York. He builds n8n automations, content engines, AI assistants and websites for founders and small teams. Every system asks a person before anything goes out. The site is in English.
+
+## Services
+
+- [Services](https://samori.tech/services/): workflow automation with n8n, content engines, AI assistants and support bots, AI visuals and short video, website design.
+- [Workflow automation with n8n](https://samori.tech/services/automation/)
+- [Content engines](https://samori.tech/services/content-engines/)
+- [AI assistants for websites and Telegram](https://samori.tech/services/assistants/)
+- [AI images and short videos](https://samori.tech/services/visuals/)
+- [Website design](https://samori.tech/services/web-design/)
+- [Contact](https://samori.tech/contact/): start a project.
+
+## Projects (all running today)
+
+- [Content Engine](https://samori.tech/work/content-engine/): an AI pipeline that researches, writes, illustrates and publishes a daily tech news channel in Persian and English; every post waits for the owner's approval.
+- [Site assistant and support bot](https://samori.tech/work/site-assistant/): the chat on this site and a Telegram bot, answering in the visitor's language.
+- [samori.tech](https://samori.tech/work/samori-tech/): this site; its news section is filled by the content engine after approval.
+- [SAMORI Planner](https://samori.tech/work/samori-planner/): a Persian planner app for iPhone.
+- [Voice Typer](https://samori.tech/work/voice-typer/): Persian push-to-talk dictation for Windows.
+
+## Reading
+
+- [About Morteza Safaeian](https://samori.tech/about/)
+- [Writing](https://samori.tech/writing/): notes on building AI systems that do real work.
+- [AI news, explained](https://samori.tech/news/): daily AI and tech news in plain words, with the original source of each story.
+- [Guides](https://samori.tech/guides/): step-by-step AI automation guides from systems that run every day, and reviews of agent skills worth installing.
+- [Free templates](https://samori.tech/templates/): an n8n workflow that waits for approval in Telegram, and the prompt pack the content engine runs on.
+- [Privacy](https://samori.tech/privacy/): what the site keeps about visitors and for how long.
+
+## Elsewhere
+
+- LinkedIn: https://www.linkedin.com/in/morteza-safaeian/
+- GitHub: https://github.com/samoridev
+- Telegram channels: https://t.me/tech_pulse_en (English), https://t.me/tech_pulse_fa (Persian)

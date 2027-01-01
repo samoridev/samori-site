@@ -1,0 +1,325 @@
+{
+  "name": "AI draft, approved in Telegram (samori.tech)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## AI draft, approved in Telegram\n\n1. **Settings**: write your topic, your own Telegram chat id, your channel (@name) and the model.\n2. **Write draft**: pick your OpenRouter credential (Credentials → New → OpenRouter, paste your key).\n3. **Ask me in Telegram** and **Post to channel**: pick your Telegram bot credential. The bot must be an admin of the channel.\n4. Run it once by hand, then turn the workflow on.\n\nNothing is posted until you press ✅ in Telegram. With no answer in 24 hours it stops.\n\nFrom samori.tech/templates/ · free to use and change.",
+        "height": 400,
+        "width": 380,
+        "color": 7
+      },
+      "id": "f38a54f8-ce2b-5944-9ea0-2d8ed047953c",
+      "name": "How it works",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -460,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "117c28e2-21a1-534d-a7e0-ce3c6242c249",
+      "name": "Every morning at 9",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ce492e6a-ad82-576f-9769-d03b21c189a9",
+              "name": "topic",
+              "value": "One practical way a small business can use AI this week",
+              "type": "string"
+            },
+            {
+              "id": "52d3b597-02f1-5977-8c7b-b2d9dac7c60a",
+              "name": "owner_chat_id",
+              "value": "YOUR_TELEGRAM_CHAT_ID",
+              "type": "string"
+            },
+            {
+              "id": "0ff5e17e-bcb8-541c-9444-a21ad4b2c425",
+              "name": "channel",
+              "value": "@your_channel",
+              "type": "string"
+            },
+            {
+              "id": "7b22bde1-3cec-5069-bbb0-7d44e1915a37",
+              "name": "model",
+              "value": "anthropic/claude-haiku-5.5",
+              "type": "string"
+            },
+            {
+              "id": "22ab2d93-678e-57b7-9f1a-9c9a1a22f708",
+              "name": "system",
+              "value": "You write one short post for a Telegram channel about AI for small businesses (change this to your topic). Plain text only: no Markdown symbols such as *, _, ` or [ ]. Line 1 is a short, specific headline. Then two or three short paragraphs with an empty line between them. Under 900 characters in total. Use only facts you are sure of: never invent numbers, names, dates or quotes. If the topic needs recent facts you do not have, write a clear general explainer instead.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c1819fd3-bab4-507f-8eb5-efdcfd06ea3b",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openRouterApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $json.model, max_tokens: 700, messages: [ { role: 'system', content: $json.system }, { role: 'user', content: 'Topic: ' + $json.topic } ] }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "8f882985-23d6-5c9d-94f8-0909cbb7f713",
+      "name": "Write draft (OpenRouter)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "23b74a09-ad3b-5227-ad33-43d29db609f1",
+              "name": "draft",
+              "value": "={{ ($json.choices?.[0]?.message?.content || '').trim().slice(0, 3500) }}",
+              "type": "string"
+            },
+            {
+              "id": "944f83ba-f89d-54ec-88cb-13962a5fa0ce",
+              "name": "preview",
+              "value": "={{ ($json.choices?.[0]?.message?.content || '').trim().slice(0, 3500).replace(/[*_`\\[\\]<>]/g, '').replace(/&/g, 'and') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f8bcf56b-294e-5370-b716-1aad10b517ba",
+      "name": "Draft",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendAndWait",
+        "chatId": "={{ $('Settings').item.json.owner_chat_id }}",
+        "message": "={{ 'New draft for ' + $('Settings').item.json.channel + ':\\n\\n' + $json.preview }}",
+        "responseType": "approval",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "✅ Post it",
+            "disapproveLabel": "❌ Skip"
+          }
+        },
+        "options": {
+          "limitWaitTime": {
+            "values": {
+              "limitType": "afterTimeInterval",
+              "resumeAmount": 24,
+              "resumeUnit": "hours"
+            }
+          },
+          "appendAttribution": false
+        }
+      },
+      "id": "ddd891ed-d883-5ed5-a8bd-1afa8aad78de",
+      "name": "Ask me in Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        880,
+        0
+      ],
+      "webhookId": "96d58473-441f-52b1-9c3a-c8345e1a186d"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "76fdbdcc-ae60-5f71-9061-6fd70f677fe3",
+              "leftValue": "={{ $json.data?.approved }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "4b095653-2110-5e6a-a2fc-f84f0cae26f7",
+      "name": "Approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Settings').item.json.channel }}",
+        "text": "={{ $('Draft').item.json.draft }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true
+        }
+      },
+      "id": "32cc9bd8-8b2b-571f-af9c-221daf0eb247",
+      "name": "Post to channel",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1320,
+        -100
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "aad3348e-8cd6-525a-bc4c-9046f6730776",
+      "name": "Skipped",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        100
+      ]
+    }
+  ],
+  "connections": {
+    "Every morning at 9": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Write draft (OpenRouter)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write draft (OpenRouter)": {
+      "main": [
+        [
+          {
+            "node": "Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft": {
+      "main": [
+        [
+          {
+            "node": "Ask me in Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask me in Telegram": {
+      "main": [
+        [
+          {
+            "node": "Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved?": {
+      "main": [
+        [
+          {
+            "node": "Post to channel",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Skipped",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

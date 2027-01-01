@@ -1,0 +1,1 @@
+var e=document.querySelector(`[data-top]`);if(e){let t=()=>e.classList.toggle(`is-small`,scrollY>60);addEventListener(`scroll`,t,{passive:!0}),t();let n=e.querySelector(`details`),r=e=>{n.open&&(n.open=!1,e&&n.querySelector(`summary`).focus())};document.addEventListener(`click`,e=>{n.contains(e.target)||r(!1)}),n.addEventListener(`keydown`,e=>{e.key===`Escape`&&r(!0)})}

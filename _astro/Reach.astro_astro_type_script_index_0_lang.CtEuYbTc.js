@@ -1,0 +1,1 @@
+var e=document.querySelector(`[data-clock]`);if(e){let t=new Intl.DateTimeFormat(`en-US`,{timeZone:`America/New_York`,hour:`numeric`,minute:`2-digit`,hour12:!0}),n=()=>{e.textContent=e.dataset.clock.replace(`{time}`,t.format(new Date))};n(),e.hidden=!1,setInterval(n,2e4)}

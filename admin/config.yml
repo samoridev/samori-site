@@ -1,0 +1,423 @@
+# Admin panel of samori.tech (Sveltia CMS). It edits the files of the repository samoridev/samori-site
+# on GitHub: every save is a commit to main; GitHub then rebuilds the site and the server picks up the
+# new version within a few minutes. Sign in with a GitHub access token that can write to this repository.
+backend:
+  name: github
+  repo: samoridev/samori-site
+  branch: main
+  commit_messages:
+    create: "admin: add {{collection}} {{slug}}"
+    update: "admin: update {{collection}} {{slug}}"
+    delete: "admin: delete {{collection}} {{slug}}"
+    uploadMedia: "admin: upload {{path}}"
+    deleteMedia: "admin: delete {{path}}"
+
+site_url: https://samori.tech
+display_url: https://samori.tech
+app_title: SAMORI admin
+logo:
+  src: /brand/badge.png
+  show_in_header: true
+media_folder: public/media
+public_folder: /media
+slug:
+  encoding: ascii
+
+# The site is in English only since 2027-01-01. The files stay in an en/ folder under each collection, so this block stays:
+# it is what tells the panel to look in en/ (one language here means no language tabs).
+i18n:
+  structure: multiple_folders
+  locales: [en]
+  default_locale: en
+
+collections:
+  - name: news
+    label: News
+    label_singular: Story
+    description: "AI news written by the content engine and approved in Telegram. You can fix or hide a story here."
+    folder: src/content/news
+    create: true
+    i18n: true
+    format: frontmatter
+    extension: md
+    slug: "{{year}}-{{month}}-{{day}}-{{title}}"
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    media_folder: images
+    public_folder: ../images
+    fields:
+      - { label: Title, name: title, widget: string, i18n: true }
+      - { label: Summary, name: description, widget: text, i18n: true, hint: "One or two sentences. Shown in lists and in search results." }
+      - { label: Date, name: date, widget: datetime, i18n: duplicate }
+      - { label: Key points, name: summary, widget: list, required: false, i18n: true }
+      - { label: Tags, name: tags, widget: list, required: false, i18n: true }
+      - { label: Picture, name: image, widget: image, required: false, i18n: duplicate, hint: "Your own or AI-made pictures only. No photos from news agencies." }
+      - { label: Picture description, name: imageAlt, widget: string, required: false, i18n: true }
+      - label: Original story
+        name: source
+        widget: object
+        required: false
+        i18n: duplicate
+        fields:
+          - { label: Site name, name: name, widget: string }
+          - { label: Link, name: url, widget: string }
+      - { label: Draft (hidden from the site), name: draft, widget: boolean, default: false, required: false, i18n: duplicate }
+      - { label: Text, name: body, widget: markdown, i18n: true }
+  - name: guides
+    label: Guides
+    label_singular: Guide
+    description: "Step-by-step guides and skill reviews written by the content engine and approved in Telegram. You can fix or hide one here."
+    folder: src/content/guides
+    create: true
+    i18n: true
+    format: frontmatter
+    extension: md
+    slug: "{{year}}-{{month}}-{{day}}-{{title}}"
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    media_folder: images
+    public_folder: ../images
+    fields:
+      - { label: Title, name: title, widget: string, i18n: true }
+      - { label: Summary, name: description, widget: text, i18n: true, hint: "One or two sentences. Shown in lists and in search results." }
+      - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true }
+      - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true }
+      - { label: Date, name: date, widget: datetime, i18n: duplicate }
+      - { label: Updated (optional), name: updated, widget: datetime, required: false, i18n: duplicate }
+      - { label: Kind, name: kind, widget: select, options: [guide, skill], default: guide, i18n: duplicate }
+      - { label: What you will learn, name: learn, widget: list, required: false, i18n: true }
+      - { label: Tags, name: tags, widget: list, required: false, i18n: true }
+      - { label: Screenshot, name: image, widget: image, required: false, i18n: duplicate, hint: "Real screenshots only, with private details covered." }
+      - { label: Screenshot description, name: imageAlt, widget: string, required: false, i18n: true }
+      - { label: Free template (file name), name: template, widget: string, required: false, i18n: duplicate, hint: "telegram-approval or prompt-pack" }
+      - { label: Show the engine chart, name: chart, widget: boolean, default: false, required: false, i18n: duplicate }
+      - label: Skill (for skill reviews)
+        name: skill
+        widget: object
+        required: false
+        i18n: duplicate
+        fields:
+          - { label: Skill name, name: name, widget: string }
+          - { label: Repository (owner/name), name: repo, widget: string }
+          - { label: Link, name: url, widget: string }
+          - { label: GitHub stars, name: stars, widget: number, required: false }
+          - { label: License, name: license, widget: string, required: false }
+      - { label: Draft (hidden from the site), name: draft, widget: boolean, default: false, required: false, i18n: duplicate }
+      - { label: Text, name: body, widget: markdown, i18n: true }
+  - name: templates
+    label: Free templates
+    label_singular: Template
+    description: "The free downloads. The file itself lives in public/downloads/; the download form asks for an email first."
+    folder: src/content/templates
+    create: false
+    i18n: true
+    format: frontmatter
+    extension: md
+    summary: "{{title}}"
+    media_folder: images
+    public_folder: ../images
+    fields:
+      - { label: Title, name: title, widget: string, i18n: true }
+      - { label: Summary, name: summary, widget: text, i18n: true }
+      - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true }
+      - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true }
+      - { label: File, name: file, widget: string, i18n: duplicate, hint: "/downloads/<file name>. Keep it as it is." }
+      - { label: Format, name: format, widget: string, i18n: true }
+      - { label: What is inside, name: includes, widget: list, required: false, i18n: true }
+      - { label: What you need, name: needs, widget: list, required: false, i18n: true }
+      - { label: Screenshot, name: shot, widget: image, required: false, i18n: duplicate }
+      - { label: Screenshot description, name: shotAlt, widget: string, required: false, i18n: true }
+      - { label: Order, name: order, widget: number, default: 100, required: false, i18n: duplicate }
+      - { label: Draft (hidden from the site), name: draft, widget: boolean, default: false, required: false, i18n: duplicate }
+      - { label: Text, name: body, widget: markdown, i18n: true }
+  - name: posts
+    label: Writing
+    label_singular: Post
+    description: "Articles."
+    folder: src/content/posts
+    create: true
+    i18n: true
+    format: frontmatter
+    extension: md
+    slug: "{{year}}-{{month}}-{{day}}-{{title}}"
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string, i18n: true }
+      - { label: Summary, name: description, widget: text, i18n: true, hint: "One or two sentences. Shown in lists and in search results." }
+      - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true, hint: "Only for Google and link previews, 50-60 characters. Empty: the title above, plus \" — SAMORI\" when it fits." }
+      - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true, hint: "Only for Google, 120-160 characters. Empty: the summary above." }
+      - { label: Date, name: date, widget: datetime, i18n: duplicate }
+      - { label: Updated, name: updated, widget: datetime, required: false, i18n: duplicate }
+      - label: Address
+        name: permalink
+        widget: string
+        required: false
+        i18n: duplicate
+        hint: "Optional. Latin letters, digits and dashes, e.g. my-first-post. Empty = taken from the file name."
+        pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', "Use lowercase latin letters, digits and dashes only"]
+      - { label: Tags, name: tags, widget: list, required: false, i18n: true }
+      - { label: Cover image, name: cover, widget: image, required: false, i18n: duplicate, hint: "Your own images only. No photos from news agencies." }
+      - { label: Cover description, name: coverAlt, widget: string, required: false, i18n: true }
+      - { label: Draft (hidden from the site), name: draft, widget: boolean, default: false, required: false, i18n: duplicate }
+      - label: Source
+        name: source
+        widget: select
+        default: manual
+        i18n: duplicate
+        options: [{ label: Written by hand, value: manual }, { label: Content engine, value: engine }]
+      - { label: Telegram post link, name: telegram, widget: string, required: false, i18n: duplicate }
+      - label: Sources
+        name: sources
+        widget: list
+        required: false
+        i18n: true
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Link, name: url, widget: string }
+      - { label: Text, name: body, widget: markdown, i18n: true }
+
+  - name: work
+    label: Work
+    label_singular: Project
+    folder: src/content/work
+    media_folder: images
+    public_folder: ../images
+    create: true
+    i18n: true
+    format: frontmatter
+    extension: md
+    slug: "{{title}}"
+    summary: "{{title}}"
+    sortable_fields: [order, title]
+    fields:
+      - { label: Title, name: title, widget: string, i18n: true }
+      - { label: Summary, name: summary, widget: text, i18n: true }
+      - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true, hint: "Only for Google and link previews, 50-60 characters. Empty: the title above, plus \" — SAMORI\" when it fits." }
+      - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true, hint: "Only for Google, 120-160 characters. Empty: the summary above." }
+      - label: Status
+        name: status
+        widget: select
+        i18n: duplicate
+        options: [{ label: Live, value: live }, { label: In development, value: building }, { label: Planned, value: planned }]
+      - { label: Year, name: year, widget: string, i18n: duplicate }
+      - { label: Role, name: role, widget: string, required: false, i18n: true }
+      - { label: Built with, name: stack, widget: list, required: false, i18n: duplicate }
+      - { label: Order (small numbers first), name: order, widget: number, value_type: int, default: 10, i18n: duplicate }
+      - { label: Link, name: link, widget: string, required: false, i18n: duplicate }
+      - { label: Link label, name: linkLabel, widget: string, required: false, i18n: true }
+      - { label: GitHub repository, name: repo, widget: string, required: false, i18n: duplicate, hint: "The public repository, e.g. https://github.com/samoridev/voice-typer" }
+      - label: Screenshots
+        name: shots
+        widget: list
+        required: false
+        i18n: true
+        hint: "Real screenshots of the project only. Describe each one in a few words."
+        fields:
+          - { label: Picture, name: image, widget: image }
+          - { label: Description, name: alt, widget: string }
+      - { label: Draft (hidden from the site), name: draft, widget: boolean, default: false, required: false, i18n: duplicate }
+      - { label: Case study, name: body, widget: markdown, i18n: true }
+
+  - name: services
+    label: Services
+    label_singular: Service
+    folder: src/content/services
+    create: true
+    i18n: true
+    format: frontmatter
+    extension: md
+    slug: "{{title}}"
+    summary: "{{title}}"
+    sortable_fields: [order, title]
+    fields:
+      - { label: Title, name: title, widget: string, i18n: true }
+      - { label: Summary, name: summary, widget: text, i18n: true }
+      - { label: Includes, name: includes, widget: list, required: false, i18n: true }
+      - { label: Link text under the service, name: cta, widget: string, required: false, i18n: true, hint: "Optional, e.g. Get a quote. It opens the contact form." }
+      - label: Contact form topic of that link
+        name: topic
+        widget: select
+        required: false
+        i18n: duplicate
+        options: [automation, content, assistant, visuals, web, other]
+      - { label: Order (small numbers first), name: order, widget: number, value_type: int, default: 10, i18n: duplicate }
+      - { label: Own page - heading, name: heading, widget: string, required: false, i18n: true, hint: "The fields from here on are the service's own page. Without a heading the page is not made." }
+      - { label: Own page - lead, name: lead, widget: text, required: false, i18n: true }
+      - { label: You need this if (three signs), name: signs, widget: list, required: false, i18n: true }
+      - label: How it works (four steps)
+        name: run
+        widget: list
+        required: false
+        i18n: true
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Text, name: text, widget: text }
+      - { label: What stays with the client, name: yours, widget: text, required: false, i18n: true }
+      - { label: What it costs, name: cost, widget: text, required: false, i18n: true, hint: "{cost} becomes the engine's real average AI cost per post." }
+      - { label: What I need from the client, name: needs, widget: list, required: false, i18n: true }
+      - label: Questions
+        name: faq
+        widget: list
+        required: false
+        i18n: true
+        fields:
+          - { label: Question, name: q, widget: string }
+          - { label: Answer, name: a, widget: text }
+      - { label: Project that proves it (file name), name: work, widget: string, required: false, i18n: duplicate }
+      - { label: Guide (address name), name: guide, widget: string, required: false, i18n: duplicate }
+      - { label: Free template (file name), name: template, widget: string, required: false, i18n: duplicate }
+      - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true }
+      - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true }
+      - { label: Draft (hidden from the site), name: draft, widget: boolean, default: false, required: false, i18n: duplicate }
+
+  - name: pages
+    label: Pages
+    description: "Text of the fixed pages. Headings are plain text, without emojis."
+    i18n: true
+    format: frontmatter
+    files:
+      - name: home
+        label: Home
+        file: "src/content/pages/{{locale}}/home.md"
+        i18n: true
+        fields:
+          - { label: Browser title, name: title, widget: string, i18n: true }
+          - { label: Search description, name: description, widget: text, i18n: true }
+          - { label: Heading, name: heading, widget: string, i18n: true }
+          - { label: Intro, name: intro, widget: text, required: false, i18n: true }
+          - label: Three questions (cost, ownership, control)
+            name: faq
+            widget: list
+            required: false
+            i18n: true
+            fields:
+              - { label: Question, name: q, widget: string }
+              - { label: Answer, name: a, widget: text }
+          - label: Closing call to action
+            name: cta
+            widget: object
+            required: false
+            i18n: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text, required: false }
+              - { label: Button, name: button, widget: string }
+      - name: services
+        label: Services page
+        file: "src/content/pages/{{locale}}/services.md"
+        i18n: true
+        fields:
+          - { label: Browser title, name: title, widget: string, i18n: true }
+          - { label: Search description, name: description, widget: text, i18n: true }
+          - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true, hint: "Only for Google and link previews, 50-60 characters. Empty: the title above, plus \" — SAMORI\" when it fits." }
+          - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true, hint: "Only for Google, 120-160 characters. Empty: the summary above." }
+          - { label: Heading, name: heading, widget: string, i18n: true }
+          - { label: Intro, name: intro, widget: text, required: false, i18n: true }
+          - label: How I work (steps)
+            name: steps
+            widget: list
+            required: false
+            i18n: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+          - label: Questions
+            name: faq
+            widget: list
+            required: false
+            i18n: true
+            fields:
+              - { label: Question, name: q, widget: string }
+              - { label: Answer, name: a, widget: text }
+      - name: work
+        label: Work page
+        file: "src/content/pages/{{locale}}/work.md"
+        i18n: true
+        fields:
+          - { label: Browser title, name: title, widget: string, i18n: true }
+          - { label: Search description, name: description, widget: text, i18n: true }
+          - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true, hint: "Only for Google and link previews, 50-60 characters. Empty: the title above, plus \" — SAMORI\" when it fits." }
+          - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true, hint: "Only for Google, 120-160 characters. Empty: the summary above." }
+          - { label: Heading, name: heading, widget: string, i18n: true }
+          - { label: Intro, name: intro, widget: text, required: false, i18n: true }
+      - name: writing
+        label: Writing page
+        file: "src/content/pages/{{locale}}/writing.md"
+        i18n: true
+        fields:
+          - { label: Browser title, name: title, widget: string, i18n: true }
+          - { label: Search description, name: description, widget: text, i18n: true }
+          - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true, hint: "Only for Google and link previews, 50-60 characters. Empty: the title above, plus \" — SAMORI\" when it fits." }
+          - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true, hint: "Only for Google, 120-160 characters. Empty: the summary above." }
+          - { label: Heading, name: heading, widget: string, i18n: true }
+          - { label: Intro, name: intro, widget: text, required: false, i18n: true }
+      - name: guides
+        label: Guides page
+        file: "src/content/pages/{{locale}}/guides.md"
+        i18n: true
+        fields:
+          - { label: Browser title, name: title, widget: string, i18n: true }
+          - { label: Search description, name: description, widget: text, i18n: true }
+          - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true }
+          - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true }
+          - { label: Heading, name: heading, widget: string, i18n: true }
+          - { label: Intro, name: intro, widget: text, required: false, i18n: true }
+      - name: templates
+        label: Free templates page
+        file: "src/content/pages/{{locale}}/templates.md"
+        i18n: true
+        fields:
+          - { label: Browser title, name: title, widget: string, i18n: true }
+          - { label: Search description, name: description, widget: text, i18n: true }
+          - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true }
+          - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true }
+          - { label: Heading, name: heading, widget: string, i18n: true }
+          - { label: Intro, name: intro, widget: text, required: false, i18n: true }
+      - name: privacy
+        label: Privacy page
+        file: "src/content/pages/{{locale}}/privacy.md"
+        i18n: true
+        fields:
+          - { label: Browser title, name: title, widget: string, i18n: true }
+          - { label: Search description, name: description, widget: text, i18n: true }
+          - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true }
+          - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true }
+          - { label: Heading, name: heading, widget: string, i18n: true }
+          - { label: Intro, name: intro, widget: text, required: false, i18n: true }
+          - { label: Text, name: body, widget: markdown, i18n: true }
+      - name: about
+        label: About page
+        file: "src/content/pages/{{locale}}/about.md"
+        i18n: true
+        fields:
+          - { label: Browser title, name: title, widget: string, i18n: true }
+          - { label: Search description, name: description, widget: text, i18n: true }
+          - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true, hint: "Only for Google and link previews, 50-60 characters. Empty: the title above, plus \" — SAMORI\" when it fits." }
+          - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true, hint: "Only for Google, 120-160 characters. Empty: the summary above." }
+          - { label: Heading, name: heading, widget: string, i18n: true }
+          - { label: Intro, name: intro, widget: text, required: false, i18n: true }
+          - { label: Principles, name: principles, widget: list, required: false, i18n: true }
+          - { label: "Now: date of the list", name: nowDate, widget: datetime, required: false, i18n: duplicate, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+          - { label: "Now: what I am working on", name: nowList, widget: list, required: false, i18n: true }
+          - label: Tools I build with
+            name: tools
+            widget: list
+            required: false
+            i18n: true
+            fields:
+              - { label: Group, name: title, widget: string }
+              - { label: Tools, name: items, widget: list }
+          - { label: Story, name: body, widget: markdown, i18n: true }
+      - name: contact
+        label: Contact page
+        file: "src/content/pages/{{locale}}/contact.md"
+        i18n: true
+        fields:
+          - { label: Browser title, name: title, widget: string, i18n: true }
+          - { label: Search description, name: description, widget: text, i18n: true }
+          - { label: Google title (optional), name: seo_title, widget: string, required: false, i18n: true, hint: "Only for Google and link previews, 50-60 characters. Empty: the title above, plus \" — SAMORI\" when it fits." }
+          - { label: Google description (optional), name: seo_description, widget: text, required: false, i18n: true, hint: "Only for Google, 120-160 characters. Empty: the summary above." }
+          - { label: Heading, name: heading, widget: string, i18n: true }
+          - { label: Intro, name: intro, widget: text, required: false, i18n: true }
+          - { label: Side text, name: body, widget: markdown, i18n: true }
