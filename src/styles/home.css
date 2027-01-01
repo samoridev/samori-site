@@ -175,7 +175,7 @@ a:hover > .d9-arrow, a:hover .d9-arrow { transform: translateX(3px); }
 .nx-w-engine .nx-w-pic { display: grid; grid-template-columns: 1.5fr 1fr; grid-template-rows: 1fr 1fr; gap: 4px; }
 .nx-w-engine img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 0; }
 .nx-w-engine img:first-child { grid-row: span 2; }
-.nx-w-plan .nx-w-pic { display: flex; justify-content: center; gap: 14px; padding: 26px 18px 0; background: #0d2b20; }
+.nx-w-plan .nx-w-pic { display: flex; justify-content: center; gap: 14px; padding: 26px 18px 0; background: #26282c; }
 .nx-w-plan img { inline-size: 31%; block-size: auto; align-self: start; border-radius: 16px; box-shadow: 0 0 0 1px rgb(255 255 255 / .16), 0 20px 40px -18px #000; }
 .nx-w-plan img:nth-child(2) { translate: 0 -12px; }
 .nx-w-site .nx-w-pic { padding: 24px 24px 0; background: #e9ebf8; }
